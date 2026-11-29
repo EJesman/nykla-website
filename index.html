@@ -1428,10 +1428,10 @@ section.light{background:var(--white);color:var(--black)}
 /* Tjenester: overskriften står alene etter at prosesskortene flyttet ut */
 .flow-grid-solo{grid-template-columns:1fr;margin-bottom:4rem}
 .flow-grid-solo .flow-intro{margin-bottom:0}
-/* Datapunkt-teller: eget mørkt bånd rett under kundelogoene */
-.data-strip{background:var(--black);color:var(--white);padding:3rem 2.5rem}
-.data-strip .data-counter{max-width:1200px;margin:0 auto;padding-top:0;border-top:none}
-@media (max-width:900px){.data-strip{padding:2.4rem 1.2rem}}
+/* Datapunkt-teller: under «Hei, vi er Nykla» på lys bakgrunn */
+.data-counter.data-counter-lys{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid rgba(0,0,0,0.12)}
+.data-counter-lys .data-counter-lead{color:rgba(0,0,0,0.75)}
+.data-counter-lys .data-counter-label{color:rgba(0,0,0,0.5)}
 .data-counter{
   display:flex;align-items:baseline;flex-wrap:wrap;gap:0.6rem 1.4rem;
   padding-top:2.5rem;
@@ -2566,7 +2566,7 @@ body.menu-open{overflow:hidden}
 
       <!-- Reveal-on-scroll message -->
       <h1 class="hero-message" id="hero-message">
-        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. Vi lager filmene, og dataene bestemmer når og hvordan de går ut.
+        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. Vi produserer selvfølgelig innhold, men publiseringen styres av hundretusenvis av datapunkter.
       </h1>
 
       <!-- Scroll indicator -->
@@ -2611,20 +2611,17 @@ body.menu-open{overflow:hidden}
   </div>
 </div>
 
-<!-- DATAPUNKTER — rett under kundene, så data er med i førsteinntrykket -->
-<div class="data-strip">
-  <div class="data-counter reveal">
-    <p class="data-counter-lead">Tallene bak hver beslutning.</p>
-    <div class="data-counter-num" id="data-counter">628 932</div>
-    <div class="data-counter-label">datapunkter registrert · rundt 2 900 nye hver dag</div>
-  </div>
-</div>
-
 <!-- ABOUT -->
 <section id="about" class="light">
   <div class="about-l reveal">
     <div class="section-label">01 — Om oss</div>
     <h2 class="about-h">Hei, vi er Nykla<span class="o">.</span><br>Vi bygger mennesker<br>og merkevarer<span class="o">.</span></h2>
+    <!-- Datapunkter: under overskriften, så data er med i førsteinntrykket -->
+    <div class="data-counter data-counter-lys">
+      <p class="data-counter-lead">Tallene bak hver beslutning.</p>
+      <div class="data-counter-num" id="data-counter">628 932</div>
+      <div class="data-counter-label">datapunkter registrert · rundt 2 900 nye hver dag</div>
+    </div>
   </div>
   <div class="about-body reveal reveal-d1">
     <p>Vi lager organisk innhold for sosiale medier, levert hver måned og analysert for å finne hva som fungerer. Ikke kampanjer, men tilstedeværelse som bygges over tid.</p>
