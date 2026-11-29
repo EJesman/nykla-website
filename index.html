@@ -457,6 +457,7 @@ body.hovering #cursor-ring{opacity:0}
   font-weight:300;
   font-size:clamp(1rem,1.6vw,1.35rem);
   line-height:1.55;
+  text-wrap:balance;
   color:var(--black);
   opacity:0;
   pointer-events:none;
@@ -1427,7 +1428,10 @@ section.light{background:var(--white);color:var(--black)}
 /* Tjenester: overskriften står alene etter at prosesskortene flyttet ut */
 .flow-grid-solo{grid-template-columns:1fr;margin-bottom:4rem}
 .flow-grid-solo .flow-intro{margin-bottom:0}
-/* Datapunkt-teller under tidslinja */
+/* Datapunkt-teller: eget mørkt bånd rett under kundelogoene */
+.data-strip{background:var(--black);color:var(--white);padding:3rem 2.5rem}
+.data-strip .data-counter{max-width:1200px;margin:0 auto;padding-top:0;border-top:none}
+@media (max-width:900px){.data-strip{padding:2.4rem 1.2rem}}
 .data-counter{
   display:flex;align-items:baseline;flex-wrap:wrap;gap:0.6rem 1.4rem;
   padding-top:2.5rem;
@@ -2562,7 +2566,7 @@ body.menu-open{overflow:hidden}
 
       <!-- Reveal-on-scroll message -->
       <h1 class="hero-message" id="hero-message">
-        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. Vi lager, du godkjenner, vi publiserer — alt i Nyklaportalen.
+        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. Vi lager filmene, og dataene bestemmer når og hvordan de går ut.
       </h1>
 
       <!-- Scroll indicator -->
@@ -2604,6 +2608,15 @@ body.menu-open{overflow:hidden}
   <div class="logos-strip-label">Kunder & Samarbeid</div>
   <div class="logos-track" id="logos-track">
     <!-- Will be populated by JS for seamless loop -->
+  </div>
+</div>
+
+<!-- DATAPUNKTER — rett under kundene, så data er med i førsteinntrykket -->
+<div class="data-strip">
+  <div class="data-counter reveal">
+    <p class="data-counter-lead">Tallene bak hver beslutning.</p>
+    <div class="data-counter-num" id="data-counter">628 932</div>
+    <div class="data-counter-label">datapunkter registrert · rundt 2 900 nye hver dag</div>
   </div>
 </div>
 
@@ -2859,12 +2872,6 @@ body.menu-open{overflow:hidden}
       </div>
     </div>
 
-    <!-- Reasons (slim) -->
-    <div class="data-counter reveal">
-      <p class="data-counter-lead">Tallene bak hver beslutning.</p>
-      <div class="data-counter-num" id="data-counter">628 932</div>
-      <div class="data-counter-label">datapunkter registrert · rundt 2 900 nye hver dag</div>
-    </div>
   </div>
 </section>
 
