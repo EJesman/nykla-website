@@ -451,7 +451,8 @@ body.hovering #cursor-ring{opacity:0}
   position:absolute;
   bottom:18%;left:50%;
   transform:translate(-50%,30px);
-  width:min(720px,82vw);
+  /* Bred nok til at hver setning får én linje på PC */
+  width:min(1000px,90vw);
   text-align:center;
   font-family:'DM Sans',sans-serif;
   font-weight:300;
@@ -2341,6 +2342,7 @@ body.menu-open{overflow:hidden}
   .hero-eyebrow::before,.hero-eyebrow::after{width:18px}
   .hero-message{position:relative;left:auto;bottom:auto;transform:translateY(20px);margin-top:2rem;padding:0 1rem}
   .hero-message.show{transform:translateY(0)}
+  .hero-br{display:none}
   .scroll-cue{position:relative;bottom:auto;left:auto;transform:none;margin-top:0.6rem}
   .hero-bottom{grid-template-columns:1fr;gap:0.7rem;padding:1rem 1rem 1.2rem;text-align:center}
   .hb-left{display:none}
@@ -2566,7 +2568,7 @@ body.menu-open{overflow:hidden}
 
       <!-- Reveal-on-scroll message -->
       <h1 class="hero-message" id="hero-message">
-        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. Vi produserer selvfølgelig innhold, men publiseringen styres av hundretusenvis av datapunkter.
+        Nykla er <strong>SoMe-byrået<span class="msg-anchor"><span class="msg-note">med base</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> i Oslo</strong> som driver sosiale medier for bedrifter over hele Norge. <br class="hero-br">Vi produserer selvfølgelig innhold, men publiseringen styres av hundretusenvis av datapunkter.
       </h1>
 
       <!-- Scroll indicator -->
@@ -2864,7 +2866,7 @@ body.menu-open{overflow:hidden}
         <div class="del">
           <div class="del-day">Etter publisering</div>
           <h3 class="del-name">Publisering og måling</h3>
-          <p class="del-desc">Vi poster, og registrerer over 25 parametere per film. Neste måneds konsepter bygger på tallene.</p>
+          <p class="del-desc">Vi poster, og registrerer 58 parametere per film. Neste måneds konsepter bygger på tallene.</p>
         </div>
       </div>
     </div>
