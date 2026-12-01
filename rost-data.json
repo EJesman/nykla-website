@@ -1,9 +1,16 @@
 {
   "stats": {
     "subscribers": 15100,
-    "views": 1106274
+    "views": 1108342
   },
   "videos": [
+    {
+      "videoId": "7L2vbgTJPmo",
+      "title": "Eldre svarer om dating, døden og anger",
+      "publishedAt": "2026-12-01T15:00:39Z",
+      "durationSeconds": 906,
+      "thumbnail": "https://i.ytimg.com/vi/7L2vbgTJPmo/maxresdefault.jpg"
+    },
     {
       "videoId": "83KmMwTbbzQ",
       "title": "Tidligere Gisselforhandler Svarer på Spørsmål | Alt du lurer på",
@@ -17,17 +24,10 @@
       "publishedAt": "2026-11-18T15:01:00Z",
       "durationSeconds": 869,
       "thumbnail": "https://i.ytimg.com/vi/Ro9WceVnosQ/maxresdefault.jpg"
-    },
-    {
-      "videoId": "hEFDBlHMRqw",
-      "title": "Hvorfor blir ALT tyngre når det blir mørkt",
-      "publishedAt": "2026-11-10T15:00:07Z",
-      "durationSeconds": 603,
-      "thumbnail": "https://i.ytimg.com/vi/hEFDBlHMRqw/maxresdefault.jpg"
     }
   ],
-  "stats_updated_at": "2026-12-01T03:52:46.787Z",
-  "videos_updated_at": "2026-11-30T13:06:50.426Z",
+  "stats_updated_at": "2026-12-01T22:20:09.493Z",
+  "videos_updated_at": "2026-12-01T22:20:09.493Z",
   "external_stats": {
     "instagram": {
       "views": 524077,
