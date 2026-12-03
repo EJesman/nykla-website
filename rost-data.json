@@ -30,19 +30,19 @@
   "videos_updated_at": "2026-12-01T22:20:09.493Z",
   "external_stats": {
     "instagram": {
-      "views": 543052,
-      "posts": 128,
+      "views": 600079,
+      "posts": 130,
       "source": "Meta API",
-      "updated_at": "2026-12-02T16:29:10.909Z"
+      "updated_at": "2026-12-03T18:22:20.218Z"
     },
     "facebook": {
-      "views": 845965,
-      "posts": 151,
+      "views": 875237,
+      "posts": 155,
       "source": "Meta API",
-      "updated_at": "2026-12-02T16:29:10.909Z"
+      "updated_at": "2026-12-03T18:22:20.218Z"
     },
-    "total_views": 6692286,
-    "updated_at": "2026-12-03T06:32:45.037Z",
+    "total_views": 6778585,
+    "updated_at": "2026-12-03T18:22:20.218Z",
     "tiktok": {
       "views": 5303269,
       "posts": 156,
