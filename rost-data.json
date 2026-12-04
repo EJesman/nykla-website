@@ -1,7 +1,7 @@
 {
   "stats": {
     "subscribers": 15300,
-    "views": 1156535
+    "views": 1162967
   },
   "videos": [
     {
@@ -17,17 +17,10 @@
       "publishedAt": "2026-11-26T15:00:01Z",
       "durationSeconds": 916,
       "thumbnail": "https://i.ytimg.com/vi/83KmMwTbbzQ/maxresdefault.jpg"
-    },
-    {
-      "videoId": "Ro9WceVnosQ",
-      "title": "Mannen alle mektige frykter",
-      "publishedAt": "2026-11-18T15:01:00Z",
-      "durationSeconds": 869,
-      "thumbnail": "https://i.ytimg.com/vi/Ro9WceVnosQ/maxresdefault.jpg"
     }
   ],
-  "stats_updated_at": "2026-12-04T09:55:53.916Z",
-  "videos_updated_at": "2026-12-03T19:04:16.207Z",
+  "stats_updated_at": "2026-12-04T18:50:44.325Z",
+  "videos_updated_at": "2026-12-04T18:50:44.325Z",
   "external_stats": {
     "instagram": {
       "views": 604730,
