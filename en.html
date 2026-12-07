@@ -1,0 +1,3449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- Sideovergang: må stå først, ellers kan siden tegnes før den sier ja til overgangen -->
+<style>
+/* ─── SIDEOVERGANG MELLOM FORSIDEN OG RØST ───
+   RØST glir inn fra høyre, forsiden tilbake fra venstre. Samme tempo som
+   den gamle animasjonen. Nettlesere uten støtte navigerer som vanlig. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:.8s;
+  animation-timing-function:cubic-bezier(0.76,0,0.24,1);
+}
+html:active-view-transition-type(til-rost)::view-transition-new(root){animation-name:vt-inn-fra-hoyre}
+html:active-view-transition-type(til-rost)::view-transition-old(root){animation-name:vt-ut-mot-venstre}
+html:active-view-transition-type(fra-rost)::view-transition-new(root){animation-name:vt-inn-fra-venstre}
+html:active-view-transition-type(fra-rost)::view-transition-old(root){animation-name:vt-ut-mot-hoyre}
+@keyframes vt-inn-fra-hoyre{from{transform:translateX(100%)}}
+@keyframes vt-ut-mot-venstre{to{transform:translateX(-25%)}}
+@keyframes vt-inn-fra-venstre{from{transform:translateX(-100%)}}
+@keyframes vt-ut-mot-hoyre{to{transform:translateX(25%)}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+</style>
+<script>
+/* Retning på sideovergangen: til RØST fra høyre, tilbake fra venstre */
+addEventListener('pagereveal',e=>{
+  if(!e.viewTransition||!e.viewTransition.types)return;
+  const erRost=p=>/^\/r(o|ø|%C3%B8)st/i.test(p);
+  let fra='';
+  try{const a=window.navigation&&navigation.activation&&navigation.activation.from;fra=new URL((a&&a.url)||document.referrer).pathname;}catch(_){}
+  const til=location.pathname;
+  if(erRost(til)&&!erRost(fra))e.viewTransition.types.add('til-rost');
+  else if(erRost(fra)&&!erRost(til))e.viewTransition.types.add('fra-rost');
+});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Social media agency in Oslo — organic growth on social | Nykla</title>
+<meta name="description" content="Nykla is a social media agency in Oslo that creates, publishes and measures content for companies across Norway. TikTok, Instagram, Facebook and YouTube, driven by data.">
+<meta name="author" content="Nykla AS">
+<meta name="theme-color" content="#FF6200">
+<link rel="canonical" href="https://www.nykla.no/en">
+<link rel="alternate" hreflang="nb" href="https://www.nykla.no/">
+<link rel="alternate" hreflang="en" href="https://www.nykla.no/en">
+<link rel="alternate" hreflang="x-default" href="https://www.nykla.no/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Open Graph (Facebook, LinkedIn, iMessage, Slack) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nykla">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:title" content="Social media agency in Oslo — organic growth on social | Nykla">
+<meta property="og:description" content="Nykla is a social media agency in Oslo that creates, publishes and measures content for companies across Norway. TikTok, Instagram, Facebook and YouTube, driven by data.">
+<meta property="og:url" content="https://www.nykla.no/en">
+<meta property="og:image" content="https://www.nykla.no/og-image.jpg">
+<meta property="og:image:width" content="1201">
+<meta property="og:image:height" content="572">
+<meta property="og:image:alt" content="Nykla — social media agency based in Oslo, clients across Norway">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social media agency in Oslo — organic growth on social | Nykla">
+<meta name="twitter:description" content="Nykla is a social media agency in Oslo that creates, publishes and measures content for companies across Norway. TikTok, Instagram, Facebook and YouTube, driven by data.">
+<meta name="twitter:image" content="https://www.nykla.no/og-image.jpg">
+<meta name="twitter:image:alt" content="Nykla — social media agency based in Oslo, clients across Norway">
+
+<!-- Structured data: Organization + LocalBusiness + WebSite -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.nykla.no/#organization",
+      "name": "Nykla",
+      "legalName": "Nykla AS",
+      "url": "https://www.nykla.no/",
+      "logo": "https://www.nykla.no/nykla.svg",
+      "email": "hei@nykla.no",
+      "description": "SoMe-byrå med base i Oslo og kunder over hele Norge. Vi driver sosiale medier for bedrifter — konsept, innspilling, publisering og måling — og lager YouTube-serier og podcaster.",
+      "foundingDate": "2025",
+      "vatID": "NO936516963MVA",
+      "taxID": "936516963",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Gullhaugveien 10",
+        "addressLocality": "Oslo",
+        "postalCode": "0484",
+        "addressCountry": "NO"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "name": "Generelt og samarbeid",
+          "email": "emil@nykla.no",
+          "availableLanguage": ["no", "en"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "name": "Sosiale medier",
+          "email": "mathias@nykla.no",
+          "availableLanguage": ["no", "en"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "reservations",
+          "name": "Utleie og podcast",
+          "email": "mathias.skarbo@nykla.no",
+          "availableLanguage": ["no", "en"]
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/nykla.as/",
+        "https://www.tiktok.com/@nykla.as",
+        "https://www.linkedin.com/company/nykla/"
+      ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.nykla.no/#localbusiness",
+      "name": "Nykla",
+      "image": "https://www.nykla.no/og-image.jpg",
+      "url": "https://www.nykla.no/",
+      "email": "hei@nykla.no",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Gullhaugveien 10",
+        "addressLocality": "Oslo",
+        "postalCode": "0484",
+        "addressCountry": "NO"
+      },
+      "areaServed": [
+        {"@type": "Country", "name": "Norway"},
+        {"@type": "City", "name": "Oslo"},
+        {"@type": "AdministrativeArea", "name": "Innlandet"},
+        {"@type": "AdministrativeArea", "name": "Trøndelag"}
+      ],
+      "knowsAbout": ["Organisk markedsføring", "Sosiale medier", "Innholdsproduksjon", "Videoproduksjon", "TikTok", "Instagram", "Facebook", "YouTube", "Podcast", "Reklamefilm", "Dataanalyse for sosiale medier"],
+      "parentOrganization": { "@id": "https://www.nykla.no/#organization" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Tjenester",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Video for sosiale medier",
+              "serviceType": "Videoproduksjon for sosiale medier",
+              "description": "Fast månedlig leveranse av 15 eller 30 ferdige filmer til Instagram Reels, Facebook Reels og TikTok. Vi tar over hele produksjonen fra konsept til publisering.",
+              "areaServed": { "@type": "Country", "name": "Norway" },
+              "provider": { "@id": "https://www.nykla.no/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "YouTube-serier",
+              "serviceType": "Videoproduksjon",
+              "description": "Konsept, innspilling og klipping av episodiske YouTube-serier for bedrifter og merkevarer.",
+              "provider": { "@id": "https://www.nykla.no/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Podcastproduksjon og studioutleie",
+              "serviceType": "Podcastproduksjon",
+              "description": "Innspilling, klipping og distribusjon av podcast. Studio i Nydalen kan også leies.",
+              "provider": { "@id": "https://www.nykla.no/#organization" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.nykla.no/#website",
+      "url": "https://www.nykla.no/",
+      "name": "Nykla",
+      "inLanguage": "nb-NO",
+      "publisher": { "@id": "https://www.nykla.no/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nykla.no/en#webpage",
+      "url": "https://www.nykla.no/en",
+      "name": "Social media agency in Oslo — organic growth on social | Nykla",
+      "description": "Nykla is a social media agency in Oslo that creates, publishes and measures content for companies across Norway. TikTok, Instagram, Facebook and YouTube, driven by data.",
+      "inLanguage": "nb-NO",
+      "isPartOf": { "@id": "https://www.nykla.no/#website" },
+      "about": { "@id": "https://www.nykla.no/#organization" },
+      "primaryImageOfPage": "https://www.nykla.no/og-image.jpg"
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --white:#f5f2ed;
+  --orange:#FF6200;
+  --blue:#1a1aff;
+  --gray:#8a8580;
+  --line:#1c1c1c;
+  --line-light:#e8e5e0;
+}
+html{scroll-behavior:smooth}
+@media(min-width:901px){html{cursor:none}}
+body{
+  background:var(--white);
+  color:var(--black);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+
+/* ─── CURSOR ─── */
+#cursor{position:fixed;width:8px;height:8px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0.4;transition:width .3s,height .3s,opacity .3s;color:var(--black);mix-blend-mode:difference}
+body.hovering #cursor{width:36px;height:36px}
+body.hovering #cursor-ring{opacity:0}
+@media(max-width:900px){#cursor,#cursor-ring{display:none}}
+
+/* ════════════════════════════════════
+   PAGES
+════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block}
+
+/* Page transition - slide from right (RØST enters from right side) */
+.page-trans{
+  position:fixed;inset:0;z-index:600;
+  pointer-events:none;
+  transform:translateX(100%);
+  transition:transform .8s cubic-bezier(0.76,0,0.24,1);
+}
+.page-trans.from-right-in{transform:translateX(0)}
+.page-trans.from-right-out{transform:translateX(-100%)}
+.page-trans.from-left-start{transform:translateX(-100%);transition:none}
+.page-trans.from-left-in{transform:translateX(0);transition:transform .8s cubic-bezier(0.76,0,0.24,1)}
+.page-trans.from-left-out{transform:translateX(100%);transition:transform .8s cubic-bezier(0.76,0,0.24,1)}
+.page-trans .panel{position:absolute;inset:0}
+
+/* ════════════════════════════════════
+   MAIN PAGE — HERO
+════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255,98,0,0.05), transparent 60%),
+    var(--white);
+  color:var(--black);
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  overflow:hidden;
+  padding:0;
+}
+
+/* TOP BAR */
+.hero-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.6rem 2.5rem;
+  border-bottom:1px solid var(--line-light);
+  position:relative;z-index:5;
+}
+.brand-mini{
+  display:flex;align-items:center;gap:0.4rem;
+}
+.brand-mini svg{height:24px;width:auto;fill:var(--black)}
+.brand-mini .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--orange);
+  display:inline-block;margin-left:2px;
+}
+.topbar-nav{
+  display:flex;gap:2.2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;
+}
+.topbar-nav a{color:var(--black);position:relative;padding-bottom:2px}
+.topbar-nav a::after{
+  content:'';position:absolute;left:0;bottom:0;
+  width:0;height:1px;background:var(--orange);
+  transition:width .3s cubic-bezier(0.16,1,0.3,1);
+}
+.topbar-nav a:hover::after{width:100%}
+.topbar-lang{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.18em;font-weight:700;
+  color:var(--black);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+}
+.topbar-lang:hover{color:var(--orange)}
+.topbar-issue{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--gray);
+}
+.topbar-right{
+  display:flex;align-items:center;gap:1.2rem;
+}
+.topbar-login{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--black);
+  border:1px solid var(--black);
+  border-radius:999px;
+  padding:0.55rem 1rem;
+  transition:background .25s, color .25s, border-color .25s, transform .25s;
+}
+.topbar-login svg{
+  width:10px;height:10px;
+  transition:transform .25s;
+}
+.topbar-login:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:var(--black);
+}
+.topbar-login:hover svg{transform:translateX(2px)}
+
+/* ─── HERO BODY ─── */
+.hero-body{
+  position:relative;
+  display:grid;
+  grid-template-columns:60px 1fr 60px;
+  min-height:calc(100vh - 200px);
+}
+
+.hero-rail{
+  border-right:1px solid var(--line-light);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;
+  padding:1.5rem 0;
+}
+.hero-rail-r{
+  border-right:none;
+  border-left:1px solid var(--line-light);
+}
+.rail-text{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--gray);
+}
+
+/* Hero center stage */
+.hero-stage{
+  position:relative;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:2rem;
+}
+
+/* Eyebrow */
+.hero-eyebrow{
+  position:absolute;
+  top:2.5rem;left:50%;
+  transform:translateX(-50%);
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);
+  display:flex;align-items:center;gap:0.7rem;
+  white-space:nowrap;
+  opacity:0;
+  animation:fadeIn 1s 0.3s forwards;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--orange);
+}
+/* Handwritten annotation inside hero-message */
+.msg-anchor{
+  position:relative;
+  width:0;
+  display:inline-block;
+  vertical-align:baseline;
+}
+.msg-note{
+  position:absolute;
+  left:50%;bottom:calc(100% + 26px);
+  transform:translateX(-50%) rotate(-2deg);
+  transform-origin:bottom center;
+  font-family:'Caveat',cursive;
+  font-weight:600;
+  font-size:1.5rem;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--orange);
+  white-space:nowrap;
+  line-height:1;
+  pointer-events:none;
+  background:none;
+  padding:0;
+}
+.msg-arrow{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  width:12px;
+  height:15px;
+  margin-left:-6px;
+  color:var(--orange);
+  pointer-events:none;
+  overflow:visible;
+}
+@keyframes fadeIn{to{opacity:1}}
+
+/* Big NYKLA logo */
+.hero-logo{
+  width:min(82vw,1100px);
+  display:block;
+  fill:var(--black);
+  transform-origin:center center;
+  transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-logo path{
+  fill:var(--black);
+  opacity:0;
+  transform:translateY(40px);
+  animation:logoIn 1.1s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-logo path:nth-child(1){animation-delay:0.1s}
+.hero-logo path:nth-child(2){animation-delay:0.18s}
+.hero-logo path:nth-child(3){animation-delay:0.26s}
+.hero-logo path:nth-child(4){animation-delay:0.34s}
+.hero-logo path:nth-child(5){animation-delay:0.42s}
+@keyframes logoIn{to{opacity:1;transform:translateY(0)}}
+
+/* Headline that fades in on scroll */
+.hero-message{
+  position:absolute;
+  bottom:18%;left:50%;
+  transform:translate(-50%,30px);
+  /* Bred nok til at hver setning får én linje på PC */
+  width:min(1000px,90vw);
+  text-align:center;
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  font-size:clamp(1rem,1.6vw,1.35rem);
+  line-height:1.55;
+  text-wrap:balance;
+  color:var(--black);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .9s cubic-bezier(0.16,1,0.3,1), transform .9s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-message.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.hero-message strong{
+  font-weight:500;
+  color:var(--black);
+  background:linear-gradient(transparent 60%, rgba(255,98,0,0.28) 60%);
+  padding:0 0.1em;
+}
+
+/* Scroll indicator */
+.scroll-cue{
+  position:absolute;
+  bottom:2rem;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.7rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);
+  opacity:0;
+  animation:fadeIn 1s 1.2s forwards;
+}
+.scroll-cue .line{
+  width:1px;height:42px;
+  background:linear-gradient(to bottom,var(--orange),transparent);
+  position:relative;overflow:hidden;
+}
+.scroll-cue .line::after{
+  content:'';position:absolute;top:-100%;left:0;
+  width:100%;height:50%;
+  background:var(--orange);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(300%)}
+}
+
+/* HERO BOTTOM BAR (with menu + base) */
+.hero-bottom{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:1.4rem 2.5rem;
+  border-top:1px solid var(--line-light);
+  gap:2rem;
+  position:relative;z-index:5;
+  background:var(--white);
+}
+.hb-left{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gray);
+}
+.hb-base{
+  text-align:center;
+}
+.hb-base-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:0.3rem;
+}
+.hb-base-value{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;letter-spacing:0.04em;
+  color:var(--black);
+}
+.hb-base-value .accent{color:var(--orange)}
+.hb-base-value a,.contact-address a{color:inherit;text-decoration:none;transition:opacity .2s, color .2s}
+.hb-base-value a:hover,.contact-address a:hover{color:var(--orange)}
+.hb-right{
+  display:flex;justify-content:flex-end;align-items:center;gap:1rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.05em;
+  color:var(--gray);
+}
+.hb-clock{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem;letter-spacing:0.05em;color:var(--black);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ─── RØST SIDE TAB (vertical, right edge, hero-aligned) ─── */
+.rost-tab{
+  position:fixed;
+  top:50%;right:0;
+  transform:translateY(-50%);
+  z-index:90;
+  background:var(--blue);
+  color:var(--white);
+  padding:1.4rem 0.65rem;
+  border:none;
+  border-top-left-radius:6px;
+  border-bottom-left-radius:6px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:0.9rem;
+  box-shadow:-4px 0 20px rgba(0,0,0,0.12);
+  transition:padding-right .35s cubic-bezier(0.34,1.56,0.64,1), background .25s;
+  overflow:hidden;
+}
+.rost-tab::before{
+  /* Subtle pulsing glow */
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(255,255,255,0.1) 0%,transparent 70%);
+  opacity:0;
+  transition:opacity .3s;
+}
+.rost-tab:hover{
+  padding-right:1.2rem;
+  background:#0e0ed4;
+}
+.rost-tab:hover::before{opacity:1}
+
+.rost-tab-arrow{
+  width:18px;height:18px;
+  display:grid;place-items:center;
+  color:var(--white);
+  opacity:0.6;
+  transition:transform .3s cubic-bezier(0.34,1.56,0.64,1), opacity .25s;
+}
+.rost-tab:hover .rost-tab-arrow{
+  transform:translateX(4px);
+  opacity:1;
+}
+
+.rost-tab-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;
+  letter-spacing:0.18em;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  color:var(--white);
+  line-height:1;
+}
+
+.rost-tab-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  color:rgba(255,255,255,0.5);
+  line-height:1;
+}
+
+/* ════════════════════════════════════
+   LOGO TICKER — companies we work with
+════════════════════════════════════ */
+.logos-strip{
+  background:var(--white);
+  padding:2.5rem 0;
+  border-top:1px solid var(--line-light);
+  border-bottom:1px solid var(--line-light);
+  overflow:hidden;
+  position:relative;
+}
+.logos-strip-label{
+  position:absolute;top:0.8rem;left:2.5rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);z-index:2;
+}
+.logos-track{
+  display:flex;
+  animation:slideLogos 40s linear infinite;
+  width:max-content;
+  align-items:center;
+  margin-top:0.8rem;
+  --logo-base:48px;
+}
+@media (hover:hover){
+  .logos-track:hover{animation-play-state:paused}
+}
+@keyframes slideLogos{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.logo-item{
+  flex-shrink:0;
+  display:flex;align-items:center;
+  margin-right:5rem;
+  transition:opacity .3s, filter .3s;
+}
+.logo-item img{
+  height:48px;
+  width:auto;
+  object-fit:contain;
+  /* Tvinger alle logoer til samme mørke farge, uansett original */
+  filter:brightness(0);
+  opacity:0.45;
+  transition:opacity .3s, filter .3s;
+}
+.logo-item:hover img{
+  opacity:1;
+}
+.logo-item-text{
+  font-family:'DM Sans',sans-serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:1.5rem;
+  letter-spacing:0.01em;
+  color:#000;
+  opacity:0.45;
+  white-space:nowrap;
+  transition:opacity .3s;
+}
+.logo-item:hover .logo-item-text{opacity:1}
+
+/* ════════════════════════════════════
+   FRAMES STRIP — vertical stills, auto-scrolling track
+════════════════════════════════════ */
+.frames-strip{
+  background:var(--black);
+  padding:2.6rem 0 0.8rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:relative;
+  overflow:hidden;
+}
+.frames-strip-label{
+  position:absolute;top:0.9rem;left:1.2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  z-index:2;
+}
+.frames-row{
+  display:flex;
+  gap:0;
+}
+.frame-item{
+  flex:0 0 calc(100% / 10);
+  aspect-ratio:9/16;
+  overflow:hidden;
+  background:rgba(255,255,255,0.04);
+  border:none;
+  border-radius:0;
+  transition:opacity .35s ease;
+  position:relative;
+}
+.frame-item:hover{
+  opacity:0.85;
+}
+.frame-item img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+}
+@media (max-width:780px){
+  .frames-strip{
+    padding:2.2rem 0 0.6rem;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .frames-strip::-webkit-scrollbar{display:none}
+  .frames-strip-label{left:1rem}
+  .frames-row{
+    padding:0 1rem 0.4rem;
+    gap:0.5rem;
+    scroll-snap-type:x mandatory;
+  }
+  .frame-item{
+    flex:0 0 176px;
+    border-radius:8px;
+    scroll-snap-align:start;
+  }
+}
+
+/* ════════════════════════════════════
+   SECTIONS
+════════════════════════════════════ */
+section{padding:7rem 2.5rem;position:relative}
+section.dark{background:var(--black);color:var(--white)}
+section.light{background:var(--white);color:var(--black)}
+
+.section-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;
+  opacity:0.5;margin-bottom:1.5rem;
+  display:inline-flex;align-items:center;gap:0.7rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:currentColor}
+
+/* ABOUT — fixed alignment */
+#about{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:start;
+  max-width:1200px;
+  margin:0 auto;
+}
+.about-l{
+  /* Top of headline aligns with top of body text */
+  margin-top:0;
+  container-type:inline-size;
+}
+.about-h{
+  font-family:'Bebas Neue',sans-serif;
+  /* Tak på 68 px, og aldri bredere enn kolonnen (13.5cqi), så den lengste
+     linja «Vi bygger mennesker» ikke brytes på brede skjermer */
+  font-size:min(clamp(2.5rem,5vw,4.25rem),13.5cqi);
+  line-height:0.95;letter-spacing:0.005em;
+  /* Bebas Neue has top space inside the line-box; pull headline up so its visual top
+     matches the cap-line of the body text on the right */
+  margin-top:-0.15em;
+}
+.about-h .o{color:var(--orange)}
+.about-body{
+  font-size:1.1rem;line-height:1.75;
+  padding-top:2rem;
+}
+.about-body p:first-child{margin-top:0.4rem}
+.about-body p+p{margin-top:1.5rem}
+.about-body .highlight{
+  background:linear-gradient(transparent 70%, rgba(255,98,0,0.28) 70%);
+  padding:0 0.1em;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* ════════════════════════════════════
+   SLIK JOBBER VI — kickoff, journey, output
+════════════════════════════════════ */
+#tjenester{
+  background:var(--black);
+  color:var(--white);
+  padding:7rem 2.5rem 6rem;
+  overflow:hidden;
+}
+.flow-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,5rem);
+  color:var(--white);
+  line-height:0.92;margin-bottom:1.5rem;
+  max-width:18ch;
+}
+.flow-h .o{color:var(--orange)}
+.flow-intro{
+  color:rgba(255,255,255,0.7);
+  font-size:1rem;line-height:1.6;
+  max-width:620px;margin-bottom:4rem;
+}
+
+/* — Heading aside | compact timeline — */
+.flow-grid{
+  display:grid;
+  grid-template-columns:minmax(280px,360px) 1fr;
+  gap:5rem;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto 5rem;
+}
+.flow-aside{position:relative}
+.flow-loop-hint{
+  display:inline-flex;align-items:center;gap:0.55rem;
+  padding:0.5rem 0.85rem;
+  border:1px dashed rgba(255,98,0,0.4);
+  border-radius:999px;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(255,98,0,0.85);
+  background:rgba(255,98,0,0.04);
+  margin-top:1.2rem;
+}
+.journey-loop-icon{width:13px;height:13px;color:var(--orange);flex-shrink:0}
+
+/* — 3 phase cards — */
+.flow-cards-wrap{
+  display:flex;flex-direction:column;
+  gap:1rem;
+}
+.flow-cards-wrap .flow-loop-hint{
+  align-self:flex-start;
+  margin-top:0;
+}
+.flow-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+}
+.phase-card{
+  position:relative;
+  display:flex;flex-direction:column;
+  gap:0.8rem;
+  padding:1.6rem 1.4rem 1.5rem;
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  transition:border-color .25s, background .25s, transform .25s;
+}
+.phase-card:hover{
+  border-color:rgba(255,98,0,0.45);
+  background:rgba(255,98,0,0.04);
+  transform:translateY(-3px);
+}
+.phase-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;
+}
+.phase-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.6rem;
+  color:var(--orange);
+  line-height:0.9;
+  letter-spacing:0.02em;
+}
+.phase-arrow{
+  width:28px;
+  color:rgba(255,98,0,0.55);
+  flex-shrink:0;
+}
+.phase-arrow svg{width:100%;height:auto;display:block}
+.phase-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;
+  letter-spacing:0.03em;
+  line-height:1;
+  color:var(--white);
+  margin:0;
+}
+.phase-desc{
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;
+  line-height:1.55;
+  color:rgba(255,255,255,0.65);
+  margin:0;
+}
+.phase-list{
+  list-style:none;
+  display:flex;flex-direction:column;
+  gap:0.45rem;
+  margin-top:0.4rem;
+  padding:0;
+}
+.phase-list li{
+  position:relative;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.78);
+  padding-left:1rem;
+}
+.phase-list li::before{
+  content:'';
+  position:absolute;
+  left:0;top:0.5em;
+  width:6px;height:1px;
+  background:var(--orange);
+}
+.phase-list-meta{
+  color:rgba(255,255,255,0.4);
+  font-weight:400;
+}
+.detail-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:0.5rem;
+  min-height:0.7rem;
+}
+.detail-row{
+  display:flex;
+  align-items:baseline;
+  gap:1rem;
+  margin-bottom:0.6rem;
+}
+.detail-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;
+  color:var(--orange);
+  line-height:1;
+  letter-spacing:0.02em;
+}
+.detail-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.7rem;
+  color:var(--white);
+  line-height:1;
+  margin:0;
+  letter-spacing:0.02em;
+}
+.detail-desc{
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  line-height:1.55;
+  color:rgba(255,255,255,0.78);
+  margin:0 0 0.8rem;
+}
+.detail-hint{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+}
+
+/* — Calendar & volume row — */
+.flow-output-row{
+  display:grid;
+  grid-template-columns:1fr minmax(280px,360px);
+  gap:5rem;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto 4rem;
+}
+.flow-output-head{
+  display:flex;flex-direction:column;
+  gap:1rem;
+  align-items:flex-start;
+}
+.output-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  display:flex;align-items:center;gap:0.7rem;
+}
+.output-label::before{content:'';width:24px;height:1px;background:var(--orange)}
+.output-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.8rem,2.8vw,2.6rem);
+  letter-spacing:0.02em;
+  line-height:1;
+  color:var(--white);
+  margin:0;
+}
+.output-title .o{color:var(--orange)}
+.output-desc{
+  color:rgba(255,255,255,0.65);
+  font-size:0.92rem;line-height:1.55;
+  margin:0 0 0.5rem;
+  max-width:38ch;
+}
+
+/* — Segmented volume control (pill toggle) — */
+.vol-segmented{
+  display:inline-flex;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:999px;
+  padding:4px;
+  gap:0;
+}
+.vol-seg{
+  display:inline-flex;align-items:baseline;gap:0.4rem;
+  background:transparent;
+  border:none;
+  border-radius:999px;
+  color:rgba(255,255,255,0.55);
+  cursor:pointer;
+  font-family:inherit;
+  padding:0.55rem 1.2rem;
+  transition:color .25s, background .25s, transform .25s;
+}
+.vol-seg:hover{color:rgba(255,255,255,0.9)}
+.vol-seg.active{
+  background:var(--orange);
+  color:var(--black);
+}
+.vol-seg.active .seg-suffix{color:rgba(0,0,0,0.7)}
+.seg-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;
+  letter-spacing:0.02em;
+  line-height:1;
+}
+.seg-suffix{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
+.vol-cadence{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+}
+.cadence-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,98,0,0.18);
+  animation:cadencePulse 2s ease-in-out infinite;
+}
+@keyframes cadencePulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(255,98,0,0.18)}
+  50%{box-shadow:0 0 0 7px rgba(255,98,0,0.05)}
+}
+.output-platforms{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+  margin-top:0.5rem;
+}
+
+/* — Calendar (clean light card) — */
+.flow-calendar{
+  width:100%;
+  max-width:520px;
+  justify-self:start;
+}
+.cal-card{
+  background:var(--white);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:14px;
+  padding:1.5rem 1.5rem 1.6rem;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), 0 8px 18px -8px rgba(0,0,0,0.3);
+  font-family:'DM Sans',sans-serif;
+  color:var(--black);
+}
+.cal-card-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.cal-month-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;
+  letter-spacing:0.04em;
+  line-height:1;
+  color:var(--black);
+}
+.cal-month-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,0.5);
+}
+.cal-month-meta #cal-count{
+  color:var(--orange);
+  font-weight:700;
+}
+.cal-weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,0.4);
+  margin-bottom:6px;
+}
+.cal-weekdays span{padding:0.25rem 0.3rem;text-align:center}
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+.cal-day{
+  aspect-ratio:1/1;
+  border-radius:8px;
+  background:#f6f6f3;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  transition:all .3s ease;
+}
+.cal-day.empty{background:transparent}
+.cal-day .cal-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.02em;
+  color:rgba(0,0,0,0.4);
+  font-weight:600;
+}
+.cal-event{
+  position:absolute;
+  bottom:5px;left:50%;
+  transform:translateX(-50%) scale(0.5);
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--white);
+  opacity:0;
+  transition:opacity .35s ease, transform .35s ease;
+}
+.cal-day.has-video{
+  background:var(--orange);
+  box-shadow:0 4px 12px -4px rgba(255,98,0,0.5);
+}
+.cal-day.has-video .cal-num{
+  color:var(--white);
+  font-weight:700;
+  font-size:0.7rem;
+}
+.cal-day.has-video .cal-event{
+  opacity:1;
+  transform:translateX(-50%) scale(1);
+}
+.cal-day.has-video:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 20px -6px rgba(255,98,0,0.65);
+}
+
+.platforms-list{
+  display:flex;flex-wrap:wrap;
+  gap:0.5rem;
+  align-content:flex-start;
+}
+.platform-pill{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.85);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:999px;
+  padding:0.55rem 1.1rem;
+  background:rgba(255,255,255,0.03);
+}
+.platform-pill.primary{
+  border-color:rgba(255,98,0,0.5);
+  color:var(--orange);
+  background:rgba(255,98,0,0.06);
+}
+.platform-pill.secondary{
+  border-style:dashed;
+  color:rgba(255,255,255,0.55);
+}
+
+.flow-side-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:999px;
+  padding:0.85rem 1.4rem;
+  color:rgba(255,255,255,0.85);
+  transition:all .25s;
+}
+.flow-side-cta:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:var(--black);
+}
+
+/* ════════════════════════════════════
+   NYKLA PORTALEN
+════════════════════════════════════ */
+#portalen{
+  background:var(--white);
+  color:var(--black);
+  padding:7rem 2.5rem;
+  overflow:hidden;
+}
+.portal-grid{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:5rem;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto;
+}
+.portal-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,5.5vw,5.5rem);
+  line-height:0.92;
+  letter-spacing:0.005em;
+  margin:0.6rem 0 1.5rem;
+}
+.portal-h .o{color:var(--orange)}
+.portal-desc{
+  font-size:1.05rem;line-height:1.7;
+  color:rgba(0,0,0,0.7);
+  max-width:48ch;
+  margin-bottom:2.5rem;
+}
+.portal-cta{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--black);
+  border-bottom:1px solid var(--black);
+  padding-bottom:0.35rem;
+  transition:color .25s, border-color .25s, gap .25s;
+}
+.portal-cta:hover{
+  color:var(--orange);
+  border-color:var(--orange);
+  gap:0.8rem;
+}
+.portal-features{
+  list-style:none;
+  display:flex;flex-direction:column;
+  gap:1.2rem;
+}
+.portal-features li{
+  display:flex;gap:1.2rem;
+  align-items:flex-start;
+}
+.portal-feat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;
+  color:var(--orange);
+  line-height:1;
+  flex-shrink:0;
+  width:28px;
+}
+.portal-feat-name{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.14em;
+  text-transform:uppercase;
+  margin-bottom:0.3rem;
+}
+.portal-feat-desc{
+  font-size:0.92rem;line-height:1.55;
+  color:rgba(0,0,0,0.6);
+}
+
+/* Portal mockup (browser frame) */
+.portal-mockup{
+  background:var(--white);
+  border:1px solid rgba(0,0,0,0.1);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.18), 0 8px 18px -8px rgba(0,0,0,0.08);
+  font-family:'DM Sans',sans-serif;
+}
+.mockup-bar{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.7rem 1rem;
+  background:#f4f4f2;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+.mockup-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(0,0,0,0.12);
+}
+.mockup-dot:nth-child(1){background:#ff5f57}
+.mockup-dot:nth-child(2){background:#febc2e}
+.mockup-dot:nth-child(3){background:#28c840}
+.mockup-url{
+  margin-left:auto;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.06em;
+  color:rgba(0,0,0,0.4);
+  background:var(--white);
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:999px;
+  padding:0.25rem 0.7rem;
+}
+.mockup-body{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  min-height:300px;
+}
+.mockup-sidebar{
+  background:#fafaf8;
+  border-right:1px solid rgba(0,0,0,0.06);
+  padding:1.2rem 1rem;
+}
+.mockup-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:0.06em;
+  color:var(--black);
+  margin-bottom:1.4rem;
+}
+.mockup-logo span{color:var(--orange)}
+.mockup-nav{display:flex;flex-direction:column;gap:0.4rem}
+.mockup-nav-item{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,0.45);
+  padding:0.45rem 0.7rem;
+  border-radius:4px;
+}
+.mockup-nav-item.active{
+  background:rgba(255,98,0,0.1);
+  color:var(--orange);
+}
+.mockup-main{
+  padding:1.2rem 1.2rem 1.4rem;
+  display:flex;flex-direction:column;gap:0.6rem;
+}
+.mockup-main-h{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,0.4);
+  margin-bottom:0.4rem;
+}
+.mockup-row{
+  display:flex;align-items:center;gap:0.8rem;
+  padding:0.6rem 0.7rem;
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:6px;
+  background:var(--white);
+}
+.mockup-thumb{
+  width:46px;height:32px;
+  border-radius:3px;
+  background:linear-gradient(135deg,#1a1a1a,#3a3a3a);
+  flex-shrink:0;
+}
+.mockup-meta{flex:1;display:flex;flex-direction:column;gap:0.4rem;min-width:0}
+.mockup-line{
+  height:7px;border-radius:2px;
+  background:rgba(0,0,0,0.1);
+}
+.mockup-line.short{width:50%;background:rgba(0,0,0,0.06)}
+.mockup-status{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  padding:0.3rem 0.6rem;
+  border-radius:999px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.mockup-status.approved{background:rgba(40,200,64,0.12);color:#1e8c2e}
+.mockup-status.pending{background:rgba(0,0,0,0.06);color:rgba(0,0,0,0.55)}
+.mockup-status.review{background:rgba(255,98,0,0.12);color:var(--orange)}
+
+/* ════════════════════════════════════
+   HVORFOR OSS (reasons grid)
+════════════════════════════════════ */
+.reasons-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:2px;
+  margin-bottom:5rem;
+  background:rgba(255,255,255,0.06);
+}
+.reason{
+  background:var(--black);
+  padding:3rem 2.5rem;
+  position:relative;
+  transition:background .3s;
+}
+.reason:hover{background:#0d0d0d}
+.reason-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3rem;
+  color:var(--orange);
+  line-height:0.9;
+  margin-bottom:1.5rem;
+  letter-spacing:0.02em;
+}
+.reason-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.6rem,2.2vw,2rem);
+  letter-spacing:0.03em;
+  color:var(--white);
+  margin-bottom:1rem;
+  line-height:1.05;
+}
+.reason-body{
+  font-size:0.95rem;
+  line-height:1.65;
+  color:rgba(255,255,255,0.7);
+  font-weight:300;
+}
+
+/* ════════════════════════════════════
+   PAKKER
+════════════════════════════════════ */
+#prosess{overflow:hidden;background:var(--black);color:var(--white)}
+.services-inner{max-width:1200px;margin:0 auto}
+/* Tjenester: overskriften står alene etter at prosesskortene flyttet ut */
+.flow-grid-solo{grid-template-columns:1fr;margin-bottom:4rem}
+.flow-grid-solo .flow-intro{margin-bottom:0}
+/* Datapunkt-teller: under «Hei, vi er Nykla» på lys bakgrunn */
+.data-counter.data-counter-lys{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid rgba(0,0,0,0.12)}
+.data-counter-lys .data-counter-lead{color:rgba(0,0,0,0.75)}
+.data-counter-lys .data-counter-label{color:rgba(0,0,0,0.5)}
+.data-counter{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:0.6rem 1.4rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+.data-counter-lead{
+  flex-basis:100%;margin:0 0 0.2rem;
+  font-size:1rem;line-height:1.5;color:rgba(255,255,255,0.85);
+}
+.data-counter-num{
+  min-width:7ch;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.6rem,5vw,4rem);line-height:1;
+  color:var(--orange);
+}
+.data-counter-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+}
+.services-top{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;gap:2rem;
+}
+.services-desc strong{
+  color:var(--orange);
+  font-weight:600;
+}
+
+/* — Deliverables timeline — */
+.del-section{
+  margin-bottom:5rem;
+}
+.del-section-label{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:1.6rem;
+}
+.del-bullet{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,98,0,0.18);
+  display:inline-block;
+  animation:cadencePulse 2s ease-in-out infinite;
+}
+.del-track{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr auto 1.1fr auto 1.1fr;
+  gap:0.6rem;
+  align-items:stretch;
+}
+.del{
+  display:flex;flex-direction:column;
+  gap:0.5rem;
+  padding:1.4rem 1.3rem 1.3rem;
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px;
+  transition:border-color .25s, background .25s;
+}
+.del:hover{
+  border-color:rgba(255,98,0,0.35);
+  background:rgba(255,98,0,0.04);
+}
+.del-day{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--orange);
+}
+.del-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;
+  letter-spacing:0.03em;
+  line-height:1;
+  color:var(--white);
+  margin:0;
+}
+.del-desc{
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;
+  line-height:1.5;
+  color:rgba(255,255,255,0.65);
+  margin:0;
+}
+.del-shoot{
+  background:rgba(255,98,0,0.08);
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,98,0,0.08);
+}
+.del-shoot .del-day{color:var(--white);font-weight:700}
+.del-shoot .del-name{color:var(--orange)}
+.del-shoot:hover{
+  background:rgba(255,98,0,0.12);
+}
+.del-arrow{
+  align-self:center;
+  width:22px;
+  color:rgba(255,98,0,0.5);
+}
+.del-arrow svg{width:100%;height:auto;display:block}
+.del-arrow-shoot{color:var(--orange)}
+.services-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);
+  color:var(--orange);line-height:0.9;
+}
+.services-desc{
+  max-width:340px;text-align:right;
+  margin-right:4rem;
+  font-size:0.95rem;line-height:1.7;opacity:0.7;
+}
+.pakker-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;margin-bottom:2rem;
+}
+.pakke{
+  background:var(--white);color:var(--black);
+  padding:3rem;position:relative;overflow:hidden;
+  transition:transform .4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pakke:hover{transform:translateY(-8px)}
+.pakke.featured{background:var(--orange);color:var(--black)}
+.pakke-badge{
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;
+  background:var(--black);color:var(--white);
+  padding:0.3rem 0.8rem;border-radius:999px;margin-bottom:1.5rem;
+}
+.pakke.featured .pakke-badge{background:rgba(0,0,0,0.18);color:var(--black)}
+.pakke-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,4.5vw,4.5rem);
+  line-height:0.9;margin-bottom:0.4rem;
+}
+.pakke-sub{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.12em;
+  opacity:0.6;margin-bottom:2rem;
+}
+.pakke-list{list-style:none;margin-bottom:2.5rem}
+.pakke-list li{
+  display:flex;align-items:center;gap:0.7rem;
+  font-size:0.92rem;padding:0.6rem 0;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  font-weight:400;
+}
+.pakke.featured .pakke-list li{border-bottom-color:rgba(0,0,0,0.15)}
+.pakke-list li::before{
+  content:'+';font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;color:var(--orange);
+  flex-shrink:0;width:14px;
+}
+.pakke.featured .pakke-list li::before{color:var(--black)}
+.pakke-duration{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;opacity:0.5;
+  margin-bottom:2rem;
+}
+.pakke-btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  border:1.5px solid var(--black);
+  border-radius:999px;padding:0.65rem 1.4rem;
+  transition:all .25s;
+}
+.pakke-btn:hover{background:var(--black);color:var(--white)}
+.pakke.featured .pakke-btn:hover{background:var(--black);color:var(--orange)}
+
+.pakke-bridge{
+  text-align:center;
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gray);
+  margin:3rem 0 1rem;
+  display:flex;align-items:center;gap:1rem;
+  justify-content:center;
+}
+.pakke-bridge::before,.pakke-bridge::after{
+  content:'';width:50px;height:1px;background:var(--orange);
+}
+
+/* Service rows */
+.svc-rows{margin-top:5rem}
+.svc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 0;
+  border-top:1px solid var(--line);
+  transition:padding-left .4s cubic-bezier(0.16,1,0.3,1);
+}
+.svc-row:last-child{border-bottom:1px solid var(--line)}
+.svc-row:hover{padding-left:1.5rem}
+.svc-row:hover .svc-name{color:var(--orange)}
+.svc-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,4.5vw,4rem);
+  color:var(--white);
+  transition:color .25s;
+}
+.svc-num{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--gray)}
+
+/* — Expandable svc row (Podcast) — */
+.svc-row-trigger{
+  width:100%;
+  background:none;border:none;
+  font:inherit;color:inherit;
+  cursor:pointer;
+  text-align:left;
+  appearance:none;
+}
+.svc-row-meta{
+  display:flex;align-items:center;gap:1rem;
+}
+.svc-chevron{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;
+  color:rgba(255,255,255,0.5);
+  transition:transform .35s cubic-bezier(0.16,1,0.3,1), color .25s;
+}
+.svc-chevron svg{width:100%;height:100%;display:block}
+.svc-row-trigger[aria-expanded="true"] .svc-chevron{transform:rotate(180deg);color:var(--orange)}
+.svc-row-trigger[aria-expanded="true"] .svc-name{color:var(--orange)}
+
+.svc-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .55s cubic-bezier(0.16,1,0.3,1);
+  border-bottom:1px solid var(--line);
+  margin-top:-1px; /* collapse with row's bottom border */
+}
+.svc-panel-clip{overflow:hidden}
+.svc-panel.open{grid-template-rows:1fr}
+
+.svc-panel-inner{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:4rem;
+  padding:2.5rem 0 3.5rem;
+}
+.svc-panel-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:1.4rem;
+}
+
+.svc-checklist{
+  list-style:none;padding:0;margin:0;
+  display:flex;flex-direction:column;
+}
+.svc-checklist li{
+  display:flex;align-items:center;gap:0.9rem;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  color:rgba(255,255,255,0.88);
+  padding:0.75rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.svc-checklist li:last-child{border-bottom:none}
+.svc-checklist li::before{
+  content:'';
+  flex:0 0 auto;
+  width:14px;height:14px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23ff6200' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 7 L6 11 L12 3'/></svg>") no-repeat center / contain;
+}
+
+.svc-deliv-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:1.5rem;
+  align-items:start;
+}
+.svc-deliv{
+  display:flex;flex-direction:column;gap:0.6rem;
+}
+.svc-deliv-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+}
+.svc-deliv-frame{
+  width:100%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px;
+  overflow:hidden;
+  position:relative;
+}
+.svc-deliv-frame img,
+.svc-deliv-frame video,
+.svc-deliv-frame iframe{
+  width:100%;height:100%;display:block;
+  object-fit:cover;border:none;
+}
+.svc-deliv-frame-square{aspect-ratio:1/1}
+.svc-deliv-frame-16by9{aspect-ratio:16/9}
+.svc-deliv-frame-9by16{aspect-ratio:9/16;max-width:60%}
+
+.svc-panel-lead{
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  line-height:1.55;
+  color:rgba(255,255,255,0.8);
+  margin:0 0 1.5rem;
+  max-width:34rem;
+}
+.svc-panel-lead strong{color:var(--white);font-weight:600}
+
+.svc-stats{
+  display:flex;gap:2.4rem;
+  margin-top:1.6rem;padding-top:1.4rem;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.svc-stat{display:flex;flex-direction:column;gap:0.3rem}
+.svc-stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.3rem;color:var(--orange);
+  line-height:1;
+}
+.svc-stat-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+}
+
+@media (max-width:900px){
+  .svc-panel-inner{
+    grid-template-columns:1fr;
+    gap:2rem;
+    padding:1.8rem 0 2.6rem;
+  }
+  .svc-panel-lead{font-size:0.95rem;margin-bottom:1.3rem}
+  .svc-checklist li{font-size:0.92rem;padding:0.65rem 0;gap:0.75rem}
+  .svc-deliv-grid{
+    grid-template-columns:1fr;
+    gap:1.3rem;
+  }
+  .svc-deliv-frame-9by16{
+    max-width:55%;
+    align-self:center;
+  }
+  .svc-stats{
+    gap:1.4rem;
+    flex-wrap:wrap;
+    margin-top:1.3rem;
+    padding-top:1.2rem;
+  }
+  .svc-stat-num{font-size:1.9rem}
+  .svc-row-meta{gap:0.7rem}
+}
+
+/* Team */
+#team{overflow:hidden;background:var(--black);color:var(--white)}
+.team-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);
+  color:var(--orange);margin-bottom:4rem;line-height:0.9;
+}
+.team-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4rem;position:relative}
+.team-stripe{
+  position:absolute;top:50%;left:-3rem;right:-3rem;
+  height:50px;background:var(--orange);
+  transform:translateY(-50%);z-index:0;
+}
+.member{position:relative;z-index:1;text-align:center}
+.member-placeholder{
+  width:100%;aspect-ratio:3/4;
+  background:#141414;border:1px solid #222;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;color:#2a2a2a;margin-bottom:1.4rem;
+  transition:transform .4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.member:hover .member-placeholder{transform:translateY(-6px) rotate(-1deg)}
+.member-photo{
+  width:100%;height:auto;aspect-ratio:3/4;
+  object-fit:cover;
+  display:block;
+  background:#141414;
+  margin-bottom:1.4rem;
+  transition:transform .4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.member:hover .member-photo{transform:translateY(-6px) rotate(-1deg)}
+.member-name{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;color:var(--orange);
+  letter-spacing:0.04em;margin-bottom:0.3rem;
+}
+.member-detail{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.6}
+/* Sju i én rad: litt tettere på mellomstore skjermer */
+@media (min-width:901px) and (max-width:1199px){
+  .team-grid{gap:1rem}
+  .member-name{font-size:0.6rem}
+  .member-detail{font-size:0.72rem;line-height:1.5}
+}
+
+/* Contact */
+#contact{display:grid;grid-template-columns:1fr 3fr;gap:4rem;align-items:start}
+.contact-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,5rem);color:var(--black);line-height:0.9}
+.contact-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:2.5rem}
+.contact-col-label{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-bottom:0.6rem}
+.contact-col-name{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--orange);margin-bottom:0.25rem}
+.contact-col-email{font-family:'Space Mono',monospace;font-size:0.68rem;opacity:0.6;transition:opacity .2s}
+.contact-col-email:hover{opacity:1;color:var(--orange)}
+.contact-cta{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  margin-top:2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--white);background:var(--black);
+  border:1px solid var(--black);border-radius:999px;
+  padding:0.95rem 1.5rem;
+  transition:background .25s,border-color .25s;
+}
+.contact-cta:hover{background:var(--orange);border-color:var(--orange)}
+.contact-address{margin-top:3rem;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;color:var(--gray)}
+/* Kontaktskjema */
+.contact-form{padding-top:2.5rem;max-width:760px;scroll-margin-top:7rem}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem}
+.cf-full{grid-column:1 / -1}
+.cf-field{display:flex;flex-direction:column;gap:0.45rem}
+.cf-label{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray)}
+.cf-field input,.cf-field textarea{
+  font:inherit;font-size:1rem;color:var(--black);background:transparent;
+  border:0;border-bottom:1px solid rgba(8,8,8,.25);border-radius:0;
+  padding:0.55rem 0;outline:none;transition:border-color .2s;resize:vertical;
+}
+.cf-field textarea{min-height:6.5rem;line-height:1.5}
+.cf-field input:focus,.cf-field textarea:focus{border-bottom-color:var(--orange)}
+.cf-field.ugyldig input,.cf-field.ugyldig textarea{border-bottom-color:#c62828}
+.cf-err{font-style:normal;font-family:'Space Mono',monospace;font-size:0.6rem;color:#c62828;min-height:0.9em}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:0.6rem}
+.cf-actions .contact-cta{cursor:pointer;margin-top:0}
+.cf-actions .contact-cta[disabled]{opacity:.55;cursor:wait}
+.cf-note{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.06em;color:var(--gray);max-width:30ch;line-height:1.5}
+.cf-status{font-family:'Space Mono',monospace;font-size:0.65rem;line-height:1.6;color:#c62828;margin-top:1rem}
+.cf-status:empty{display:none}
+.cf-status a{color:inherit;text-decoration:underline}
+.cf-takk{padding-top:2.5rem;max-width:760px;outline:none}
+.cf-takk-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,3rem);line-height:0.95;color:var(--orange);margin-bottom:0.6rem}
+.cf-takk p{font-size:1rem;color:var(--black);opacity:.75}
+.contact-direct-label{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-top:4rem;padding-top:1.5rem;border-top:1px solid rgba(8,8,8,.12)}
+.contact-direct-label + .contact-cols{padding-top:1.5rem}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--line);
+  padding:1.4rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--black);
+}
+.footer-left{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange)}
+.footer-socials{display:flex;gap:0.5rem}
+.social-pill{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:999px;padding:0.35rem 0.9rem;
+  color:rgba(255,255,255,0.7);
+  transition:all .2s;
+}
+.social-pill:hover{background:var(--orange);border-color:var(--orange);color:var(--black)}
+
+/* Reveals */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(0.16,1,0.3,1),transform .9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}
+.reveal-d2{transition-delay:0.2s}
+.reveal-d3{transition-delay:0.3s}
+
+/* ════════════════════════════════════
+   RØST PAGE
+════════════════════════════════════ */
+#rost-page{
+  background:
+    radial-gradient(ellipse 90% 70% at 15% 0%, rgba(120,120,255,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 80% at 90% 100%, rgba(0,0,40,0.35) 0%, transparent 65%),
+    var(--blue);
+  color:var(--white);
+  min-height:100vh;
+}
+#rost-page nav.rost-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 2.5rem;
+  background:var(--white);
+  color:var(--black);
+  border-bottom:1px solid var(--line-light);
+  position:sticky;top:0;z-index:10;
+}
+.rost-back{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--black);
+  display:flex;align-items:center;gap:0.6rem;
+  transition:color .2s;
+}
+.rost-back:hover{color:var(--orange)}
+.rost-back::before{content:'←'}
+.rost-brand-mini{display:flex;align-items:center;gap:1.1rem}
+.rost-brand-mini .rost-brand-logo{height:38px;width:auto;display:block}
+.rost-brand-mini .x{
+  font-family:'Space Mono',monospace;font-size:1rem;
+  color:var(--gray);letter-spacing:0.12em;
+}
+.rost-brand-mini svg{height:32px;width:auto;fill:var(--black)}
+
+.rost-body{padding:5rem 2.5rem 4rem;max-width:1400px;margin:0 auto}
+
+/* Split hero: logo left, stats right */
+.rost-hero-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  padding-bottom:5rem;
+  margin-bottom:5rem;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.rost-hero-logo-col{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2rem;
+}
+.rost-hero-logo-img{
+  width:min(100%,340px);
+  display:block;
+}
+.rost-hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.9rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+}
+.rost-hero-meta .sep{color:rgba(255,255,255,0.2)}
+.rost-hero-meta .live-mark{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  color:var(--orange);
+}
+.rost-hero-meta .live-mark::before{
+  content:'';width:6px;height:6px;background:var(--orange);
+  border-radius:50%;
+  animation:rost-pulse 2s ease-in-out infinite;
+}
+@keyframes rost-pulse{
+  0%,100%{opacity:1}
+  50%{opacity:0.3}
+}
+.rost-hero-tagline{
+  font-size:0.95rem;line-height:1.7;
+  color:rgba(255,255,255,0.75);
+  font-weight:300;
+  max-width:46ch;
+  margin:0;
+}
+.rost-hero-stats-col{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+/* Refresh button */
+.rost-refresh{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:999px;padding:0.55rem 1.1rem;
+  background:none;color:rgba(255,255,255,0.7);
+  transition:all .2s;
+  cursor:pointer;
+}
+.rost-refresh:hover{background:var(--white);color:var(--blue);border-color:var(--white)}
+
+/* Stats — typography-driven, lives inside split hero stats column */
+.stat-card{
+  background:none;
+  padding:1.8rem 0 1.6rem;
+  border-top:1px solid rgba(255,255,255,0.12);
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:end;
+  gap:0.4rem 1rem;
+  transition:none;
+}
+.stat-card:last-of-type{border-bottom:1px solid rgba(255,255,255,0.12)}
+.stat-card:hover{background:none}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.6rem,7vw,6.5rem);
+  line-height:0.88;
+  color:var(--white);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-0.03em;
+  grid-column:1 / -1;
+  margin-bottom:0.3rem;
+}
+.stat-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.65);
+  grid-column:1;grid-row:2;
+  margin-bottom:0;
+}
+.stat-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  display:flex;align-items:center;gap:0.45rem;
+  grid-column:2;grid-row:2;
+  margin-top:0;
+}
+.stat-meta::before{
+  content:'';width:6px;height:6px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:50%;
+  flex-shrink:0;
+}
+.stat-meta.live::before{
+  background:var(--orange);
+  border-color:var(--orange);
+  animation:rost-pulse 2s ease-in-out infinite;
+}
+
+.rost-updated{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  margin-top:1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.rost-intro{
+  font-size:1.05rem;line-height:1.7;
+  color:rgba(255,255,255,0.85);
+  max-width:60ch;
+  margin-bottom:3.5rem;
+  font-weight:300;
+}
+.rost-config{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:1.5rem 2rem;margin-bottom:2rem;font-family:'Space Mono',monospace;font-size:0.65rem;line-height:1.8;color:rgba(255,255,255,0.4)}
+.rost-config code{color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.08);padding:0.1em 0.4em;border-radius:3px}
+
+.videos-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);color:rgba(255,255,255,0.55);margin-bottom:2rem;letter-spacing:0.02em}
+.videos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.video-card{background:rgba(255,255,255,0.05);overflow:hidden;transition:background .3s,transform .4s cubic-bezier(0.34,1.56,0.64,1)}
+.video-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-4px)}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a0a22;transition:opacity .3s}
+.video-card:hover .video-thumb{opacity:0.85}
+.video-info{padding:1.2rem 1.4rem}
+.video-title{font-size:0.88rem;font-weight:400;line-height:1.45;margin-bottom:0.5rem;color:rgba(255,255,255,0.9)}
+.video-meta{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.06em;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.video-placeholder{width:100%;aspect-ratio:16/9;background:#0a0a22;display:flex;align-items:center;justify-content:center}
+.video-placeholder-icon{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:1.1rem;color:rgba(255,255,255,0.3)}
+
+
+
+/* ════════════════════════════════════
+   MOBILE FLOATBAR + MENU
+   (hidden on desktop, shown on mobile)
+════════════════════════════════════ */
+.mobile-floatbar{display:none}
+.mobile-menu{display:none}
+
+@media(max-width:900px){
+  .mobile-floatbar{
+    display:flex;
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:120;
+    align-items:center;
+    justify-content:space-between;
+    padding:0.65rem 1rem;
+    background:rgba(245,242,237,0.88);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(0,0,0,0.05);
+  }
+  .mobile-menu{display:block}
+}
+
+.mfb-brand{
+  display:flex;align-items:center;gap:0.35rem;
+  background:none;border:none;padding:0;cursor:pointer;
+}
+.mfb-brand svg{height:20px;width:auto;fill:var(--black)}
+.mfb-brand .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--orange);
+  display:inline-block;
+}
+.mfb-actions{
+  display:flex;align-items:center;gap:0.55rem;
+}
+.mfb-login{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--black);
+  border:1px solid var(--black);
+  border-radius:999px;
+  padding:0.55rem 0.95rem;
+}
+.mfb-login svg{width:10px;height:10px}
+.mfb-contact{
+  display:inline-flex;align-items:center;
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--white);background:var(--black);
+  border:1px solid var(--black);
+  border-radius:999px;
+  padding:0.55rem 0.95rem;
+}
+@media(max-width:374px){
+  .mfb-actions{gap:0.4rem}
+  .mfb-contact,.mfb-login{padding:0.5rem 0.7rem;letter-spacing:0.1em}
+  .mfb-login svg{display:none}
+}
+.mfb-hamburger{
+  position:relative;
+  width:42px;height:42px;
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.2);
+  border-radius:50%;
+  cursor:pointer;
+  padding:0;
+}
+.mfb-hamburger span{
+  position:absolute;
+  left:50%;top:50%;
+  width:18px;height:1.6px;
+  background:var(--black);
+  border-radius:2px;
+  transform-origin:center;
+  transition:transform .3s cubic-bezier(0.16,1,0.3,1), opacity .2s;
+}
+.mfb-hamburger span:nth-child(1){transform:translate(-50%,calc(-50% - 5px))}
+.mfb-hamburger span:nth-child(2){transform:translate(-50%,-50%)}
+.mfb-hamburger span:nth-child(3){transform:translate(-50%,calc(-50% + 5px))}
+body.menu-open .mfb-hamburger span:nth-child(1){
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+body.menu-open .mfb-hamburger span:nth-child(2){
+  opacity:0;
+}
+body.menu-open .mfb-hamburger span:nth-child(3){
+  transform:translate(-50%,-50%) rotate(-45deg);
+}
+
+/* Mobile menu overlay */
+.mobile-menu{
+  position:fixed;inset:0;
+  z-index:115;
+  background:var(--white);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s cubic-bezier(0.16,1,0.3,1);
+}
+.mobile-menu.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.mobile-menu-inner{
+  height:100%;
+  display:flex;flex-direction:column;
+  padding:5.2rem 1.6rem 2rem;
+  overflow-y:auto;
+}
+.mobile-menu-section-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.6rem;
+  opacity:0;
+  transition:opacity .3s .15s;
+}
+.mobile-menu-section-label::before{
+  content:'';width:24px;height:1px;background:var(--orange);
+}
+.mobile-menu.open .mobile-menu-section-label{opacity:1}
+.mobile-menu-nav{
+  display:flex;flex-direction:column;
+  margin-bottom:2rem;
+}
+.mobile-menu-nav a{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;
+  letter-spacing:0.03em;
+  color:var(--black);
+  padding:0.7rem 0;
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  display:flex;align-items:center;justify-content:space-between;
+  transform:translateX(-16px);
+  opacity:0;
+  transition:transform .45s cubic-bezier(0.16,1,0.3,1), opacity .35s;
+}
+.mobile-menu-nav a::after{
+  content:'→';
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  font-size:1.1rem;
+  color:var(--orange);
+  opacity:0;
+  transform:translateX(-4px);
+  transition:opacity .2s, transform .2s;
+}
+.mobile-menu-nav a:hover::after,
+.mobile-menu-nav a:active::after{
+  opacity:1;transform:translateX(0);
+}
+.mobile-menu.open .mobile-menu-nav a{
+  transform:translateX(0);
+  opacity:1;
+}
+.mobile-menu.open .mobile-menu-nav a:nth-child(1){transition-delay:.10s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(2){transition-delay:.15s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(3){transition-delay:.20s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(4){transition-delay:.25s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(5){transition-delay:.30s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(6){transition-delay:.35s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(7){transition-delay:.40s}
+
+.mobile-menu-rost{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--blue);
+  color:var(--white);
+  padding:1.15rem 1.3rem;
+  border-radius:10px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;
+  letter-spacing:0.08em;
+  margin-bottom:1.5rem;
+  cursor:pointer;border:none;width:100%;
+  opacity:0;transform:translateY(10px);
+  transition:transform .45s .42s cubic-bezier(0.16,1,0.3,1), opacity .35s .42s;
+}
+.mobile-menu-rost-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+}
+.mobile-menu.open .mobile-menu-rost{
+  opacity:1;transform:translateY(0);
+}
+.mobile-menu-foot{
+  margin-top:auto;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(0,0,0,0.06);
+  display:flex;flex-direction:column;gap:0.4rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gray);
+  opacity:0;
+  transition:opacity .35s .5s;
+}
+.mobile-menu.open .mobile-menu-foot{opacity:1}
+.mobile-menu-foot a{color:var(--black)}
+.mobile-menu-foot a:hover{color:var(--orange)}
+
+/* Body lock when menu open */
+body.menu-open{overflow:hidden}
+
+/* RØST tab hidden on small screens — it lives in the menu now */
+@media(max-width:700px){
+  .rost-tab{display:none}
+}
+
+/* Hide mobile floatbar when RØST page is active — rost-nav handles
+   navigation there, so we avoid stacking two top bars. */
+@media(max-width:900px){
+  body:has(#rost-page.active) .mobile-floatbar{display:none}
+}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  .hero-topbar{display:none}
+  .hero{padding-top:56px}
+  .logos-strip{
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .logos-strip::-webkit-scrollbar{display:none}
+  .logos-track{
+    --logo-base:32px;
+    animation:none;
+    padding:0 1.2rem;
+  }
+  .logo-item{margin-right:2.5rem}
+  .logo-item-text{font-size:1rem}
+  .hero-body{grid-template-columns:1fr}
+  .hero-rail{display:none}
+  .hero-stage{padding:3rem 1.2rem 1.5rem}
+  .hero-eyebrow{top:2rem;font-size:0.5rem;gap:0.5rem}
+  .hero-eyebrow::before,.hero-eyebrow::after{width:18px}
+  .hero-message{position:relative;left:auto;bottom:auto;transform:translateY(20px);margin-top:2rem;padding:0 1rem}
+  .hero-message.show{transform:translateY(0)}
+  .hero-br{display:none}
+  .scroll-cue{position:relative;bottom:auto;left:auto;transform:none;margin-top:0.6rem}
+  .hero-bottom{grid-template-columns:1fr;gap:0.7rem;padding:1rem 1rem 1.2rem;text-align:center}
+  .hb-left{display:none}
+  .hb-right{display:none}
+  .rost-tab{
+    padding:0.9rem 0.5rem;
+    gap:0.6rem;
+  }
+  .rost-tab-label{font-size:1rem}
+  .rost-tab-meta{display:none}
+  .rost-tab-arrow{width:14px;height:14px}
+  section{padding:4rem 1.2rem}
+  #tjenester{padding-top:2rem}
+  #about{grid-template-columns:1fr;gap:2rem}
+  .pakker-grid{grid-template-columns:1fr}
+  .reasons-grid{grid-template-columns:1fr}
+  .del-track{grid-template-columns:1fr;gap:0.6rem}
+  .del-arrow{transform:rotate(90deg);justify-self:center}
+  .flow-grid{grid-template-columns:1fr;gap:2.5rem}
+  .flow-aside{position:static}
+  .flow-cards{grid-template-columns:1fr;gap:1rem}
+  .phase-card{padding:1.3rem 1.2rem 1.2rem}
+  .phase-arrow{transform:rotate(90deg)}
+  .phase-card:last-child .phase-arrow{display:none}
+  .flow-output-row{grid-template-columns:1fr;gap:2rem}
+  .flow-output-row .flow-calendar{order:1}
+  .flow-output-row .flow-output-head{order:2}
+  .flow-calendar{max-width:100%;justify-self:stretch}
+  .vol-segmented{align-self:flex-start}
+  .cal-card{padding:1.1rem 1rem 1.2rem}
+  .cal-month-name{font-size:1.2rem}
+  .cal-weekdays{font-size:0.45rem;gap:3px}
+  .cal-weekdays span{padding:0.2rem}
+  .cal-grid{gap:3px}
+  .cal-day{border-radius:5px}
+  .cal-day .cal-num{font-size:0.55rem}
+  .cal-day.has-video .cal-num{font-size:0.6rem}
+  .portal-grid{grid-template-columns:1fr;gap:3rem}
+  .portal-mockup{font-size:0.9rem}
+  .mockup-body{grid-template-columns:120px 1fr}
+  .mockup-thumb{width:38px;height:26px}
+  .team-grid{grid-template-columns:repeat(2,1fr);gap:1.6rem 1rem}
+  /* Femte medlem alene på siste rad: midtstilt, ikke hengende til venstre */
+  .member:last-child:nth-child(odd of .member){grid-column:1 / -1;justify-self:center;width:calc(50% - 0.5rem)}
+  .member-photo{margin-bottom:0.9rem}
+  .team-stripe{top:82%;height:36px}
+  #contact{grid-template-columns:1fr}
+  .contact-cols{grid-template-columns:1fr}
+  .cf-grid{grid-template-columns:1fr}
+  .contact-form{padding-top:0}
+  .contact-direct-label{margin-top:3rem}
+  .services-top{flex-direction:column;align-items:flex-start}
+  .services-desc{text-align:left;max-width:100%;margin-right:0}
+  #rost-page nav.rost-nav{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    padding:0.85rem 1rem;
+    gap:0.8rem;
+  }
+  .rost-nav-spacer{display:none}
+  .rost-back{
+    justify-self:start;
+    gap:0.45rem;
+    padding:0.75rem 1.05rem;
+    border:1px solid var(--black);
+    border-radius:999px;
+    background:transparent;
+    font-size:0.55rem;
+  }
+  .rost-back:active{background:var(--orange);color:var(--black);border-color:var(--orange)}
+  .rost-back::before{font-size:0.9rem;line-height:1}
+  .rost-back-text{display:inline}
+  .rost-brand-mini{justify-self:end;gap:0.7rem}
+  .rost-brand-mini svg{height:22px}
+  .rost-brand-mini .rost-brand-logo{height:26px}
+  .rost-brand-mini .x{font-size:0.8rem}
+  .rost-body{padding:2rem 1.2rem 3rem}
+  .rost-hero-split{
+    grid-template-columns:1fr;
+    gap:1.8rem;
+    padding-bottom:3rem;
+    margin-bottom:3rem;
+  }
+  .rost-hero-logo-col{gap:1rem}
+  .rost-hero-logo-img{width:min(45vw,160px)}
+  .stat-card{padding:1.6rem 0 1.4rem}
+  .rost-updated{flex-direction:column;align-items:flex-start;gap:0.8rem}
+  .rost-hero-row{gap:1.2rem}
+  .rost-stats{grid-template-columns:1fr}
+  .videos-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;padding:1.5rem 1.2rem;align-items:flex-start}
+}
+
+/* ─── SEO/a11y-hjelpere ─── */
+.visually-hidden{
+  position:absolute;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+/* Lar overskriften omslutte RØST-logoen uten å påvirke flex-layouten */
+.rost-hero-h1{display:contents}
+
+</style>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/rost"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Mobile floatbar (always visible on mobile) -->
+<div class="mobile-floatbar" id="mobile-floatbar" role="navigation" aria-label="Mobile navigation">
+  <button class="mfb-brand" id="mfb-brand" aria-label="Back to top">
+    <svg viewBox="0 0 1920 1080" aria-label="Nykla">
+      <path d="M222.46,696.7v-380.88h113.18l103.38,341.7h8.71v-341.7h58.22v380.88h-113.18l-103.38-342.25h-8.71v342.25h-58.22Z"/>
+      <path d="M655.57,696.7v-138.21l-132.22-242.68h66.38l91.41,172.49h8.16l91.41-172.49h66.38l-132.22,242.68v138.21h-59.31Z"/>
+      <path d="M864.5,696.7v-380.88h58.76v158.34h8.71l142.01-158.34h76.72l-171.94,187.72,177.93,193.16h-78.9l-145.82-161.6h-8.71v161.6h-58.76Z"/>
+      <path d="M1172.47,696.7v-380.88h58.76v327.56h183.37v53.32h-242.13Z"/>
+      <path d="M1411.88,696.7l108.82-380.88h103.38l108.28,380.88h-60.4l-25.03-89.78h-149.09l-25.03,89.78h-60.94ZM1512.54,552.51h119.71l-55.5-200.23h-8.71l-55.5,200.23Z"/>
+    </svg>
+    <span class="dot"></span>
+  </button>
+  <div class="mfb-actions">
+    <a class="mfb-contact" href="#contact" data-attr="mfb-kontakt">Contact</a>
+    <a class="mfb-login" href="https://portal.nykla.no" target="_blank" rel="noopener">
+      Log in
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <button class="mfb-hamburger" id="mfb-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-section-label">Navigation</div>
+    <nav class="mobile-menu-nav">
+      <a href="#about" data-menu-link>About</a>
+      <a href="#tjenester" data-menu-link>Services</a>
+      <a href="#prosess" data-menu-link>Process</a>
+      <a href="/portalen">Nyklaportalen</a>
+      <a href="#team" data-menu-link>Team</a>
+      <a href="#contact" data-menu-link>Contact</a>
+      <a href="/jobb">Careers</a>
+    </nav>
+    <a class="mobile-menu-rost" id="mobile-menu-rost" href="/rost">
+      <span>RØST · YouTube series</span>
+      <span class="mobile-menu-rost-meta">→</span>
+    </a>
+    <div class="mobile-menu-foot">
+      <span>Nykla AS · Gullhaugveien 10, Nydalen</span>
+      <a href="mailto:hei@nykla.no">hei@nykla.no</a>
+      <a href="/" hreflang="nb" lang="nb">Norsk</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MAIN PAGE ════════ -->
+<div class="page active" id="main-page">
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- Top bar -->
+  <div class="hero-topbar">
+    <div class="brand-mini">
+      <svg viewBox="0 0 1920 1080" aria-label="Nykla">
+        <path d="M222.46,696.7v-380.88h113.18l103.38,341.7h8.71v-341.7h58.22v380.88h-113.18l-103.38-342.25h-8.71v342.25h-58.22Z"/>
+        <path d="M655.57,696.7v-138.21l-132.22-242.68h66.38l91.41,172.49h8.16l91.41-172.49h66.38l-132.22,242.68v138.21h-59.31Z"/>
+        <path d="M864.5,696.7v-380.88h58.76v158.34h8.71l142.01-158.34h76.72l-171.94,187.72,177.93,193.16h-78.9l-145.82-161.6h-8.71v161.6h-58.76Z"/>
+        <path d="M1172.47,696.7v-380.88h58.76v327.56h183.37v53.32h-242.13Z"/>
+        <path d="M1411.88,696.7l108.82-380.88h103.38l108.28,380.88h-60.4l-25.03-89.78h-149.09l-25.03,89.78h-60.94ZM1512.54,552.51h119.71l-55.5-200.23h-8.71l-55.5,200.23Z"/>
+      </svg>
+      <span class="dot"></span>
+    </div>
+    <div class="topbar-nav">
+      <a href="#about">About</a>
+      <a href="#tjenester">Services</a>
+      <a href="#prosess">Process</a>
+      <a href="/portalen">Nyklaportalen</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+      <a href="/jobb">Careers</a>
+    </div>
+    <div class="topbar-right">
+      <a class="topbar-lang" href="/" hreflang="nb" lang="nb">NO</a>
+      <div class="topbar-issue" id="topbar-date">—</div>
+      <a class="topbar-login" href="https://portal.nykla.no" target="_blank" rel="noopener">
+        Log in
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="hero-body">
+    <div class="hero-rail">
+      <div class="rail-text">Social media agency</div>
+      <div class="rail-text">EST. 2025</div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-eyebrow">Fresh content every month</div>
+
+      <!-- Big logo -->
+      <svg class="hero-logo" viewBox="0 0 1920 1080" aria-label="NYKLA">
+        <path d="M222.46,696.7v-380.88h113.18l103.38,341.7h8.71v-341.7h58.22v380.88h-113.18l-103.38-342.25h-8.71v342.25h-58.22Z"/>
+        <path d="M655.57,696.7v-138.21l-132.22-242.68h66.38l91.41,172.49h8.16l91.41-172.49h66.38l-132.22,242.68v138.21h-59.31Z"/>
+        <path d="M864.5,696.7v-380.88h58.76v158.34h8.71l142.01-158.34h76.72l-171.94,187.72,177.93,193.16h-78.9l-145.82-161.6h-8.71v161.6h-58.76Z"/>
+        <path d="M1172.47,696.7v-380.88h58.76v327.56h183.37v53.32h-242.13Z"/>
+        <path d="M1411.88,696.7l108.82-380.88h103.38l108.28,380.88h-60.4l-25.03-89.78h-149.09l-25.03,89.78h-60.94ZM1512.54,552.51h119.71l-55.5-200.23h-8.71l-55.5,200.23Z"/>
+      </svg>
+
+      <!-- Reveal-on-scroll message -->
+      <h1 class="hero-message" id="hero-message">
+        Nykla is the <strong>social media agency<span class="msg-anchor"><span class="msg-note">based</span><svg class="msg-arrow" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 L6 13 M 3 10 L 6 13 L 9 10"/></svg></span> in Oslo</strong> that runs social media for companies across Norway. <br class="hero-br">We produce the content, of course, but publishing is driven by hundreds of thousands of data points.
+      </h1>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-cue">
+        <span>Scroll</span>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <div class="hero-rail hero-rail-r">
+      <div class="rail-text">Oslo · Norway</div>
+      <div class="rail-text">— Nykla AS —</div>
+    </div>
+  </div>
+
+  <!-- Bottom bar with menu + base -->
+  <div class="hero-bottom">
+    <div class="hb-left">
+      <a href="#about">About</a> &nbsp;·&nbsp;
+      <a href="#tjenester">Services</a> &nbsp;·&nbsp;
+      <a href="#prosess">Process</a> &nbsp;·&nbsp;
+      <a href="/portalen">Nyklaportalen</a> &nbsp;·&nbsp;
+      <a href="#team">Team</a> &nbsp;·&nbsp;
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="hb-base">
+      <div class="hb-base-label">Base & Studio</div>
+      <div class="hb-base-value"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gullhaugveien+10+Nydalen+Oslo" target="_blank" rel="noopener" aria-label="Directions to Gullhaugveien 10, Nydalen">Gullhaugveien 10<span class="accent">,</span> Nydalen</a></div>
+    </div>
+    <div class="hb-right">
+      <span style="font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase">Local time</span>
+      <span class="hb-clock" id="clock-hero">00:00:00</span>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO TICKER -->
+<div class="logos-strip" aria-label="Clients">
+  <div class="logos-strip-label">Clients & Partners</div>
+  <div class="logos-track" id="logos-track">
+    <!-- Will be populated by JS for seamless loop -->
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="light">
+  <div class="about-l reveal">
+    <div class="section-label">01 — About</div>
+    <h2 class="about-h">Hi, we’re Nykla<span class="o">.</span><br>We build people<br>and brands<span class="o">.</span></h2>
+    <!-- Datapunkter: under overskriften, så data er med i førsteinntrykket -->
+    <div class="data-counter data-counter-lys">
+      <p class="data-counter-lead">The numbers behind every decision.</p>
+      <div class="data-counter-num" id="data-counter">628 932</div>
+      <div class="data-counter-label">data points recorded · around 2,900 new every day</div>
+    </div>
+  </div>
+  <div class="about-body reveal reveal-d1">
+    <p>We make organic content for social media, delivered every month and analysed to find what works. Not campaigns, but a presence that builds over time.</p>
+    <p>The people behind Nykla helped start and build <span class="highlight">GUTTA</span>, and worked with <span class="highlight">Oskar Westerlin</span> for several years.</p>
+  </div>
+</section>
+
+<!-- FRAMES STRIP — stillbilder fra filmene -->
+<div class="frames-strip" aria-label="Some of what we do">
+  <div class="frames-strip-label">Some of what we do</div>
+  <div class="frames-row">
+<div class="frame-item"><img src="frames/01.jpg" alt="VG X film: “Have you tried VG X yet?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/02.jpg" alt="Street interview: “Is it care?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/03.jpg" alt="Forskerfabrikken: “How to make a rainbow”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/04.jpg" alt="RØST: “Can AI do your job?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/05.jpg" alt="Street format with a green desk: “Hull i kompetansen” is back" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/06.jpg" alt="Street format: Molde vs Kristiansund" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/07.jpg" alt="RØST: “Were there dinosaurs in Norway?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/08.jpg" alt="Street film in Ålesund: “I’m in Ålesund for 15 minutes, what should I do?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/09.jpg" alt="Street format with a green desk: “What year did the Berlin Wall fall?”" loading="lazy"></div>
+    <div class="frame-item"><img src="frames/10.jpg" alt="Street film: “One of Europe’s most wanted people”" loading="lazy"></div>
+  </div>
+</div>
+
+<!-- SLIK JOBBER VI -->
+<section id="tjenester">
+  <div class="flow-grid flow-grid-solo reveal">
+    <aside class="flow-aside">
+      <div class="section-label" style="color:rgba(255,255,255,0.5)">02 — Services</div>
+      <h2 class="flow-h">We take over<br>your social media<span class="o">.</span></h2>
+      <p class="flow-intro">
+        15 or 30 finished films a month, with real people in front of the camera. We produce and publish — you just approve.
+      </p>
+    </aside>
+
+  </div>
+
+  <!-- Calendar + Volume -->
+  <div class="flow-output-row reveal">
+    <div class="flow-calendar">
+      <div class="cal-card">
+        <div class="cal-card-head">
+          <div class="cal-month-name">This month</div>
+          <div class="cal-month-meta"><span id="cal-count">15</span> films published</div>
+        </div>
+        <div class="cal-weekdays">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid" id="cal-grid" data-mode="15"></div>
+      </div>
+    </div>
+
+    <div class="flow-output-head">
+      <div class="output-label">Volume & publishing</div>
+      <h3 class="output-title">Choose your pace<span class="o">.</span></h3>
+      <p class="output-desc">We publish, you follow along in the portal.</p>
+      <div class="vol-segmented" role="radiogroup" aria-label="Volume">
+        <button class="vol-seg active" data-pkg="15" type="button" role="radio" aria-checked="true">
+          <span class="seg-num">15</span>
+          <span class="seg-suffix">/ month</span>
+        </button>
+        <button class="vol-seg" data-pkg="30" type="button" role="radio" aria-checked="false">
+          <span class="seg-num">30</span>
+          <span class="seg-suffix">/ month</span>
+        </button>
+      </div>
+      <div class="vol-cadence">
+        <span class="cadence-dot"></span>
+        <span id="vol-cadence-text">Publishing every other day</span>
+      </div>
+      <div class="output-platforms">
+        <span class="platform-pill primary">Instagram Reels</span>
+        <span class="platform-pill primary">Facebook Reels</span>
+        <span class="platform-pill primary">TikTok</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="#kontaktskjema" class="flow-side-cta" data-attr="foresporsel-tjenester">Send a request →</a>
+  </div>
+  <div class="services-inner">
+    <div class="svc-rows reveal" style="margin-top:5rem">
+      <div class="section-label" style="color:rgba(255,255,255,0.5);margin-bottom:2rem">We also make</div>
+      <button class="svc-row svc-row-trigger" id="svc-youtube-trigger" aria-expanded="false" aria-controls="svc-youtube-panel">
+        <span class="svc-name">YouTube series</span>
+        <span class="svc-row-meta">
+          <span class="svc-chevron" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none"><path d="M2 4 L6 8 L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="svc-num">/01</span>
+        </span>
+      </button>
+      <div class="svc-panel" id="svc-youtube-panel" role="region" aria-labelledby="svc-youtube-trigger">
+        <div class="svc-panel-clip">
+          <div class="svc-panel-inner">
+            <div class="svc-panel-services">
+              <div class="svc-panel-label">For GUTTA · The parliamentary parties vs 20 voters</div>
+              <p class="svc-panel-lead">We made the series where every party leader faced 20 voters. We didn’t just handle the production — we put together the cast: <strong>young politicians, micro-parties and the man in the street</strong>. Equally challenged, for all nine parties in parliament.</p>
+              <ul class="svc-checklist">
+                <li>Concept development</li>
+                <li>Balanced casting across the political spectrum</li>
+                <li>Equal direction for all nine parties</li>
+                <li>Multi-camera production</li>
+                <li>Editing of nine full episodes</li>
+                <li>Thumbnail design and publishing on YouTube</li>
+              </ul>
+            </div>
+            <div class="svc-panel-deliverables">
+              <div class="svc-panel-label">Featured episode</div>
+              <div class="svc-deliv">
+                <div class="svc-deliv-frame svc-deliv-frame-16by9">
+                  <template class="embed"><iframe src="https://www.youtube.com/embed/jlGo9k3X21Y" title="Jonas Gahr Støre vs 20 Velgere" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></template>
+                </div>
+                <div class="svc-deliv-tag">Jonas Gahr Støre vs 20 Velgere · YouTube</div>
+              </div>
+              <div class="svc-stats">
+                <div class="svc-stat"><div class="svc-stat-num">9</div><div class="svc-stat-label">Parties</div></div>
+                <div class="svc-stat"><div class="svc-stat-num">9</div><div class="svc-stat-label">Episodes</div></div>
+                <div class="svc-stat"><div class="svc-stat-num">180</div><div class="svc-stat-label">Voters cast</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="svc-row svc-row-trigger" id="svc-podcast-trigger" aria-expanded="false" aria-controls="svc-podcast-panel">
+        <span class="svc-name">Podcast</span>
+        <span class="svc-row-meta">
+          <span class="svc-chevron" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none"><path d="M2 4 L6 8 L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="svc-num">/02</span>
+        </span>
+      </button>
+      <div class="svc-panel" id="svc-podcast-panel" role="region" aria-labelledby="svc-podcast-trigger">
+        <div class="svc-panel-clip">
+          <div class="svc-panel-inner">
+            <div class="svc-panel-services">
+              <div class="svc-panel-label">What’s included</div>
+              <ul class="svc-checklist">
+                <li>Three-camera production</li>
+                <li>A producer monitoring the recording</li>
+                <li>Podcast studio designed for video</li>
+                <li>Editing of the full episode</li>
+                <li>Short photo shoot for graphics</li>
+                <li>Thumbnail for YouTube</li>
+                <li>Cover image for Spotify</li>
+                <li>Publishing on YouTube and Spotify</li>
+                <li>Short-form clips for social media</li>
+              </ul>
+            </div>
+            <div class="svc-panel-deliverables">
+              <div class="svc-panel-label">Deliverables</div>
+              <div class="svc-deliv-grid">
+                <div class="svc-deliv">
+                  <div class="svc-deliv-frame svc-deliv-frame-square">
+                    <img src="podcast/cover.webp" alt="Spotify cover made by Nykla for a podcast" width="800" height="800" loading="lazy" decoding="async">
+                  </div>
+                  <div class="svc-deliv-tag">Spotify · cover</div>
+                </div>
+                <div class="svc-deliv">
+                  <div class="svc-deliv-frame svc-deliv-frame-16by9">
+                    <img src="podcast/thumbnail.webp" alt="YouTube thumbnail made by Nykla for a podcast episode" width="1280" height="720" loading="lazy" decoding="async">
+                  </div>
+                  <div class="svc-deliv-tag">YouTube · thumbnail</div>
+                </div>
+                <div class="svc-deliv" style="grid-column:1 / -1">
+                  <div class="svc-deliv-frame svc-deliv-frame-16by9">
+                    <template class="embed"><iframe src="https://www.youtube.com/embed/Z0OH5_342wQ" title="Full episode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></template>
+                  </div>
+                  <div class="svc-deliv-tag">Full episode · YouTube</div>
+                </div>
+                <div class="svc-deliv" style="grid-column:1 / -1;align-items:flex-start">
+                  <div class="svc-deliv-frame svc-deliv-frame-9by16">
+                    <video src="podcast/short.mp4" muted loop playsinline preload="none"></video>
+                  </div>
+                  <div class="svc-deliv-tag">Short-form clips · 9:16</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-row"><span class="svc-name">Studio rental</span><span class="svc-num">/03</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prosess">
+  <div class="services-inner">
+    <div class="services-top reveal">
+      <div>
+        <div class="section-label" style="color:rgba(255,255,255,0.5)">03 — How we work</div>
+        <h2 class="services-h">SOCIAL MEDIA,<br>SYSTEMATISED<span class="o">.</span></h2>
+      </div>
+      <p class="services-desc"><strong>Not a freelancer.</strong> A team with fixed deliveries on fixed dates.</p>
+    </div>
+
+    <!-- Deliverables timeline -->
+    <div class="del-section reveal reveal-d1">
+      <div class="del-section-label">
+        <span class="del-bullet"></span>
+        What lands in your inbox
+      </div>
+      <div class="del-track">
+        <div class="del">
+          <div class="del-day">−7 days</div>
+          <h3 class="del-name">Concept plan</h3>
+          <p class="del-desc">The whole month’s ideas, ready for approval.</p>
+        </div>
+        <div class="del-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 12" fill="none"><path d="M1 6 H22 M16 1 L22 6 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del">
+          <div class="del-day">−3 days</div>
+          <h3 class="del-name">Day plan</h3>
+          <p class="del-desc">You know exactly what happens on the day.</p>
+        </div>
+        <div class="del-arrow del-arrow-shoot" aria-hidden="true">
+          <svg viewBox="0 0 24 12" fill="none"><path d="M1 6 H22 M16 1 L22 6 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del del-shoot">
+          <div class="del-day">DAY 0</div>
+          <h3 class="del-name">Shoot</h3>
+          <p class="del-desc">The whole month in 1–2 days. No surprises.</p>
+        </div>
+        <div class="del-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 12" fill="none"><path d="M1 6 H22 M16 1 L22 6 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del">
+          <div class="del-day">After the shoot</div>
+          <h3 class="del-name">Approval</h3>
+          <p class="del-desc">You approve everything before it goes out.</p>
+        </div>
+        <div class="del-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 12" fill="none"><path d="M1 6 H22 M16 1 L22 6 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del">
+          <div class="del-day">After publishing</div>
+          <h3 class="del-name">Publishing and measuring</h3>
+          <p class="del-desc">We post, and record 58 parameters per film. Next month’s concepts build on the numbers.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NYKLA PORTALEN -->
+<section id="portalen" class="light">
+  <div class="portal-grid reveal">
+    <div class="portal-l">
+      <div class="section-label">04 — The portal</div>
+      <h2 class="portal-h">Nyklaportalen<span class="o">.</span></h2>
+      <p class="portal-desc">Our own platform. You approve, we publish, everything is measured. No links lost in your inbox.</p>
+      <a href="/portalen" class="portal-cta">See how the portal works (in Norwegian) <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="portal-r" aria-hidden="true">
+      <div class="portal-mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot"></span>
+          <span class="mockup-dot"></span>
+          <span class="mockup-dot"></span>
+          <span class="mockup-url">portal.nykla.no</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-logo">NYKLA<span>.</span></div>
+            <div class="mockup-nav">
+              <span class="mockup-nav-item active">Films</span>
+              <span class="mockup-nav-item">Shoots</span>
+              <span class="mockup-nav-item">Chat</span>
+              <span class="mockup-nav-item">Archive</span>
+            </div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-main-h">30 films</div>
+            <div class="mockup-row">
+              <div class="mockup-thumb"></div>
+              <div class="mockup-meta">
+                <div class="mockup-line"></div>
+                <div class="mockup-line short"></div>
+              </div>
+              <div class="mockup-status approved">Approved</div>
+            </div>
+            <div class="mockup-row">
+              <div class="mockup-thumb"></div>
+              <div class="mockup-meta">
+                <div class="mockup-line"></div>
+                <div class="mockup-line short"></div>
+              </div>
+              <div class="mockup-status pending">Pending</div>
+            </div>
+            <div class="mockup-row">
+              <div class="mockup-thumb"></div>
+              <div class="mockup-meta">
+                <div class="mockup-line"></div>
+                <div class="mockup-line short"></div>
+              </div>
+              <div class="mockup-status review">In revision</div>
+            </div>
+            <div class="mockup-row">
+              <div class="mockup-thumb"></div>
+              <div class="mockup-meta">
+                <div class="mockup-line"></div>
+                <div class="mockup-line short"></div>
+              </div>
+              <div class="mockup-status approved">Approved</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HVORFOR OSS -->
+
+
+<!-- TEAM -->
+<section id="team" style="padding-top:5rem">
+  <div class="section-label" style="color:rgba(255,255,255,0.5)">05 — The people</div>
+  <h2 class="team-h reveal">THE PEOPLE.</h2>
+  <div class="team-grid reveal">
+    <div class="team-stripe"></div>
+    <div class="member">
+      <img class="member-photo" src="team-emil.webp" width="540" height="675" loading="lazy" decoding="async" alt="Emil Jesman Sunde"/>
+      <div class="member-name">Emil Jesman Sunde</div>
+      <div class="member-detail">Double mocha latte<br>Stavanger</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-stavdal.webp" width="540" height="675" loading="lazy" decoding="async" alt="Mathias Stavdal"/>
+      <div class="member-name">Mathias Stavdal</div>
+      <div class="member-detail">Black coffee & mocha latte<br>Tromsø</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-skarbo.webp" width="540" height="675" loading="lazy" decoding="async" alt="Mathias Skarbø"/>
+      <div class="member-name">Mathias Skarbø</div>
+      <div class="member-detail">Black coffee, nothing else!<br>Ålesund</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-matilde.webp" width="540" height="675" loading="lazy" decoding="async" alt="Matilde Sveen"/>
+      <div class="member-name">Matilde Sveen</div>
+      <div class="member-detail">Iced mocha<br>Siggerud</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-dina.webp" width="540" height="675" loading="lazy" decoding="async" alt="Dina Loen Tabori"/>
+      <div class="member-name">Dina Loen Tabori</div>
+      <div class="member-detail">Oat cappuccino<br>Oslo</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-torjus.webp" width="540" height="675" loading="lazy" decoding="async" alt="Torjus Vinjevoll, drawn as a stick figure with his cap on backwards"/>
+      <div class="member-name">Torjus Vinjevoll</div>
+      <div class="member-detail">White Monster<br>Hønefoss</div>
+    </div>
+    <div class="member">
+      <img class="member-photo" src="team-william.webp" width="540" height="675" loading="lazy" decoding="async" alt="William Jakobsen, drawn as a stick figure with a hockey stick"/>
+      <div class="member-name">William Jakobsen</div>
+      <div class="member-detail">Black coffee<br>Narvik</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="light">
+  <div class="reveal">
+    <div class="section-label">06 — Contact</div>
+    <h2 class="contact-h">CONTACT<br>US.</h2>
+  </div>
+  <div>
+    <form class="contact-form reveal" id="kontaktskjema" action="/api/foresporsel" method="post" novalidate>
+      <div class="cf-grid">
+        <label class="cf-field"><span class="cf-label">Name</span><input name="navn" autocomplete="name" required minlength="2" maxlength="100"><em class="cf-err" data-for="navn"></em></label>
+        <label class="cf-field"><span class="cf-label">Company</span><input name="bedrift" autocomplete="organization" required minlength="2" maxlength="120"><em class="cf-err" data-for="bedrift"></em></label>
+        <label class="cf-field cf-full"><span class="cf-label">Email</span><input name="epost" type="email" inputmode="email" autocomplete="email" required maxlength="200"><em class="cf-err" data-for="epost"></em></label>
+        <label class="cf-field cf-full"><span class="cf-label">What do you need?</span><textarea name="melding" rows="4" required minlength="10" maxlength="3000"></textarea><em class="cf-err" data-for="melding"></em></label>
+      </div>
+      <div class="cf-hp" aria-hidden="true"><label>Website<input name="nettside" tabindex="-1" autocomplete="off"></label></div>
+      <div class="cf-actions">
+        <button type="submit" class="contact-cta" data-attr="foresporsel-send">Send request →</button>
+        <p class="cf-note">All fields are required. We only use your details to reply to you.</p>
+      </div>
+      <p class="cf-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="cf-takk" id="kontakt-takk" tabindex="-1" hidden>
+      <div class="cf-takk-h">Thank you!<br>Your request has been sent.</div>
+      <p>We’ll reply by email as soon as we can, usually within one working day.</p>
+    </div>
+    <div class="contact-direct-label reveal">Or contact us directly</div>
+    <div class="contact-cols">
+      <div class="reveal reveal-d1">
+        <div class="contact-col-label">General & Partnerships</div>
+        <div class="contact-col-name">Emil Jesman Sunde</div>
+        <a href="mailto:emil@nykla.no" class="contact-col-email">emil@nykla.no</a>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="contact-col-label">Social Media</div>
+        <div class="contact-col-name">Mathias Stavdal</div>
+        <a href="mailto:mathias@nykla.no" class="contact-col-email">mathias@nykla.no</a>
+      </div>
+      <div class="reveal reveal-d3">
+        <div class="contact-col-label">Rentals & Podcast</div>
+        <div class="contact-col-name">Mathias Skarbø</div>
+        <a href="mailto:mathias.skarbo@nykla.no" class="contact-col-email">mathias.skarbo@nykla.no</a>
+      </div>
+    </div>
+    <div class="contact-address reveal"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gullhaugveien+10+Nydalen+Oslo" target="_blank" rel="noopener" aria-label="Directions to Gullhaugveien 10, Nydalen, Oslo">Gullhaugveien 10, Nydalen, Oslo</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-left">© 2026 NYKLA AS — ORG. NO. 936 516 963</div>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/nykla.as/" class="social-pill" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@nykla.as" class="social-pill" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.linkedin.com/company/nykla/" class="social-pill" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<!-- ─── RØST SIDE TAB (vertical, right edge) ─── -->
+<a class="rost-tab" href="/rost" aria-label="Go to RØST">
+  <span class="rost-tab-arrow">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="rost-tab-label">RØST</span>
+  <span class="rost-tab-meta">YouTube</span>
+</a>
+
+</div><!-- /main-page -->
+
+
+<script>
+/* ─── CONFIG ───
+   Data hentes fra et statisk JSON-objekt som oppdateres av en GitHub Action.
+   Bytt USERNAME/REPO til ditt GitHub-brukernavn og repo-navn.
+   API-nøkkelen ligger som GitHub Secret — aldri i frontend. */
+const ROST_DATA_URL = 'https://raw.githubusercontent.com/EJesman/nykla-website/main/rost-data.json';
+
+/* ─── CURSOR ─── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function loop(){
+  rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+}
+loop();
+document.querySelectorAll('a,button,.pakke,.svc-row,.video-card,.rost-tab,.member,.social-pill,.platform-pill,.vol-seg,.phase-card,.logo-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ─── EXPANDABLE SVC ROWS ─── */
+document.querySelectorAll('.svc-row-trigger').forEach(trigger=>{
+  const panel=document.getElementById(trigger.getAttribute('aria-controls'));
+  if(!panel)return;
+  trigger.addEventListener('click',()=>{
+    const open=trigger.getAttribute('aria-expanded')==='true';
+    trigger.setAttribute('aria-expanded',String(!open));
+    panel.classList.toggle('open',!open);
+    if(!open){
+      // Innbyggingen ligger i en <template> til panelet åpnes første gang. En
+      // iframe i HTML-en fra start får Chrome til å hoppe over sideovergangen.
+      const embed=panel.querySelector('template.embed');
+      if(embed) embed.replaceWith(embed.content.cloneNode(true));
+      const video=panel.querySelector('video');
+      if(video){video.play().catch(()=>{});}
+    }else{
+      const video=panel.querySelector('video');
+      if(video){video.pause();}
+    }
+  });
+});
+
+/* ─── TOPBAR DATE ─── */
+(function(){
+  const el=document.getElementById('topbar-date');
+  if(!el)return;
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const d=new Date();
+  el.textContent=`${d.getDate()} ${months[d.getMonth()]} '${String(d.getFullYear()).slice(-2)}`;
+})();
+
+/* ─── CLOCK ─── */
+function updateClock(){
+  const n=new Date();
+  const pad=v=>String(v).padStart(2,'0');
+  const t=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+  const el=document.getElementById('clock-hero');
+  if(el)el.textContent=t;
+}
+updateClock();setInterval(updateClock,1000);
+
+/* ─── HERO MESSAGE: fade in shortly after logo ─── */
+const heroMsg = document.getElementById('hero-message');
+if(heroMsg) setTimeout(()=>heroMsg.classList.add('show'), 1000);
+
+/* ─── REVEAL on scroll ─── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ─── LOGO TICKER ─── */
+const COMPANIES = [
+  {name:'Gutta',           src:'logos/gutta.webp',            scale:2.4},
+  {name:'Forskerfabrikken',src:'logos/forskerfabrikken.webp'},
+  {name:'Strawberry',      src:'logos/strawberry.webp',       scale:2.6},
+  {name:'VGX',             src:'logos/vgx.webp',              scale:1.2},
+  {name:'Eika',            src:'logos/Eika.webp',             scale:0.75},
+  {name:'Grue Sparebank',  src:'logos/GrueSparebank.svg',    scale:0.8},
+  {name:'Tinde Sparebank', src:'logos/TindeSparebank.svg',   scale:0.8},
+  {name:'Nordisk Film',    src:'logos/NordiskFilm.svg',      scale:1.2},
+  {name:'NKI',             src:'logos/nki.webp',             scale:0.6},
+  {name:'Schibsted',       src:'logos/schibsted.webp',       scale:0.65},
+  {name:'Oskar Westerlin', text:true}
+];
+const track = document.getElementById('logos-track');
+function buildTicker(){
+  // Render twice for seamless loop
+  const html = [...COMPANIES, ...COMPANIES].map(c=>{
+    if(c.text){
+      return `<div class="logo-item"><span class="logo-item-text">${c.name}</span></div>`;
+    }
+    const scale = c.scale || 1;
+    return `<div class="logo-item"><img src="${c.src}" alt="${c.name}" style="height:calc(var(--logo-base, 48px) * ${scale})"></div>`;
+  }).join('');
+  track.innerHTML = html;
+}
+buildTicker();
+// Re-bind cursor hover for new items
+document.querySelectorAll('.logo-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* Precise seamless loop: measure exact pixel distance to the start of the
+   duplicated set and inject a keyframe with that exact value. Avoids
+   subpixel rounding errors from translateX(-50%). */
+function setTickerKeyframe(distancePx){
+  let styleEl = document.getElementById('ticker-keyframe');
+  if(!styleEl){
+    styleEl = document.createElement('style');
+    styleEl.id = 'ticker-keyframe';
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = '@keyframes slideLogos{from{transform:translateX(0)}to{transform:translateX(-'+distancePx+'px)}}';
+}
+function measureTicker(){
+  const items = track.querySelectorAll('.logo-item');
+  if(items.length < COMPANIES.length + 1) return;
+  const shift = items[COMPANIES.length].offsetLeft;
+  if(shift > 0) setTickerKeyframe(shift);
+}
+function waitImagesThenMeasure(){
+  const imgs = track.querySelectorAll('img');
+  if(!imgs.length){ measureTicker(); return; }
+  let pending = imgs.length;
+  const done = ()=>{ if(--pending <= 0) measureTicker(); };
+  imgs.forEach(img=>{
+    if(img.complete && img.naturalWidth > 0){ done(); }
+    else {
+      img.addEventListener('load', done, {once:true});
+      img.addEventListener('error', done, {once:true});
+    }
+  });
+}
+waitImagesThenMeasure();
+let tickerResizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(tickerResizeTimer);
+  tickerResizeTimer = setTimeout(measureTicker, 200);
+});
+
+/* ─── LOGO TICKER: mobile swipe hint ─── */
+(function(){
+  if(!window.matchMedia('(max-width:900px)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const strip = document.querySelector('.logos-strip');
+  if(!strip) return;
+  const hintObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        setTimeout(()=>{
+          strip.scrollTo({left:95, behavior:'smooth'});
+          setTimeout(()=>strip.scrollTo({left:0, behavior:'smooth'}), 850);
+        }, 400);
+        hintObs.disconnect();
+      }
+    });
+  },{threshold:0.5});
+  hintObs.observe(strip);
+})();
+
+/* ─── FLOW: kalender for inneværende måned (norsk tid) ─── */
+(function buildCalendar(){
+  const grid=document.getElementById('cal-grid');
+  if(!grid) return;
+  const deler=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',year:'numeric',month:'numeric'}).formatToParts(new Date());
+  const aar=+deler.find(p=>p.type==='year').value, mnd=+deler.find(p=>p.type==='month').value-1;
+  const navn=new Date(aar,mnd,1).toLocaleDateString('en-GB',{month:'long'});
+  const tittel=navn.charAt(0).toUpperCase()+navn.slice(1)+' '+aar;
+  document.querySelectorAll('.cal-month-name').forEach(e=>{e.textContent=tittel;});
+  const mockup=document.querySelector('.mockup-main-h');
+  if(mockup) mockup.textContent=tittel+' · 30 films';
+  const offset=(new Date(aar,mnd,1).getDay()+6)%7;   // mandag = 0
+  const days=new Date(aar,mnd+1,0).getDate();
+  grid.dataset.days=days;
+  // Leading empty cells
+  for(let i=0;i<offset;i++){
+    const e=document.createElement('div');
+    e.className='cal-day empty';
+    grid.appendChild(e);
+  }
+  // Day cells
+  for(let d=1;d<=days;d++){
+    const c=document.createElement('div');
+    c.className='cal-day';
+    c.dataset.day=d;
+    c.innerHTML='<span class="cal-num">'+d+'</span><span class="cal-event"></span>';
+    grid.appendChild(c);
+  }
+  applyCalMode(grid.dataset.mode||'15');
+})();
+
+function applyCalMode(mode){
+  const grid=document.getElementById('cal-grid');
+  if(!grid) return;
+  grid.dataset.mode=mode;
+  const targetCount=mode==='30'?30:15;
+  // 30 days for 30-mode (skip day 31), or every other day starting at 1 for 15-mode
+  const videoDays=new Set();
+  const days=+grid.dataset.days||31;
+  if(mode==='30'){
+    for(let d=1;d<=Math.min(30,days);d++) videoDays.add(d);
+  } else {
+    // Hver andre dag. I februar blir det 14, så siste dag fylles på til 15.
+    for(let d=1;d<=days&&videoDays.size<15;d+=2) videoDays.add(d);
+    for(let d=days;d>0&&videoDays.size<15;d--) videoDays.add(d);
+  }
+  grid.querySelectorAll('.cal-day').forEach(c=>{
+    const d=parseInt(c.dataset.day,10);
+    if(videoDays.has(d)) c.classList.add('has-video');
+    else c.classList.remove('has-video');
+  });
+  const counter=document.getElementById('cal-count');
+  if(counter) counter.textContent=targetCount;
+}
+
+
+/* ─── FLOW: segmented volume control (15 ↔ 30) ─── */
+/* ─── DATAPUNKTER: estimat i faktisk tempo ───
+   Startpunkt og tempo fra portalen 15.11.2026 (snitt siste 30 dager).
+   Oppdater BASE, BASE_TS og PER_DAG et par ganger i året. */
+(function(){
+  const el=document.getElementById('data-counter'); if(!el) return;
+  const BASE=628932, BASE_TS=Date.parse('2026-11-15T10:00:47Z'), PER_DAG=2893;
+  const naa=()=>BASE+(Date.now()-BASE_TS)/864e5*PER_DAG;
+  const vis=n=>{ el.textContent=Math.floor(n).toLocaleString('en-GB'); };
+  const fortsett=()=>setInterval(()=>vis(naa()),1000);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { vis(naa()); fortsett(); return; }
+  // Teller opp fra null når den blir synlig, lander på det ekte tallet, fortsetter i ekte tempo
+  vis(0);
+  new IntersectionObserver((es,o)=>{
+    if(!es.some(e=>e.isIntersecting)) return;
+    o.disconnect();
+    const t0=Date.now(), VARIGHET=1600;
+    (function steg(){
+      const p=Math.min(1,(Date.now()-t0)/VARIGHET);
+      vis(naa()*(1-Math.pow(1-p,3)));
+      if(p<1) setTimeout(steg,30); else fortsett();
+    })();
+  },{threshold:0.4}).observe(el);
+})();
+
+document.querySelectorAll('.vol-seg').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.vol-seg').forEach(b=>{
+      b.classList.remove('active');
+      b.setAttribute('aria-checked','false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-checked','true');
+    applyCalMode(btn.dataset.pkg);
+    const cadenceEl=document.getElementById('vol-cadence-text');
+    if(cadenceEl){
+      cadenceEl.textContent = btn.dataset.pkg==='30'
+        ? 'Publishing every day'
+        : 'Publishing every other day';
+    }
+  });
+});
+
+/* ─── MOBILE MENU ─── */
+(function(){
+  const menu = document.getElementById('mobile-menu');
+  const toggle = document.getElementById('mfb-hamburger');
+  const brand = document.getElementById('mfb-brand');
+  if(!menu || !toggle) return;
+
+  function openMenu(){
+    menu.classList.add('open');
+    document.body.classList.add('menu-open');
+    toggle.setAttribute('aria-expanded','true');
+    toggle.setAttribute('aria-label','Lukk meny');
+    menu.setAttribute('aria-hidden','false');
+  }
+  function closeMenu(){
+    menu.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Åpne meny');
+    menu.setAttribute('aria-hidden','true');
+  }
+  toggle.addEventListener('click',()=>{
+    if(menu.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
+  // Section links: close menu, then default smooth-scroll runs.
+  menu.querySelectorAll('[data-menu-link]').forEach(a=>{
+    a.addEventListener('click',()=>closeMenu());
+  });
+  // Brand button → scroll to top
+  if(brand){
+    brand.addEventListener('click',()=>{
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  // ESC to close
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && menu.classList.contains('open')) closeMenu();
+  });
+})();
+</script>
+<script>
+// Kontaktskjema → /api/foresporsel
+(function(){
+  const form=document.getElementById('kontaktskjema');
+  if(!form) return;
+  const takk=document.getElementById('kontakt-takk');
+  const status=form.querySelector('.cf-status');
+  const knapp=form.querySelector('button[type="submit"]');
+  const start=Date.now();
+  const MAILTO='<a href="mailto:hei@nykla.no">hei@nykla.no</a>';
+  const MELDINGER={
+    navn:'Please enter your name.',
+    bedrift:'Please enter your company.',
+    epost:'Please enter a valid email address.',
+    melding:'Tell us briefly what you need (at least 10 characters).'
+  };
+  const felt=n=>form.elements[n];
+  const visFeil=(n,tekst)=>{
+    const el=felt(n); const lab=el.closest('.cf-field');
+    lab.classList.toggle('ugyldig',!!tekst);
+    el.setAttribute('aria-invalid',tekst?'true':'false');
+    form.querySelector('.cf-err[data-for="'+n+'"]').textContent=tekst||'';
+  };
+  const sjekk=n=>{
+    const el=felt(n); const v=el.value.trim();
+    let ok=v.length>=(n==='melding'?10:2);
+    if(n==='epost') ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    visFeil(n,ok?'':MELDINGER[n]);
+    return ok;
+  };
+  Object.keys(MELDINGER).forEach(n=>{
+    felt(n).addEventListener('blur',()=>{ if(felt(n).value.trim()) sjekk(n); });
+    felt(n).addEventListener('input',()=>{ if(felt(n).closest('.cf-field').classList.contains('ugyldig')) sjekk(n); });
+  });
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    status.textContent='';
+    const feilFelt=Object.keys(MELDINGER).filter(n=>!sjekk(n));
+    if(feilFelt.length){ felt(feilFelt[0]).focus(); return; }
+
+    knapp.disabled=true; knapp.textContent='Sending …';
+    const data={
+      navn:felt('navn').value, bedrift:felt('bedrift').value,
+      epost:felt('epost').value, melding:felt('melding').value,
+      nettside:felt('nettside').value, fylltid:Date.now()-start, sprak:'en'
+    };
+    try{
+      const r=await fetch('/api/foresporsel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const svar=await r.json().catch(()=>({}));
+      if(r.ok && svar.ok){
+        form.hidden=true; takk.hidden=false; takk.focus({preventScroll:true});
+        try{ window.posthog && window.posthog.capture && window.posthog.capture('foresporsel_sendt'); }catch(_){}
+        return;
+      }
+      if(svar.feil){
+        Object.keys(svar.feil).forEach(n=>{ if(felt(n)) visFeil(n,MELDINGER[n]||svar.feil[n]); });
+        const første=Object.keys(svar.feil)[0]; if(felt(første)) felt(første).focus();
+      }else if(r.status===429){
+        status.innerHTML='We’ve received a lot of requests right now. Feel free to email us at '+MAILTO+'.';
+      }else{
+        status.innerHTML='Something went wrong and your request wasn’t sent. Feel free to email us at '+MAILTO+'.';
+      }
+    }catch(_){
+      status.innerHTML='Couldn’t connect. Check your connection, or email us at '+MAILTO+'.';
+    }
+    knapp.disabled=false; knapp.textContent='Send request →';
+  });
+})();
+</script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

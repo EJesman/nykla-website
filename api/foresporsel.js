@@ -132,15 +132,19 @@ module.exports = async (req, res) => {
     return res.status(503).json({ ok: false });
   }
 
+  // Fra den engelske siden: si fra, så vi svarer på engelsk.
+  const engelsk = b.sprak === 'en';
+  const kilde = engelsk ? 'Skjema på Nykla.no (engelsk side, svar på engelsk)' : 'Skjema på Nykla.no';
+
   const html = `
-    <p><strong>Skjema på Nykla.no</strong></p>
+    <p><strong>${kilde}</strong></p>
     <p><strong>Navn:</strong> ${esc(felt.navn)}<br>
        <strong>Bedrift:</strong> ${esc(felt.bedrift)}<br>
        <strong>E-post:</strong> ${esc(felt.epost)}</p>
     <p><strong>Hva trenger dere?</strong><br>${esc(felt.melding).replace(/\n/g, '<br>')}</p>
     <p style="color:#888">Svar direkte på denne e-posten for å svare ${esc(felt.navn)}.</p>`;
   const text =
-    `Skjema på Nykla.no\n\nNavn: ${felt.navn}\nBedrift: ${felt.bedrift}\nE-post: ${felt.epost}\n\n` +
+    `${kilde}\n\nNavn: ${felt.navn}\nBedrift: ${felt.bedrift}\nE-post: ${felt.epost}\n\n` +
     `Hva trenger dere?\n${felt.melding}\n`;
 
   try {
@@ -151,7 +155,7 @@ module.exports = async (req, res) => {
         from: AVSENDER,
         to: [MOTTAKER],
         reply_to: felt.epost,
-        subject: `Forespørsel: ${felt.bedrift} (${felt.navn})`,
+        subject: `${engelsk ? 'Forespørsel (engelsk)' : 'Forespørsel'}: ${felt.bedrift} (${felt.navn})`,
         html,
         text,
       }),

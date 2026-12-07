@@ -1,3 +1,20 @@
+/* Tekstene i banneret: engelsk på sider med lang="en", ellers norsk */
+var COOKIE_TEKST = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? {
+  label: 'Privacy', tittel: 'Cookies &amp; analytics',
+  tekst: 'We use analytics to understand how the site is used — which sections engage people and what we can improve. The data is not shared with third parties for marketing. You can decline without it affecting your use of the site.',
+  avslaa: 'Decline', godta: 'Accept', hva: 'What do we collect?', skjul: 'Hide details',
+  innledning: 'We use PostHog to record:',
+  punkter: ['Page views and which pages you visit', 'Clicks and scrolling (heatmaps)', 'Where you came from (referrer)', 'Device and browser type', 'How fast the page loads', 'Anonymised recordings of the visit, with form fields hidden'],
+  slutt: 'Your IP address is anonymised. We never sell data.'
+} : {
+  label: 'Personvern', tittel: 'Cookies &amp; analyse',
+  tekst: 'Vi bruker analyse for å forstå hvordan siden brukes — hvilke seksjoner som engasjerer og hva vi kan forbedre. Dataene deles ikke med tredjeparter til markedsføring. Du kan avslå uten at det påvirker bruken av siden.',
+  avslaa: 'Avslå', godta: 'Godta', hva: 'Hva samler vi inn?', skjul: 'Skjul detaljer',
+  innledning: 'Vi bruker PostHog for å registrere:',
+  punkter: ['Sidevisninger og hvilke sider du besøker', 'Klikk og scroll-atferd (heatmaps)', 'Hvor du kommer fra (referrer)', 'Enhet og nettleser-type', 'Hvor raskt siden laster', 'Anonymiserte opptak av besøket, der skjemafelt er skjult'],
+  slutt: 'IP-adressen din anonymiseres. Vi selger ikke data videre.'
+};
+
 /* Samtykke og PostHog for alle sider. Endres her, ikke i hver HTML-fil. */
 (function(){
   var style = document.createElement('style');
@@ -136,27 +153,22 @@
   var holder = document.createElement('div');
   holder.innerHTML = `<div class="cookie-modal" id="cookie-modal" aria-hidden="true" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-body">
   <div class="cookie-modal-card">
-    <div class="cookie-modal-label">Personvern</div>
-    <p class="cookie-modal-title" id="cookie-title">Cookies &amp; analyse<span class="o">.</span></p>
+    <div class="cookie-modal-label">${COOKIE_TEKST.label}</div>
+    <p class="cookie-modal-title" id="cookie-title">${COOKIE_TEKST.tittel}<span class="o">.</span></p>
     <p class="cookie-modal-body" id="cookie-body">
-      Vi bruker analyse for å forstå hvordan siden brukes — hvilke seksjoner som engasjerer og hva vi kan forbedre. Dataene deles ikke med tredjeparter til markedsføring. Du kan avslå uten at det påvirker bruken av siden.
+      ${COOKIE_TEKST.tekst}
     </p>
     <div class="cookie-modal-actions">
-      <button class="cookie-btn cookie-btn-decline" id="cookie-decline" type="button">Avslå</button>
-      <button class="cookie-btn cookie-btn-accept" id="cookie-accept" type="button">Godta</button>
+      <button class="cookie-btn cookie-btn-decline" id="cookie-decline" type="button">${COOKIE_TEKST.avslaa}</button>
+      <button class="cookie-btn cookie-btn-accept" id="cookie-accept" type="button">${COOKIE_TEKST.godta}</button>
     </div>
-    <button class="cookie-modal-info" id="cookie-info-toggle" type="button">Hva samler vi inn?</button>
+    <button class="cookie-modal-info" id="cookie-info-toggle" type="button">${COOKIE_TEKST.hva}</button>
     <div class="cookie-modal-details" id="cookie-modal-details">
-      Vi bruker PostHog for å registrere:
+      ${COOKIE_TEKST.innledning}
       <ul>
-        <li>Sidevisninger og hvilke sider du besøker</li>
-        <li>Klikk og scroll-atferd (heatmaps)</li>
-        <li>Hvor du kommer fra (referrer)</li>
-        <li>Enhet og nettleser-type</li>
-        <li>Hvor raskt siden laster</li>
-        <li>Anonymiserte opptak av besøket, der skjemafelt er skjult</li>
+        ${COOKIE_TEKST.punkter.map(function(p){ return '<li>' + p + '</li>'; }).join('')}
       </ul>
-      IP-adressen din anonymiseres. Vi selger ikke data videre.
+      ${COOKIE_TEKST.slutt}
     </div>
   </div>
 </div>`;
@@ -238,7 +250,7 @@
   infoToggle.addEventListener('click', ()=>{
     details.classList.toggle('open');
     infoToggle.textContent = details.classList.contains('open')
-      ? 'Skjul detaljer'
-      : 'Hva samler vi inn?';
+      ? COOKIE_TEKST.skjul
+      : COOKIE_TEKST.hva;
   });
 })();

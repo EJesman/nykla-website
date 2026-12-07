@@ -42,6 +42,9 @@ addEventListener('pagereveal',e=>{
 <meta name="author" content="Nykla AS">
 <meta name="theme-color" content="#FF6200">
 <link rel="canonical" href="https://www.nykla.no/">
+<link rel="alternate" hreflang="nb" href="https://www.nykla.no/">
+<link rel="alternate" hreflang="en" href="https://www.nykla.no/en">
+<link rel="alternate" hreflang="x-default" href="https://www.nykla.no/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -302,6 +305,13 @@ body.hovering #cursor-ring{opacity:0}
   transition:width .3s cubic-bezier(0.16,1,0.3,1);
 }
 .topbar-nav a:hover::after{width:100%}
+.topbar-lang{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.18em;font-weight:700;
+  color:var(--black);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+}
+.topbar-lang:hover{color:var(--orange)}
 .topbar-issue{
   font-family:'Space Mono',monospace;
   font-size:0.55rem;letter-spacing:0.18em;
@@ -2495,6 +2505,7 @@ body.menu-open{overflow:hidden}
     <div class="mobile-menu-foot">
       <span>Nykla AS · Gullhaugveien 10, Nydalen</span>
       <a href="mailto:hei@nykla.no">hei@nykla.no</a>
+      <a href="/en" hreflang="en" lang="en">English</a>
     </div>
   </div>
 </div>
@@ -2529,6 +2540,7 @@ body.menu-open{overflow:hidden}
       <a href="/jobb">Karriere</a>
     </div>
     <div class="topbar-right">
+      <a class="topbar-lang" href="/en" hreflang="en" lang="en">EN</a>
       <div class="topbar-issue" id="topbar-date">—</div>
       <a class="topbar-login" href="https://portal.nykla.no" target="_blank" rel="noopener">
         Logg inn
