@@ -228,6 +228,9 @@ img{max-width:100%;display:block}
 }
 .contact-meta a{border-bottom:1px solid rgba(8,8,8,0.35)}
 
+.booking{margin-top:3rem;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,0.35)}
+.booking iframe{display:block;width:100%;height:720px;border:0}
+.booking-link{display:block;padding:1rem 1.4rem;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border-top:1px solid var(--line-light)}
 /* ─── FOOTER ─── */
 .footer{
   display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
@@ -271,6 +274,8 @@ img{max-width:100%;display:block}
   .logos .l-nf{height:34px}.logos .l-vgx{height:26px}.logos .l-ff{height:28px}.logos .l-nki{height:17px}.logos .l-sch{height:19px}.logos .l-grue,.logos .l-tinde{height:24px}
   .contact-grid{grid-template-columns:1fr;gap:2rem}
   .contact-photo{width:140px;height:174px}
+  .booking{margin-top:2rem}
+  .booking iframe{height:760px}
   .footer{grid-template-columns:1fr;text-align:center;gap:0.7rem;padding:1.4rem 1.25rem}
   .footer-org{justify-self:center;text-align:center}
 }
@@ -307,7 +312,7 @@ img{max-width:100%;display:block}
     <h1 class="hero-h reveal">Innhold folk stopper på<span class="o">.</span><br>Uten å kjøpe visninger<span class="o">.</span></h1>
     <p class="hero-sub reveal">Vi lager, publiserer og måler organisk innhold til TikTok, Instagram og YouTube. <strong>15 til 30 videoer i måneden</strong>, og dere godkjenner alt før det går ut.</p>
     <div class="ctas reveal">
-      <a class="btn btn-primary" href="{{MAILTO}}" data-cta="hero">Snakk med Emil <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener" data-booking data-cta="hero">Snakk med Emil <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#konsepter">Se hva vi har laget</a>
     </div>
   </div>
@@ -513,12 +518,18 @@ img{max-width:100%;display:block}
     <div class="reveal">
       <h2 class="contact-h">Har dere 30 minutter?</h2>
       <p class="contact-txt">Da viser jeg konkret hvordan en slik ordning fungerer med oss, og hva vi ville gjort for dere.</p>
-      <a class="btn btn-primary" href="{{MAILTO}}" data-cta="kontakt">Snakk med Emil <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener" data-booking data-cta="kontakt">Snakk med Emil <span aria-hidden="true">→</span></a>
       <div class="contact-meta">
         <span>Emil Jesman Sunde</span>
         <a href="mailto:emil@nykla.no" data-cta="epost">emil@nykla.no</a>
         <a href="tel:+4792504238" data-cta="telefon">925 04&nbsp;238</a>
       </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="booking" id="booking" hidden>
+      <iframe data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ34DwuGwIQ7kPkr3VIBBPAeYCtPWKozfWlCk0TSwSmuI_WjXBodyyCly7WTD7R2GzpMZr4LV-EQ?gv=true" title="Velg tid for en prat med Emil" loading="lazy"></iframe>
+      <a class="booking-link" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener">Åpne kalenderen i ny fane <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -569,6 +580,17 @@ img{max-width:100%;display:block}
       if (e.key === 'ArrowLeft') velg(faner[(i - 1 + faner.length) % faner.length], true);
     });
   });
+
+  // «Snakk med Emil» åpner kalenderen nederst på siden
+  document.querySelectorAll('[data-booking]').forEach(el => el.addEventListener('click', e => {
+    const boks = document.getElementById('booking');
+    const ramme = boks && boks.querySelector('iframe');
+    if (!ramme) return;
+    e.preventDefault();
+    if (!ramme.src) ramme.src = ramme.dataset.src;
+    boks.hidden = false;
+    boks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 </script>
 <script src="/consent.js" defer></script>
 </body>
