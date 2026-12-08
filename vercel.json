@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "regions": ["fra1"],
   "rewrites": [
-    { "source": "/samarbeid/:mottaker", "destination": "/samarbeid.html" }
+    { "source": "/samarbeid/:mottaker", "destination": "/samarbeid" }
   ],
   "redirects": [
     { "source": "/r%C3%B8st", "destination": "/rost", "permanent": true },
