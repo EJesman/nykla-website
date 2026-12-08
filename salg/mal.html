@@ -110,15 +110,8 @@ img{max-width:100%;display:block}
 
 /* ─── PROOF ─── */
 .proof{border-top:1px solid var(--line-light);padding:4.5rem 0 3.5rem}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:1rem}
-.stat-num{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(3.4rem,6vw,5.2rem);
-  line-height:0.9;color:var(--orange);
-  margin-bottom:0.8rem;
-}
-.stat-txt{font-size:1rem;line-height:1.55;opacity:0.82;max-width:30ch}
-.stat-txt strong{font-weight:500}
+.statement{font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.25;font-weight:300;max-width:30ch;letter-spacing:-0.01em}
+.statement strong{font-weight:500}
 .logos{
   display:flex;flex-wrap:wrap;align-items:center;gap:2.4rem 3rem;
   margin-top:4rem;padding-top:2.4rem;border-top:1px solid var(--line-light);
@@ -129,10 +122,6 @@ img{max-width:100%;display:block}
 }
 .logos img{height:26px;width:auto;filter:grayscale(1) contrast(1.1);opacity:0.75}
 .logos .l-nf{height:44px}.logos .l-vgx{height:34px}.logos .l-ff{height:36px}.logos .l-nki{height:22px}.logos .l-sch{height:24px}.logos .l-grue,.logos .l-tinde{height:30px}
-
-.proof-sub{margin-top:3.6rem;padding-top:2.4rem;border-top:1px solid var(--line-light)}
-.proof-sub .stat-num{font-size:clamp(2.4rem,4vw,3.4rem);color:var(--black)}
-.proof-sub-label{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:1.6rem}
 
 /* ─── KONSEPTER (faner, svart) ─── */
 .concepts{background:var(--black);color:var(--white);padding:6rem 0 6.5rem}
@@ -258,7 +247,7 @@ img{max-width:100%;display:block}
   .hero{padding:3.2rem 0 3rem}
   .hero-sub{font-size:1.08rem}
   .proof{padding:3.2rem 0 2.5rem}
-  .proof-grid,.why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
+  .why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
   .concepts{padding:4rem 0 4.5rem}
   .c-panel{grid-template-columns:1fr;gap:2.2rem;margin-top:2.2rem}
   .c-tab{padding-right:0.6rem;margin-right:0.8rem}
@@ -315,45 +304,15 @@ img{max-width:100%;display:block}
     <p class="hero-sub reveal">Vi lager, publiserer og måler organisk innhold til TikTok, Instagram og YouTube. <strong>15 til 30 videoer i måneden</strong>, og dere godkjenner alt før det går ut.</p>
     <div class="ctas reveal">
       <a class="btn btn-primary" href="{{MAILTO}}" data-cta="hero">Book 30 minutter <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#resultater">Se hva vi har fått til</a>
+      <a class="btn btn-ghost" href="#konsepter">Se hva vi har laget</a>
     </div>
   </div>
 </section>
 
 <section class="proof" id="resultater">
   <div class="wrap">
-    <div class="label reveal">Resultater i 2026</div>
-    <div class="proof-grid">
-      <div class="reveal">
-        <div class="stat-num">20 mill.</div>
-        <p class="stat-txt"><strong>visninger</strong> på filmene vi har laget og publisert i år.</p>
-      </div>
-      <div class="reveal">
-        <div class="stat-num">5&nbsp;000</div>
-        <p class="stat-txt"><strong>visninger i median per film</strong>, på tvers av plattformene.</p>
-      </div>
-      <div class="reveal">
-        <div class="stat-num">46</div>
-        <p class="stat-txt"><strong>filmer</strong> har passert 100&nbsp;000 visninger.</p>
-      </div>
-    </div>
-    <div class="proof-sub reveal">
-      <div class="proof-sub-label">Folkene bak har også bygget</div>
-      <div class="proof-grid">
-        <div>
-          <div class="stat-num">100&nbsp;000</div>
-          <p class="stat-txt"><strong>GUTTA</strong> gikk fra 0 til 100&nbsp;000 abonnenter på YouTube på litt over ett år.</p>
-        </div>
-        <div>
-          <div class="stat-num">5x</div>
-          <p class="stat-txt"><strong>Oskar Westerlin</strong> økte tallene sine på SoMe med 5x etter at vi tok over produksjonen.</p>
-        </div>
-        <div>
-          <div class="stat-num">0 kr</div>
-          <p class="stat-txt">Så mye ble brukt på annonser for å komme dit. <strong>All veksten var organisk.</strong></p>
-        </div>
-      </div>
-    </div>
+    <div class="label reveal">Bakgrunnen</div>
+    <p class="statement reveal">Med flere års erfaring fra <strong>GUTTA</strong> og <strong>Oskar Westerlin</strong> bruker vi nå skillsettet vårt kommersielt<span class="o">.</span></p>
     <div class="logos reveal">
       <div class="logos-label">Noen vi jobber med</div>
       <img class="l-sch" src="/logos/schibsted.webp" alt="Schibsted" loading="lazy">
@@ -423,7 +382,7 @@ img{max-width:100%;display:block}
     <div class="c-panel" role="tabpanel" id="panel-alt-du-lurer-pa" aria-labelledby="fane-alt-du-lurer-pa" hidden>
       <div class="c-bilder">
         <img src="/konsepter/alt-du-lurer-pa-1.webp" alt="Alt du lurer på: pensjonist med RØST-kort, «Jeg har aldri vært full»" width="720" height="1280" loading="lazy" decoding="async">
-        <img src="/konsepter/alt-du-lurer-pa-2.webp" alt="Alt du lurer på: gisselforhandler, «Bestiller pizza til gisseltaker»" width="720" height="1280" loading="lazy" decoding="async">
+        <img src="/konsepter/alt-du-lurer-pa-2.webp" alt="Alt du lurer på: politisk tegner som ser rett i kamera" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
         <h3 class="c-tittel">Alt du lurer på</h3>
