@@ -171,6 +171,20 @@ img,video{max-width:100%;display:block}
   position:absolute;left:0;right:0;bottom:0;padding:3.5rem 1.2rem 1.2rem;
   background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0));
 }
+.reel-play{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;
+  width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,0.95);color:var(--blue);
+  display:grid;place-items:center;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,0.6);
+  transition:transform .25s,background .25s,color .25s;
+}
+.reel-play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
+.reel-play:hover,.reel-play:focus-visible{transform:translate(-50%,-50%) scale(1.08);background:var(--blue);color:#fff}
+.reel-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.reel.spiller .reel-play,.reel.spiller .reel-cap{display:none}
+.reel-cap{pointer-events:none}
 .reel-num{font-weight:700;font-size:2rem;letter-spacing:-0.04em;line-height:1}
 .reel-txt{font-size:0.9rem;color:rgba(255,255,255,0.8);margin-top:0.35rem;line-height:1.4}
 .plats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
@@ -421,17 +435,20 @@ img,video{max-width:100%;display:block}
     <h2 class="h2 reveal">Hver episode blir til korte klipp<span class="b">.</span></h2>
     <p class="lead reveal">Klippene publiseres på TikTok, Instagram, YouTube Shorts og Facebook, og sender seerne videre til hele episoden.</p>
     <div class="reels">
-      <div class="reel reveal">
+      <div class="reel reveal" data-yt="DNgX5PtCTrY">
         <video class="reel-video" src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra «Eldre svarer om dating, døden og anger»: «Når var dere sist fulle?»"></video>
+        <button class="reel-play" type="button" aria-label="Spill av klippet «Drakk rom og cola i 1960» med lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
         <div class="reel-cap"><div class="reel-num">180&nbsp;000</div><div class="reel-txt">visninger på ett klipp fra «Eldre svarer om dating, døden og anger»</div></div>
       </div>
-      <div class="reel reveal">
+      <div class="reel reveal" data-yt="bZYGc9Wgg-k">
         <img src="/konsepter/adlp-tegner.webp" alt="Klipp fra Alt du lurer på med en politisk tegner" width="720" height="1280" loading="lazy" decoding="async">
+        <button class="reel-play" type="button" aria-label="Spill av klippet «Slik tegner du Haaland på under ett minutt» med lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
         <div class="reel-cap"><div class="reel-num">122&nbsp;000</div><div class="reel-txt">visninger på ett klipp fra «Alt du lurer på» med en politisk tegner</div></div>
       </div>
-      <div class="reel reveal">
+      <div class="reel reveal" data-yt="Xnx7tubAnc8">
         <img src="/frames/07.jpg" alt="Klipp fra Alt du lurer på om dinosaurer" width="360" height="640" loading="lazy" decoding="async">
-        <div class="reel-cap"><div class="reel-num">159&nbsp;000</div><div class="reel-txt">visninger på klippene fra «Myter om dinosaurer»</div></div>
+        <button class="reel-play" type="button" aria-label="Spill av klippet «Lette etter olje i Nordsjøen. Boret rett gjennom en dinosaur.» med lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="reel-cap"><div class="reel-num">43&nbsp;000</div><div class="reel-txt">visninger på ett klipp fra «Myter om dinosaurer»</div></div>
       </div>
     </div>
     <div class="plats reveal">
@@ -564,7 +581,7 @@ img,video{max-width:100%;display:block}
   document.querySelectorAll('.reel-video').forEach(v => {
     if (roligBevegelse) { v.controls = true; return; }
     new IntersectionObserver(e => {
-      if (e[0].isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
+      if (e[0].isIntersecting && !v.closest('.spiller')) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
     }, { threshold: 0.3 }).observe(v);
   });
 
@@ -575,6 +592,34 @@ img,video{max-width:100%;display:block}
     try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
   }));
+
+  // Play-knappen på et klipp bytter ut bildet med selve klippet fra YouTube, med lyd
+  document.querySelectorAll('.reel[data-yt]').forEach(reel => {
+    const knapp = reel.querySelector('.reel-play');
+    if (!knapp) return;
+    knapp.addEventListener('click', () => {
+      const id = reel.dataset.yt;
+      // Stopp de andre klippene som spiller
+      document.querySelectorAll('.reel.spiller').forEach(r => {
+        r.classList.remove('spiller');
+        const f = r.querySelector('iframe');
+        if (f) f.remove();
+      });
+      const v = reel.querySelector('video');
+      if (v) v.pause();
+      const ramme = document.createElement('iframe');
+      ramme.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+      ramme.title = knapp.getAttribute('aria-label').replace('Spill av klippet ', '').replace(' med lyd', '');
+      ramme.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      ramme.allowFullscreen = true;
+      ramme.referrerPolicy = 'strict-origin-when-cross-origin';
+      reel.appendChild(ramme);
+      reel.classList.add('spiller');
+      const data = { side, knapp: 'short-' + id };
+      try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
+      try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
+    });
+  });
 
   // «Snakk med Emil» åpner kalenderen nederst på siden
   document.querySelectorAll('[data-booking]').forEach(el => el.addEventListener('click', e => {
