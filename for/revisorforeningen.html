@@ -130,28 +130,22 @@ img{max-width:100%;display:block}
 .logos img{height:26px;width:auto;filter:grayscale(1) contrast(1.1);opacity:0.75}
 .logos .l-nf{height:44px}.logos .l-vgx{height:34px}.logos .l-ff{height:36px}.logos .l-nki{height:22px}.logos .l-sch{height:24px}.logos .l-grue,.logos .l-tinde{height:30px}
 
-/* ─── IDEAS ─── */
-.ideas{background:var(--black);color:var(--white);padding:6rem 0}
-.ideas .label{color:rgba(255,255,255,0.55)}
-.ideas .lead{opacity:0.7;margin-top:1.2rem}
-.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.2rem}
-.idea{
-  border:1px solid var(--line-dark);border-radius:14px;
-  padding:2rem 1.8rem 2.2rem;
-  background:rgba(255,255,255,0.03);
+/* ─── FILMSTRIPE (samme som på forsiden) ─── */
+.frames-strip{
+  background:var(--black);
+  padding:2.6rem 0 0.8rem;
+  position:relative;overflow:hidden;
 }
-.idea-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--orange);line-height:1;margin-bottom:1.4rem}
-.idea-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;letter-spacing:0.02em;margin-bottom:0.9rem}
-.idea-txt{font-size:1rem;line-height:1.6;opacity:0.75}
-.idea-tag{
-  margin-top:1.4rem;display:inline-block;
-  font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;
-  color:rgba(255,255,255,0.5);
+.frames-strip-label{
+  position:absolute;top:0.95rem;left:1.2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);z-index:2;
 }
-.ideas-note{
-  margin-top:2.6rem;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--orange);
-  transform:rotate(-1.5deg);display:inline-block;
-}
+.frames-row{display:flex;gap:0}
+.frame-item{flex:0 0 calc(100% / 10);aspect-ratio:9/16;overflow:hidden;background:rgba(255,255,255,0.04);transition:opacity .35s ease}
+.frame-item:hover{opacity:0.85}
+.frame-item img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ─── WHY ─── */
 .why{padding:6rem 0;border-bottom:1px solid var(--line-light)}
@@ -228,12 +222,17 @@ img{max-width:100%;display:block}
   .hero{padding:3.2rem 0 3rem}
   .hero-sub{font-size:1.08rem}
   .proof{padding:3.2rem 0 2.5rem}
-  .proof-grid,.idea-grid,.why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
+  .proof-grid,.why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
   .step-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
-  .ideas,.why,.steps,.contact{padding:4rem 0}
+  .why,.steps,.contact{padding:4rem 0}
   .portal{padding:0 0 4rem}
   .logos{gap:1.6rem 2.2rem;margin-top:2.6rem}
   .logos img{height:20px}
+  .frames-strip{padding:2.2rem 0 0.6rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .frames-strip::-webkit-scrollbar{display:none}
+  .frames-strip-label{left:1.25rem}
+  .frames-row{padding:0 1.25rem 0.4rem;gap:0.5rem;scroll-snap-type:x mandatory}
+  .frame-item{flex:0 0 176px;border-radius:8px;scroll-snap-align:start}
   .logos .l-nf{height:34px}.logos .l-vgx{height:26px}.logos .l-ff{height:28px}.logos .l-nki{height:17px}.logos .l-sch{height:19px}.logos .l-grue,.logos .l-tinde{height:24px}
   .contact-grid{grid-template-columns:1fr;gap:2rem}
   .contact-photo{width:140px;height:174px}
@@ -310,33 +309,21 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<section class="ideas">
-  <div class="wrap">
-    <div class="label reveal">Laget for Revisorforeningen</div>
-    <h2 class="h2 reveal">Tre videoer vi ville laget for dere<span class="o">.</span></h2>
-    <p class="lead reveal">Dette er et startpunkt. Konseptene lager vi sammen, og neste måned bygger på det som faktisk fungerte.</p>
-    <div class="idea-grid">
-      <article class="idea reveal">
-        <div class="idea-num">01</div>
-        <h3 class="idea-title">Hva tjener en revisor?</h3>
-        <p class="idea-txt">Vi spør studenter hva de tror en nyutdannet revisor tjener, og lar en ung revisor avsløre svaret.</p>
-        <span class="idea-tag">TikTok · Reels · Shorts</span>
-      </article>
-      <article class="idea reveal">
-        <div class="idea-num">02</div>
-        <h3 class="idea-title">Finn feilen</h3>
-        <p class="idea-txt">Vi viser frem et regnskap med en skjult feil, og seerne prøver å finne den før revisoren gjør det.</p>
-        <span class="idea-tag">TikTok · Reels · Shorts</span>
-      </article>
-      <article class="idea reveal">
-        <div class="idea-num">03</div>
-        <h3 class="idea-title">Gjett hvem som er revisor</h3>
-        <p class="idea-txt">Fem unge stiller opp, én av dem er revisor, og seerne gjetter hvem mens vi knuser mytene om yrket.</p>
-        <span class="idea-tag">TikTok · Reels · Shorts</span>
-      </article>
-    </div>
+<div class="frames-strip" aria-label="Noe av det vi har laget">
+  <div class="frames-strip-label">Noe av det vi har laget</div>
+  <div class="frames-row">
+    <div class="frame-item"><img src="/frames/01.jpg" alt="VG X-film: «Har du prøvd VG X enda?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/02.jpg" alt="Gateintervju: «Er det omsorg»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/03.jpg" alt="Forskerfabrikken: «Hvordan lage en regnbue»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/04.jpg" alt="RØST: «Kan AI gjøre jobben din?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/05.jpg" alt="Gateformat med grønn pult: «Vi er tilbake med Hull i kompetansen»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/06.jpg" alt="Gateformat: Molde vs Kristiansund" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/07.jpg" alt="RØST: «Fantes det dinosaurer i Norge?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/08.jpg" alt="Gatefilm i Ålesund: «Jeg er i Ålesund i 15 minutter, hva må jeg gjøre?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/09.jpg" alt="Gateformat med grønn pult: «Hvilket år falt Berlinmuren?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/10.jpg" alt="Gatefilm: «En av Europas mest ettersøkte personer»" loading="lazy"></div>
   </div>
-</section>
+</div>
 
 <section class="why">
   <div class="wrap why-grid">

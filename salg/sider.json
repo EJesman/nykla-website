@@ -1,23 +1,6 @@
 {
   "_info": "Egne salgssider per mottaker. Kjør: node scripts/lag-salgssider.mjs. Hver side blir nykla.no/for/<slug>. Mappen salg/ lastes ikke opp til nettsiden (se .vercelignore).",
   "sider": [
-    {
-      "slug": "revisorforeningen",
-      "navn": "Revisorforeningen",
-      "ideer": [
-        {
-          "tittel": "Hva tjener en revisor?",
-          "tekst": "Vi spør studenter hva de tror en nyutdannet revisor tjener, og lar en ung revisor avsløre svaret."
-        },
-        {
-          "tittel": "Finn feilen",
-          "tekst": "Vi viser frem et regnskap med en skjult feil, og seerne prøver å finne den før revisoren gjør det."
-        },
-        {
-          "tittel": "Gjett hvem som er revisor",
-          "tekst": "Fem unge stiller opp, én av dem er revisor, og seerne gjetter hvem mens vi knuser mytene om yrket."
-        }
-      ]
-    }
+    { "slug": "revisorforeningen", "navn": "Revisorforeningen" }
   ]
 }
