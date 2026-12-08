@@ -1,0 +1,16 @@
+{
+  "_info": "Sponsorsiden for RØST. Kjør: node scripts/lag-rost-sider.mjs. Hver mottaker får lenken nykla.no/rost/samarbeid/<slug>, med samme innhold som nykla.no/rost/samarbeid. Mappen salg/ lastes ikke opp til nettsiden (se .vercelignore).",
+  "sider": [
+    { "slug": "nextory", "navn": "Nextory" },
+    { "slug": "kahoot", "navn": "Kahoot!" },
+    { "slug": "airthings", "navn": "Airthings" },
+    { "slug": "oda", "navn": "Oda" },
+    { "slug": "storytel", "navn": "Storytel" },
+    { "slug": "fabel", "navn": "Fabel" },
+    { "slug": "gyldendal", "navn": "Gyldendal" },
+    { "slug": "remarkable", "navn": "reMarkable" },
+    { "slug": "naf", "navn": "NAF" },
+    { "slug": "elkjop", "navn": "Elkjøp" },
+    { "slug": "clas-ohlson", "navn": "Clas Ohlson" }
+  ]
+}
