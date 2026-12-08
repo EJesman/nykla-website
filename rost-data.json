@@ -5,6 +5,13 @@
   },
   "videos": [
     {
+      "videoId": "w29QEJ01gOc",
+      "title": "Tankeleser Svarer På Alt Du Lurer På Om Trylling",
+      "publishedAt": "2026-12-08T15:00:37Z",
+      "durationSeconds": 837,
+      "thumbnail": "https://i.ytimg.com/vi/w29QEJ01gOc/maxresdefault.jpg"
+    },
+    {
       "videoId": "7L2vbgTJPmo",
       "title": "Eldre svarer om dating, døden og anger",
       "publishedAt": "2026-12-01T15:00:39Z",
@@ -19,8 +26,8 @@
       "thumbnail": "https://i.ytimg.com/vi/83KmMwTbbzQ/maxresdefault.jpg"
     }
   ],
-  "stats_updated_at": "2026-12-08T05:02:53.511Z",
-  "videos_updated_at": "2026-12-08T05:02:53.511Z",
+  "stats_updated_at": "2026-12-08T16:44:46.528Z",
+  "videos_updated_at": "2026-12-08T16:44:46.528Z",
   "external_stats": {
     "instagram": {
       "views": 621496,
