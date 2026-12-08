@@ -17,6 +17,11 @@ Du trenger ikke lage noe. Skriv bare firmanavnet etter skråstreken:
   bindestrek: `NHO Byggenæringen` logges som `nho-byggenaeringen`, `Godt Brød` som `godt-brod`.
 - I e-posten skjules lenken i teksten, for eksempel «Her kan dere se **noen av seriene vi har laget**, og hvordan vi jobber.», der de uthevede ordene lenker til adressen over.
 - Ikke klikk på mottakerens lenke selv, da teller besøket. Bruk nykla.no/samarbeid.
+- Lenken skal være vanlig blå (ingen egen farge), og gå rett til www.nykla.no/samarbeid/firmanavn.
+- **Viktig:** Gmail-koblingen Claude bruker, pakker alle lenker i utkast inn i en Google-adresse
+  (google.com/url?q=...). Etter at utkastet er laget, må lenken rettes i Gmail i nettleseren:
+  åpne utkastet, bytt href til den ekte adressen, og skriv og slett et tegn så Gmail lagrer.
+  Sjekk med get_draft at htmlBody har den ekte adressen før Emil sender.
 
 **Valgfritt:** registrer selskapsnavnet i tabellen `salgsside_lenker` i Supabase-prosjektet
 `crxamcmtquclkdtubtwx` (portalen). Da står fullt selskapsnavn i morgenvarselet, i stedet for
