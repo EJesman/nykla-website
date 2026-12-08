@@ -2,6 +2,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "regions": ["fra1"],
+  "rewrites": [
+    { "source": "/samarbeid/:mottaker", "destination": "/samarbeid.html" }
+  ],
   "redirects": [
     { "source": "/r%C3%B8st", "destination": "/rost", "permanent": true },
 

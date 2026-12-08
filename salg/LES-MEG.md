@@ -1,0 +1,52 @@
+# Salgssiden og salgslenkene
+
+Én salgsside for alle: **nykla.no/samarbeid**. Hver mottaker får sin egen lenke,
+**nykla.no/samarbeid/<mottaker>**, som viser nøyaktig den samme siden. Den eneste
+forskjellen er adressen, så vi ser hvem som har åpnet.
+
+Mappen `salg/` lastes ikke opp til nettsiden (se `.vercelignore`).
+
+## Slik lager du en ny lenke
+
+Du trenger ikke lage noe. Skriv bare firmanavnet etter skråstreken:
+
+**https://www.nykla.no/samarbeid/firmanavn**
+
+- Alt etter `/samarbeid/` viser den samme siden, og navnet logges.
+- Store bokstaver, æøå og mellomrom går fint. Siden gjør det om til små bokstaver med
+  bindestrek: `NHO Byggenæringen` logges som `nho-byggenaeringen`, `Godt Brød` som `godt-brod`.
+- I e-postutkastet er lenketeksten `nykla.no/samarbeid →`, og adressen bak er lenken over.
+- Ikke klikk på mottakerens lenke selv, da teller besøket. Bruk nykla.no/samarbeid.
+
+**Valgfritt:** registrer lenken i tabellen `salgsside_lenker` i Supabase-prosjektet
+`crxamcmtquclkdtubtwx` (portalen). Da står fullt navn og kontaktperson i morgenvarselet,
+i stedet for bare navnet fra adressen:
+
+```sql
+insert into public.salgsside_lenker (side, mottaker, kontakt, epost, sendt)
+values ('revisorforeningen', 'Den norske Revisorforening', 'Stephen Bråthen, kommunikasjonssjef', 'post@revisorforeningen.no', null);
+```
+
+## Slik spores det
+
+- Siden sender hendelser til `/api/salgsbesok` (`api/salgsbesok.js`): åpnet, fane, lyd,
+  snakk_med_emil og kontakt.
+- Funksjonen logger dem i `salgsside_besok` via databasefunksjonen `logg_salgsbesok()`.
+  Ingen cookies, ingen IP-adresser. Roboter telles ikke.
+- Bare besøk på nykla.no (miljo = production) teller. Besøk på forhåndsvisninger merkes preview.
+- Den planlagte oppgaven «Salgslenker hvem har åpnet» kjører hverdager kl. 07:36 og sender Emil
+  en pushmelding hvis noen har åpnet en lenke.
+
+Se hvem som har åpnet:
+
+```sql
+select b.tid at time zone 'Europe/Oslo' as tid, b.side, l.mottaker, b.hendelse, b.detalj, b.enhet
+from public.salgsside_besok b left join public.salgsside_lenker l using (side)
+where b.miljo = 'production'
+order by b.tid desc limit 50;
+```
+
+## Endre innholdet på siden
+
+Rediger `salg/mal.html`, kjør `node scripts/lag-salgssider.mjs` og publiser.
+Alle lenkene viser den nye versjonen med en gang, fordi de alle peker på `samarbeid.html`.

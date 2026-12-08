@@ -327,7 +327,7 @@ img{max-width:100%;display:block}
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-side="samarbeid">
+<body>
 
 <header class="topbar">
   <a href="/" class="brand-mini" aria-label="Nykla forsiden">
@@ -608,7 +608,16 @@ img{max-width:100%;display:block}
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
   // Teller klikk på knappene, per side
-  const side = document.body.dataset.side;
+  // Hvilken lenke besøkeren kom fra: /samarbeid/<mottaker>, ellers den generelle siden.
+  // Tåler store bokstaver, æøå og mellomrom, så Emil bare kan skrive firmanavnet.
+  function rensNavn(s) {
+    try { s = decodeURIComponent(s); } catch (e) {}
+    return s.toLowerCase().replace(/æ/g, 'ae').replace(/[øö]/g, 'o').replace(/[åä]/g, 'a')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  }
+  const treff = location.pathname.match(/^\/samarbeid\/([^/]+)\/?$/);
+  const side = (treff && rensNavn(treff[1])) || 'samarbeid';
 
   // Egen besøkslogg (uten cookies): hvem som åpner lenken sin, og hva de gjør på siden.
   function logg(hendelse, detalj) {

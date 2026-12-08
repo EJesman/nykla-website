@@ -1,6 +1,0 @@
-{
-  "_info": "Egne salgssider per mottaker. Kjør: node scripts/lag-salgssider.mjs. Hver mottaker får lenken nykla.no/samarbeid/<slug>, med samme innhold som nykla.no/samarbeid. Mappen salg/ lastes ikke opp til nettsiden (se .vercelignore).",
-  "sider": [
-    { "slug": "revisorforeningen", "navn": "Revisorforeningen" }
-  ]
-}
