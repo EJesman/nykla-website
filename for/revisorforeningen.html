@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Til Revisorforeningen | Nykla</title>
+<meta name="description" content="Nykla lager, publiserer og måler organisk innhold til sosiale medier. 15 til 30 videoer i måneden, og dere godkjenner alt før det går ut.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF6200">
+<link rel="canonical" href="https://www.nykla.no/for/revisorforeningen">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nykla">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Til Revisorforeningen | Nykla">
+<meta property="og:description" content="Organisk innhold til sosiale medier, satt i system.">
+<meta property="og:url" content="https://www.nykla.no/for/revisorforeningen">
+<meta property="og:image" content="https://www.nykla.no/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --white:#f5f2ed;
+  --card:#fbfaf7;
+  --orange:#FF6200;
+  --gray:#8a8580;
+  --line-light:#e8e5e0;
+  --line-dark:rgba(255,255,255,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--white);
+  color:var(--black);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.o{color:var(--orange)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 2.5rem;width:100%}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 2.5rem;
+  border-bottom:1px solid var(--line-light);
+}
+.brand-mini{display:flex;align-items:center;gap:0.4rem}
+.brand-mini svg{height:34px;width:auto;fill:var(--black);margin:-6px 0 -6px -10px}
+.brand-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);display:inline-block;margin-left:2px}
+.topbar-cta{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;
+  border:1px solid var(--black);border-radius:999px;
+  padding:0.6rem 1.1rem;
+  transition:background .25s,border-color .25s;
+}
+.topbar-cta:hover{background:var(--orange);border-color:var(--orange)}
+
+/* ─── LABEL ─── */
+.label{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);
+  margin-bottom:1.2rem;
+}
+.label::before{content:'';width:24px;height:1px;background:var(--orange)}
+.h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.2rem,4.6vw,3.8rem);
+  line-height:0.98;letter-spacing:0.01em;
+  max-width:18ch;
+}
+.lead{font-size:1.1rem;line-height:1.65;opacity:0.8;max-width:58ch}
+
+/* ─── HERO ─── */
+.hero{padding:5.5rem 0 4.5rem}
+.hero-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.2rem,8.5vw,7.4rem);
+  line-height:1.02;letter-spacing:0.005em;
+  margin-bottom:1.8rem;
+}
+.hero-sub{font-size:1.2rem;line-height:1.6;opacity:0.8;max-width:56ch;margin-bottom:2.6rem}
+.hero-sub strong{font-weight:500;opacity:1}
+.ctas{display:flex;flex-wrap:wrap;gap:0.9rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  padding:1.05rem 1.8rem;border-radius:999px;
+  transition:background .25s,color .25s,gap .25s,border-color .25s;
+}
+.btn-primary{background:var(--orange);color:var(--black);border:1.5px solid var(--orange)}
+.btn-primary:hover{background:var(--black);border-color:var(--black);color:var(--white);gap:0.9rem}
+.btn-ghost{border:1.5px solid var(--black)}
+.btn-ghost:hover{background:var(--black);color:var(--white)}
+
+/* ─── PROOF ─── */
+.proof{border-top:1px solid var(--line-light);padding:4.5rem 0 3.5rem}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:1rem}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.4rem,6vw,5.2rem);
+  line-height:0.9;color:var(--orange);
+  margin-bottom:0.8rem;
+}
+.stat-txt{font-size:1rem;line-height:1.55;opacity:0.82;max-width:30ch}
+.stat-txt strong{font-weight:500}
+.logos{
+  display:flex;flex-wrap:wrap;align-items:center;gap:2.4rem 3rem;
+  margin-top:4rem;padding-top:2.4rem;border-top:1px solid var(--line-light);
+}
+.logos-label{
+  font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gray);width:100%;
+}
+.logos img{height:26px;width:auto;filter:grayscale(1) contrast(1.1);opacity:0.75}
+.logos .l-nf{height:44px}.logos .l-vgx{height:34px}.logos .l-ff{height:36px}.logos .l-nki{height:22px}.logos .l-sch{height:24px}.logos .l-grue,.logos .l-tinde{height:30px}
+
+/* ─── IDEAS ─── */
+.ideas{background:var(--black);color:var(--white);padding:6rem 0}
+.ideas .label{color:rgba(255,255,255,0.55)}
+.ideas .lead{opacity:0.7;margin-top:1.2rem}
+.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.2rem}
+.idea{
+  border:1px solid var(--line-dark);border-radius:14px;
+  padding:2rem 1.8rem 2.2rem;
+  background:rgba(255,255,255,0.03);
+}
+.idea-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--orange);line-height:1;margin-bottom:1.4rem}
+.idea-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;letter-spacing:0.02em;margin-bottom:0.9rem}
+.idea-txt{font-size:1rem;line-height:1.6;opacity:0.75}
+.idea-tag{
+  margin-top:1.4rem;display:inline-block;
+  font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+}
+.ideas-note{
+  margin-top:2.6rem;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--orange);
+  transform:rotate(-1.5deg);display:inline-block;
+}
+
+/* ─── WHY ─── */
+.why{padding:6rem 0;border-bottom:1px solid var(--line-light)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.why-list{list-style:none;display:flex;flex-direction:column}
+.why-list li{
+  display:grid;grid-template-columns:2.2rem 1fr;gap:0.6rem;
+  padding:1.3rem 0;border-top:1px solid var(--line-light);
+  font-size:1.05rem;line-height:1.55;
+}
+.why-list li:last-child{border-bottom:1px solid var(--line-light)}
+.why-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--orange);padding-top:0.3rem}
+.why-list strong{font-weight:500}
+
+/* ─── STEPS ─── */
+.steps{padding:6rem 0}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.2rem}
+.step{background:var(--card);border:1px solid var(--line-light);border-radius:14px;padding:1.8rem 1.6rem 2rem}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--orange);line-height:1;margin-bottom:1.2rem}
+.step-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;line-height:1;letter-spacing:0.02em;margin-bottom:0.7rem}
+.step-txt{font-size:0.98rem;line-height:1.55;opacity:0.78}
+
+/* ─── PORTAL ─── */
+.portal{padding:2rem 0 6rem}
+.portal-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:4rem;align-items:center}
+.shot{
+  aspect-ratio:1288/900;border:1px solid var(--line-light);border-radius:12px;overflow:hidden;
+  background:#f0ede8;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.14),0 8px 22px -8px rgba(0,0,0,0.06);
+}
+.shot img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;margin-top:1.8rem;display:flex;flex-direction:column;gap:0.8rem}
+.checks li{display:flex;gap:0.8rem;font-size:1.02rem;line-height:1.5}
+.checks li::before{content:'';flex:0 0 8px;height:8px;margin-top:0.55rem;border-radius:50%;background:var(--orange)}
+
+/* ─── CONTACT ─── */
+.contact{background:var(--orange);padding:6rem 0}
+.contact-grid{display:grid;grid-template-columns:auto 1fr;gap:3.5rem;align-items:center}
+.contact-photo{width:190px;height:236px;border-radius:14px;overflow:hidden;background:#222}
+.contact-photo img{width:100%;height:100%;object-fit:cover}
+.contact-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,6vw,5rem);line-height:0.92;margin-bottom:1rem;
+}
+.contact-txt{font-size:1.15rem;line-height:1.6;max-width:46ch;margin-bottom:2rem}
+.contact .btn-primary{background:var(--black);border-color:var(--black);color:var(--white)}
+.contact .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+.contact-meta{
+  margin-top:1.6rem;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;
+  display:flex;flex-wrap:wrap;gap:0.4rem 1.6rem;
+}
+.contact-meta a{border-bottom:1px solid rgba(8,8,8,0.35)}
+
+/* ─── FOOTER ─── */
+.footer{
+  display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
+  padding:1.6rem 2.5rem;border-top:1px solid var(--line-light);
+  font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gray);margin-top:auto;
+}
+.footer-base{justify-self:center;text-align:center;display:flex;flex-direction:column;gap:0.3rem}
+.footer-base-value{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.04em;color:var(--black)}
+.footer-org{justify-self:end;text-align:right}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(0.16,1,0.3,1),transform .9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  .wrap{padding:0 1.25rem}
+  .topbar{padding:1rem 1.25rem}
+  .hero{padding:3.2rem 0 3rem}
+  .hero-sub{font-size:1.08rem}
+  .proof{padding:3.2rem 0 2.5rem}
+  .proof-grid,.idea-grid,.why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
+  .step-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
+  .ideas,.why,.steps,.contact{padding:4rem 0}
+  .portal{padding:0 0 4rem}
+  .logos{gap:1.6rem 2.2rem;margin-top:2.6rem}
+  .logos img{height:20px}
+  .logos .l-nf{height:34px}.logos .l-vgx{height:26px}.logos .l-ff{height:28px}.logos .l-nki{height:17px}.logos .l-sch{height:19px}.logos .l-grue,.logos .l-tinde{height:24px}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .contact-photo{width:140px;height:174px}
+  .footer{grid-template-columns:1fr;text-align:center;gap:0.7rem;padding:1.4rem 1.25rem}
+  .footer-org{justify-self:center;text-align:center}
+}
+@media(max-width:520px){
+  .step-grid{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+<!-- Vercel Web Analytics (uten cookies, teller besøk per side) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-side="revisorforeningen">
+
+<header class="topbar">
+  <a href="/" class="brand-mini" aria-label="Nykla forsiden">
+    <svg viewBox="0 0 1920 1080" aria-label="Nykla">
+      <path d="M222.46,696.7v-380.88h113.18l103.38,341.7h8.71v-341.7h58.22v380.88h-113.18l-103.38-342.25h-8.71v342.25h-58.22Z"/>
+      <path d="M655.57,696.7v-138.21l-132.22-242.68h66.38l91.41,172.49h8.16l91.41-172.49h66.38l-132.22,242.68v138.21h-59.31Z"/>
+      <path d="M864.5,696.7v-380.88h58.76v158.34h8.71l142.01-158.34h76.72l-171.94,187.72,177.93,193.16h-78.9l-145.82-161.6h-8.71v161.6h-58.76Z"/>
+      <path d="M1172.47,696.7v-380.88h58.76v327.56h183.37v53.32h-242.13Z"/>
+      <path d="M1411.88,696.7l108.82-380.88h103.38l108.28,380.88h-60.4l-25.03-89.78h-149.09l-25.03,89.78h-60.94ZM1512.54,552.51h119.71l-55.5-200.23h-8.71l-55.5,200.23Z"/>
+    </svg>
+    <span class="dot"></span>
+  </a>
+  <a class="topbar-cta" href="#kontakt" data-cta="topbar">Book 30 minutter</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="label reveal">Til Revisorforeningen</div>
+    <h1 class="hero-h reveal">Innhold folk stopper på<span class="o">.</span><br>Uten å betale for det<span class="o">.</span></h1>
+    <p class="hero-sub reveal">Vi lager, publiserer og måler organisk innhold til TikTok, Instagram og YouTube. <strong>15 til 30 videoer i måneden</strong>, og dere godkjenner alt før det går ut.</p>
+    <div class="ctas reveal">
+      <a class="btn btn-primary" href="mailto:emil@nykla.no?subject=30%20minutter%20med%20Nykla%20(Revisorforeningen)" data-cta="hero">Book 30 minutter <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#resultater">Se hva vi har fått til</a>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="resultater">
+  <div class="wrap">
+    <div class="label reveal">Resultater</div>
+    <div class="proof-grid">
+      <div class="reveal">
+        <div class="stat-num">100 000</div>
+        <p class="stat-txt"><strong>GUTTA</strong> gikk fra 0 til 100 000 abonnenter på YouTube på litt over ett år.</p>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">5x</div>
+        <p class="stat-txt"><strong>Oskar Westerlin</strong> økte tallene sine på SoMe med 5x etter at vi tok over produksjonen.</p>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">0 kr</div>
+        <p class="stat-txt">Så mye ble brukt på annonser for å komme dit. <strong>All veksten var organisk.</strong></p>
+      </div>
+    </div>
+    <div class="logos reveal">
+      <div class="logos-label">Noen vi jobber med</div>
+      <img class="l-sch" src="/logos/schibsted.webp" alt="Schibsted" loading="lazy">
+      <img class="l-nf" src="/logos/NordiskFilm.svg" alt="Nordisk Film" loading="lazy">
+      <img src="/logos/Eika.webp" alt="Eika" loading="lazy">
+      <img class="l-vgx" src="/logos/vgx.webp" alt="VG X" loading="lazy">
+      <img class="l-nki" src="/logos/nki.webp" alt="NKI" loading="lazy">
+      <img class="l-ff" src="/logos/forskerfabrikken.webp" alt="Forskerfabrikken" loading="lazy">
+      <img class="l-grue" src="/logos/GrueSparebank.svg" alt="Grue Sparebank" loading="lazy">
+      <img class="l-tinde" src="/logos/TindeSparebank.svg" alt="Tinde Sparebank" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="ideas">
+  <div class="wrap">
+    <div class="label reveal">Laget for Revisorforeningen</div>
+    <h2 class="h2 reveal">Tre videoer vi ville laget for dere<span class="o">.</span></h2>
+    <p class="lead reveal">Dette er et startpunkt. Konseptene lager vi sammen, og neste måned bygger på det som faktisk fungerte.</p>
+    <div class="idea-grid">
+      <article class="idea reveal">
+        <div class="idea-num">01</div>
+        <h3 class="idea-title">Hva tjener en revisor?</h3>
+        <p class="idea-txt">Vi spør studenter hva de tror en nyutdannet revisor tjener, og lar en ung revisor avsløre svaret.</p>
+        <span class="idea-tag">TikTok · Reels · Shorts</span>
+      </article>
+      <article class="idea reveal">
+        <div class="idea-num">02</div>
+        <h3 class="idea-title">Finn feilen</h3>
+        <p class="idea-txt">Vi viser frem et regnskap med en skjult feil, og seerne prøver å finne den før revisoren gjør det.</p>
+        <span class="idea-tag">TikTok · Reels · Shorts</span>
+      </article>
+      <article class="idea reveal">
+        <div class="idea-num">03</div>
+        <h3 class="idea-title">Gjett hvem som er revisor</h3>
+        <p class="idea-txt">Fem unge stiller opp, én av dem er revisor, og seerne gjetter hvem mens vi knuser mytene om yrket.</p>
+        <span class="idea-tag">TikTok · Reels · Shorts</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="label">Hvorfor organisk</div>
+      <h2 class="h2">Ikke kampanjer<span class="o">.</span> Tilstedeværelse over tid<span class="o">.</span></h2>
+    </div>
+    <ul class="why-list reveal">
+      <li><span class="ix">01</span><span>En kampanje er synlig i noen uker, og så er den borte. <strong>Vi bygger et system</strong> som gjør at dere er til stede med godt innhold, uke etter uke.</span></li>
+      <li><span class="ix">02</span><span>Innholdet når frem fordi folk faktisk vil se det, <strong>ikke fordi hver visning er kjøpt</strong>.</span></li>
+      <li><span class="ix">03</span><span>Vi måler hver eneste film, og <strong>neste måned bygger på det som fungerte</strong>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="label reveal">Slik jobber vi</div>
+    <h2 class="h2 reveal">Sosiale medier satt i system<span class="o">.</span></h2>
+    <div class="step-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Konsepter</div>
+        <p class="step-txt">Vi blir enige om konseptene sammen, og dere får planen sju dager før innspilling.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Innspilling</div>
+        <p class="step-txt">Hele måneden spilles inn på én til to dager, så det tar lite tid fra dere.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Godkjenning</div>
+        <p class="step-txt">Dere godkjenner filmer og tekst i Nyklaportalen før noe blir publisert.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Publisering og måling</div>
+        <p class="step-txt">Vi publiserer og måler 58 parametere per film, og bruker tallene til neste måned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portal">
+  <div class="wrap portal-grid">
+    <div class="reveal">
+      <div class="label">Nyklaportalen</div>
+      <h2 class="h2">Alt samlet ett sted<span class="o">.</span></h2>
+      <ul class="checks">
+        <li>Godkjenn filmer og tekst, eller be om endringer</li>
+        <li>Se hele publiseringskalenderen for måneden</li>
+        <li>Følg resultatene for hver eneste film</li>
+        <li>Last ned alt vi har laget, helt tilbake til første måned</li>
+      </ul>
+    </div>
+    <div class="shot reveal">
+      <img src="/portal-shots/analyse.webp" alt="Analyse av filmer i Nyklaportalen" width="1288" height="900" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="contact-photo reveal"><img src="/team-emil-poster.webp" alt="Emil Jesman Sunde, Nykla" loading="lazy"></div>
+    <div class="reveal">
+      <h2 class="contact-h">Har dere 30 minutter?</h2>
+      <p class="contact-txt">Da viser jeg konkret hvordan en slik ordning fungerer med oss, og hva vi ville gjort for dere.</p>
+      <a class="btn btn-primary" href="mailto:emil@nykla.no?subject=30%20minutter%20med%20Nykla%20(Revisorforeningen)" data-cta="kontakt">Book 30 minutter <span aria-hidden="true">→</span></a>
+      <div class="contact-meta">
+        <span>Emil Jesman Sunde</span>
+        <a href="mailto:emil@nykla.no" data-cta="epost">emil@nykla.no</a>
+        <a href="tel:+4792504238" data-cta="telefon">925 04 238</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div>EST. 2025</div>
+  <div class="footer-base">
+    <div>Based in Oslo</div>
+    <div class="footer-base-value">Gullhaugveien 10<span class="o">,</span> Nydalen</div>
+  </div>
+  <div class="footer-org">Nykla AS</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Teller klikk på knappene, per side
+  const side = document.body.dataset.side;
+  document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
+    const data = { side, knapp: el.dataset.cta };
+    try { window.va && window.va('event', { name: 'salg_klikk', data }); } catch (e) {}
+    try { window.posthog && window.posthog.capture && window.posthog.capture('salg_klikk', data); } catch (e) {}
+  }));
+</script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
