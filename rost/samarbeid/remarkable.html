@@ -21,7 +21,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -38,7 +38,7 @@
 html{scroll-behavior:smooth}
 body{
   background:var(--paper);color:var(--ink);
-  font-family:'DM Sans',sans-serif;font-weight:400;
+  font-family:'DM Sans',sans-serif;font-weight:300;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;
 }
@@ -55,8 +55,8 @@ img,video{max-width:100%;display:block}
 }
 .label::before{content:'';width:22px;height:2px;background:var(--blue)}
 .h2{
-  font-weight:700;font-size:clamp(2.2rem,4.8vw,3.9rem);
-  line-height:1.02;letter-spacing:-0.035em;max-width:17ch;
+  font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,5.4vw,4.6rem);
+  line-height:0.96;letter-spacing:0.01em;max-width:18ch;
 }
 .lead{font-size:1.15rem;line-height:1.6;color:#3a3d4a;max-width:58ch;margin-top:1.2rem}
 .note{font-family:'Space Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;color:var(--gray);margin-top:1.6rem;line-height:1.7}
@@ -64,8 +64,8 @@ img,video{max-width:100%;display:block}
 /* ─── BUTTONS ─── */
 .btn{
   display:inline-flex;align-items:center;gap:0.6rem;
-  font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;
-  padding:1.05rem 1.7rem;border-radius:999px;border:2px solid transparent;
+  font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  padding:1.05rem 1.8rem;border-radius:999px;border:2px solid transparent;
   transition:background .25s,color .25s,gap .25s,border-color .25s;
 }
 .btn:hover{gap:0.9rem}
@@ -85,7 +85,7 @@ img,video{max-width:100%;display:block}
 .brand img{height:30px;width:auto}
 .brand span{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.75;padding-left:1.1rem;border-left:1px solid rgba(255,255,255,0.45);line-height:1.8}
 .topbar-cta{
-  font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;
+  font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;
   border:1.5px solid rgba(255,255,255,0.75);border-radius:999px;padding:0.6rem 1.1rem;
   transition:background .25s,color .25s;
 }
@@ -102,9 +102,9 @@ img,video{max-width:100%;display:block}
 .hero-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
 .hero .label{color:rgba(255,255,255,0.75)}
 .hero .label::before{background:#fff}
-.hero-h{font-weight:700;font-size:clamp(3rem,6.2vw,5.4rem);line-height:0.98;letter-spacing:-0.045em;margin-bottom:1.8rem}
+.hero-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.8rem,8vw,7.2rem);line-height:0.94;letter-spacing:0.005em;margin-bottom:1.6rem}
 .hero-sub{font-size:1.22rem;line-height:1.6;max-width:50ch;color:rgba(255,255,255,0.88);margin-bottom:2.4rem}
-.hero-sub strong{color:#fff;font-weight:700}
+.hero-sub strong{color:#fff;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;gap:0.9rem}
 .hero-film{margin:0}
 .yt-embed{
@@ -120,7 +120,7 @@ img,video{max-width:100%;display:block}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.8rem}
 .stat{border:1.5px solid var(--line);border-radius:18px;padding:1.6rem 1.5rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
 .stat-plat{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);font-weight:700}
-.stat-num{font-weight:700;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-0.04em;line-height:1;margin-top:1.6rem}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3rem,5vw,4.4rem);letter-spacing:0.01em;line-height:0.95;margin-top:1.6rem;white-space:nowrap}
 .stat-txt{font-size:0.98rem;color:var(--gray);margin-top:0.5rem}
 .stat.big{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stat.big .stat-plat{color:rgba(255,255,255,0.8)}
@@ -133,7 +133,7 @@ img,video{max-width:100%;display:block}
 .aud-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:center}
 .bars{display:flex;flex-direction:column;gap:1.6rem}
 .bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem}
-.bar-num{font-weight:700;font-size:clamp(2.6rem,5vw,3.8rem);letter-spacing:-0.045em;line-height:1;color:var(--blue)}
+.bar-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,6vw,4.8rem);letter-spacing:0.01em;line-height:0.95;color:var(--blue)}
 .bar-lbl{font-size:1.05rem;color:#3a3d4a;text-align:right}
 .bar{height:12px;background:#dfe2ee;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:999px;width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1)}
@@ -146,17 +146,17 @@ img,video{max-width:100%;display:block}
 .chip{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:0.5rem 0.9rem}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .mini div{border-top:2px solid var(--ink);padding-top:0.9rem}
-.mini b{display:block;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-0.04em;line-height:1}
+.mini b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.3rem);letter-spacing:0.01em;line-height:0.95}
 .mini span{display:block;font-size:0.92rem;color:var(--gray);margin-top:0.4rem;line-height:1.4}
 .toplist{list-style:none;margin-top:3rem;border-top:1.5px solid var(--ink)}
 .toplist li{border-bottom:1px solid var(--line)}
 .toplist a{display:grid;grid-template-columns:3rem 1fr auto 1.6rem;gap:1rem;align-items:center;padding:1.15rem 0.2rem;transition:background .2s,padding .2s}
 .toplist a:hover{background:var(--soft);padding-left:0.8rem;padding-right:0.8rem}
 .tl-nr{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--gray)}
-.tl-tittel{font-weight:500;font-size:1.15rem;letter-spacing:-0.01em}
+.tl-tittel{font-weight:400;font-size:1.15rem}
 .tl-format{display:block;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-top:0.25rem}
-.tl-vis{font-weight:700;font-size:1.25rem;letter-spacing:-0.03em;white-space:nowrap}
-.tl-vis small{font-weight:400;font-size:0.8rem;color:var(--gray);letter-spacing:0;margin-left:0.3rem}
+.tl-vis{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.75rem;letter-spacing:0.02em;line-height:1;white-space:nowrap}
+.tl-vis small{font-family:'DM Sans',sans-serif;font-weight:300;font-size:0.8rem;color:var(--gray);letter-spacing:0;margin-left:0.3rem}
 .tl-pil{color:var(--blue);font-weight:700}
 
 /* ─── SHORTS ─── */
@@ -185,11 +185,11 @@ img,video{max-width:100%;display:block}
 .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .reel.spiller .reel-play,.reel.spiller .reel-cap{display:none}
 .reel-cap{pointer-events:none}
-.reel-num{font-weight:700;font-size:2rem;letter-spacing:-0.04em;line-height:1}
+.reel-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.7rem;letter-spacing:0.02em;line-height:0.95}
 .reel-txt{font-size:0.9rem;color:rgba(255,255,255,0.8);margin-top:0.35rem;line-height:1.4}
 .plats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
 .plat{border-top:2px solid var(--blue);padding-top:1rem}
-.plat b{display:block;font-size:clamp(1.9rem,3.2vw,2.6rem);letter-spacing:-0.04em;line-height:1}
+.plat b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,4.2vw,3.6rem);letter-spacing:0.01em;line-height:0.95}
 .plat span{display:block;font-size:0.95rem;color:rgba(255,255,255,0.7);margin-top:0.45rem;line-height:1.45}
 .shorts .note{color:rgba(255,255,255,0.5)}
 
@@ -200,7 +200,7 @@ img,video{max-width:100%;display:block}
 .card.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
 .card-nr{font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.18em;color:var(--blue);font-weight:700}
 .card.blue .card-nr{color:rgba(255,255,255,0.8)}
-.card h3{font-weight:700;font-size:clamp(1.7rem,2.6vw,2.2rem);letter-spacing:-0.03em;line-height:1.05;margin:1rem 0 0.9rem}
+.card h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.3rem,3.6vw,3rem);letter-spacing:0.01em;line-height:0.95;margin:1rem 0 0.9rem}
 .card p{font-size:1.05rem;line-height:1.6;color:#3a3d4a}
 .card.blue p{color:rgba(255,255,255,0.88)}
 .opts{list-style:none;margin-top:1.4rem}
@@ -212,7 +212,7 @@ img,video{max-width:100%;display:block}
   margin-top:1.2rem;border:1.5px dashed #b9bfdc;border-radius:22px;padding:1.4rem 2rem;
   display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;
 }
-.addon b{font-weight:700;font-size:1.15rem}
+.addon b{font-weight:500;font-size:1.15rem}
 .addon span{color:var(--gray);font-size:1rem}
 
 /* ─── REGLER ─── */
@@ -222,20 +222,21 @@ img,video{max-width:100%;display:block}
 .rule-list li{display:grid;grid-template-columns:2.6rem 1fr;gap:0.6rem;padding:1.25rem 0;border-top:1px solid #d9dcea;font-size:1.08rem;line-height:1.55;color:#3a3d4a}
 .rule-list li:last-child{border-bottom:1px solid #d9dcea}
 .rule-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--blue);font-weight:700;padding-top:0.35rem}
-.rule-list strong{color:var(--ink);font-weight:700}
+.rule-list strong{color:var(--ink);font-weight:500}
 
 /* ─── HVEM ─── */
 .who{padding:5.5rem 0}
-.statement{font-weight:500;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.22;letter-spacing:-0.025em;max-width:30ch}
+.statement{font-weight:300;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.25;letter-spacing:-0.01em;max-width:30ch}
+.statement strong{font-weight:500}
 .statement .muted{color:#9a9eb0}
-.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:var(--blue)}
+.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:var(--blue)}
 
 /* ─── KONTAKT ─── */
 .contact{background:var(--blue);color:#fff;padding:5.5rem 0}
 .contact-grid{display:grid;grid-template-columns:auto 1fr;gap:3.2rem;align-items:center}
 .contact-photo{width:190px;height:236px;border-radius:18px;overflow:hidden;background:#0b1a9e}
 .contact-photo img{width:100%;height:100%;object-fit:cover}
-.contact-h{font-weight:700;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:0.98;letter-spacing:-0.045em;margin-bottom:1rem}
+.contact-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,7vw,5.6rem);line-height:0.92;letter-spacing:0.005em;margin-bottom:1rem}
 .contact-txt{font-size:1.18rem;line-height:1.6;max-width:44ch;margin-bottom:2rem;color:rgba(255,255,255,0.9)}
 .contact-meta{margin-top:1.6rem;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;display:flex;flex-wrap:wrap;gap:0.4rem 1.6rem}
 .contact-meta a{border-bottom:1px solid rgba(255,255,255,0.5)}
@@ -294,7 +295,7 @@ img,video{max-width:100%;display:block}
 }
 @media(max-width:520px){
   .btn{width:100%;justify-content:center}
-  .mini b{font-size:1.5rem}
+  .mini b{font-size:2.1rem}
   .mini span{font-size:0.82rem}
 }
 </style>
@@ -349,22 +350,22 @@ img,video{max-width:100%;display:block}
       <div class="stat reveal">
         <div class="stat-plat">YouTube</div>
         <div>
-          <div class="stat-num" data-tall="youtube">1,2 mill.</div>
-          <div class="stat-txt">visninger</div>
+          <div class="stat-num" data-tall="youtube">1,2</div>
+          <div class="stat-txt">millioner visninger</div>
         </div>
       </div>
       <div class="stat reveal">
         <div class="stat-plat">TikTok</div>
         <div>
-          <div class="stat-num" data-tall="tiktok">5,4 mill.</div>
-          <div class="stat-txt">visninger</div>
+          <div class="stat-num" data-tall="tiktok">5,4</div>
+          <div class="stat-txt">millioner visninger</div>
         </div>
       </div>
       <div class="stat reveal">
         <div class="stat-plat">Instagram og Facebook</div>
         <div>
-          <div class="stat-num" data-tall="meta">1,5 mill.</div>
-          <div class="stat-txt">visninger</div>
+          <div class="stat-num" data-tall="meta">1,5</div>
+          <div class="stat-txt">millioner visninger</div>
         </div>
       </div>
     </div>
@@ -512,7 +513,7 @@ img,video{max-width:100%;display:block}
 <section class="who">
   <div class="wrap">
     <div class="label reveal">Bak RØST</div>
-    <p class="statement reveal">Vi er tre produsenter som står bak RØST<span class="b">.</span> <span class="muted">Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har det siste året satset selv med Nykla.</span></p>
+    <p class="statement reveal"><strong>Vi er tre produsenter som står bak RØST</strong><span class="b">.</span> <span class="muted">Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har det siste året satset selv med Nykla.</span></p>
     <a class="who-link reveal" href="/" data-cta="nykla">Mer om Nykla →</a>
   </div>
 </section>
@@ -561,9 +562,9 @@ img,video{max-width:100%;display:block}
       const tiktok = (ext.tiktok && ext.tiktok.views) || 0;
       const meta = ((ext.instagram && ext.instagram.views) || 0) + ((ext.facebook && ext.facebook.views) || 0);
       if (yt.subscribers) sett('abonnenter', Number(yt.subscribers).toLocaleString('nb-NO'));
-      if (yt.views) sett('youtube', kort(yt.views) + ' mill.');
-      if (tiktok) sett('tiktok', kort(tiktok) + ' mill.');
-      if (meta) sett('meta', kort(meta) + ' mill.');
+      if (yt.views) sett('youtube', kort(yt.views));
+      if (tiktok) sett('tiktok', kort(tiktok));
+      if (meta) sett('meta', kort(meta));
       if (yt.views && tiktok && meta) sett('totalt', kort(yt.views + tiktok + meta) + ' millioner');
       const nyest = [d.stats_updated_at, ext.updated_at].filter(Boolean).sort().pop();
       if (nyest) sett('dato', new Date(nyest).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' }));
