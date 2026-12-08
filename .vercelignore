@@ -1,2 +1,3 @@
-# Mal og mottakerliste for salgssidene. Bare de ferdige sidene (samarbeid.html og for/) skal ut på nettet.
-salg/
+# Maler og mottakerlister for salgssidene. Bare de ferdige sidene skal ut på nettet.
+# Skråstreken foran gjør at bare mappen salg/ i roten holdes utenfor, ikke rost/salg/.
+/salg/
