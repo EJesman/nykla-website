@@ -145,6 +145,20 @@ img{max-width:100%;display:block}
 .c-mosaikk{grid-template-columns:repeat(4,1fr);gap:0.55rem}
 .c-mosaikk img{border-radius:3px}
 .c-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#151515}
+.c-klipp{position:relative}
+.c-lyd{
+  position:absolute;right:0.7rem;bottom:0.7rem;width:2.75rem;height:2.75rem;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(10,10,10,0.62);border:1px solid rgba(255,255,255,0.28);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s;
+}
+.c-lyd:hover{background:rgba(10,10,10,0.82);border-color:rgba(255,255,255,0.55)}
+.c-lyd:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.c-lyd svg{width:1.25rem;height:1.25rem;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-lyd .ikon-pa{display:none}
+.c-lyd[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+.c-lyd[aria-pressed="true"] .ikon-pa{display:block}
+.c-lyd[aria-pressed="true"] .ikon-av{display:none}
 .c-eks{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .c-eks .c-mosaikk{grid-template-columns:repeat(3,1fr);gap:0.45rem;align-content:space-between}
 .c-bildetekst{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,242,237,0.55)}
@@ -377,8 +391,11 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-alt-du-lurer-pa" aria-labelledby="fane-alt-du-lurer-pa">
       <div class="c-bilder">
-        <video class="c-video" src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Alt du lurer på: «Når var dere sist fulle?», pensjonister svarer"></video>
-        <img src="/konsepter/adlp-tegner.webp" alt="Alt du lurer på: politisk tegner som ser rett i kamera" width="720" height="1280" loading="lazy" decoding="async">
+        <div class="c-klipp">
+          <video class="c-video" src="/konsepter/adlp-klipp2.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Alt du lurer på: «Når var dere sist fulle?», pensjonister svarer"></video>
+          <button class="c-lyd" type="button" aria-pressed="false" aria-label="Slå på lyd"><svg class="ikon-av" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><svg class="ikon-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none"/></svg></button>
+        </div>
+        <img src="/konsepter/adlp-pensjonist.webp" alt="Alt du lurer på: pensjonist med RØST-kort, «Jeg har aldri vært full»" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
         <h3 class="c-tittel">Alt du lurer på</h3>
@@ -393,7 +410,10 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-hull-i-kompetansen" aria-labelledby="fane-hull-i-kompetansen" hidden>
       <div class="c-bilder">
-        <video class="c-video" src="/konsepter/hull-klipp.mp4" poster="/konsepter/hull-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Hull i kompetansen: tre spørsmål ved den grønne NKI-pulten"></video>
+        <div class="c-klipp">
+          <video class="c-video" src="/konsepter/hull-klipp2.mp4" poster="/konsepter/hull-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Hull i kompetansen: tre spørsmål ved den grønne NKI-pulten"></video>
+          <button class="c-lyd" type="button" aria-pressed="false" aria-label="Slå på lyd"><svg class="ikon-av" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><svg class="ikon-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none"/></svg></button>
+        </div>
         <img src="/konsepter/hull-i-kompetansen-2.webp" alt="Hull i kompetansen: programleder og deltaker på gata, «Hvilket år falt Berlinmuren?»" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
@@ -409,7 +429,10 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-gjett-lonna" aria-labelledby="fane-gjett-lonna" hidden>
       <div class="c-bilder">
-        <video class="c-video" src="/konsepter/gjett-klipp.mp4" poster="/konsepter/gjett-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Gjett lønna: bankansatt med stoppeklokke i rulletrappen"></video>
+        <div class="c-klipp">
+          <video class="c-video" src="/konsepter/gjett-klipp2.mp4" poster="/konsepter/gjett-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Gjett lønna: bankansatt med stoppeklokke i rulletrappen"></video>
+          <button class="c-lyd" type="button" aria-pressed="false" aria-label="Slå på lyd"><svg class="ikon-av" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><svg class="ikon-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none"/></svg></button>
+        </div>
         <img src="/konsepter/gjett-lonna-klokke.webp" alt="Gjett lønna: bankansatt holder stoppeklokken mens tiden teller ned" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
@@ -426,7 +449,10 @@ img{max-width:100%;display:block}
     <div class="c-panel" role="tabpanel" id="panel-eksperimenter" aria-labelledby="fane-eksperimenter" hidden>
       <div class="c-bildekol">
         <div class="c-eks">
-          <video class="c-video" src="/konsepter/eks-regnbue-klipp.mp4" poster="/konsepter/eks-regnbue-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Eksperimenter: slik blåser du en bobleregnbue"></video>
+          <div class="c-klipp">
+            <video class="c-video" src="/konsepter/eks-regnbue-klipp2.mp4" poster="/konsepter/eks-regnbue-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Eksperimenter: slik blåser du en bobleregnbue"></video>
+            <button class="c-lyd" type="button" aria-pressed="false" aria-label="Slå på lyd"><svg class="ikon-av" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg><svg class="ikon-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none"/></svg></button>
+          </div>
           <div class="c-bilder c-mosaikk">
             <img src="/konsepter/eks-popkorn.webp" alt="Eksperiment: Popkorn som eksploderer" width="360" height="640" loading="lazy" decoding="async">
             <img src="/konsepter/eks-slim.webp" alt="Eksperiment: Hjemmelaget slim" width="360" height="640" loading="lazy" decoding="async">
@@ -579,13 +605,41 @@ img{max-width:100%;display:block}
       if (aktiv && nyFane && v.readyState > 0) v.currentTime = 0;
       if (aktiv && konseptSynlig && !roligBevegelse) {
         const p = v.play();
-        if (p && p.catch) p.catch(() => {});
+        // Nekter nettleseren å spille med lyd, spiller vi videre uten.
+        if (p && p.catch) p.catch(() => { if (!v.muted) { settLyd(false); v.play().catch(() => {}); } });
       } else if (!v.paused) {
         v.pause();
       }
     });
   }
   if (roligBevegelse) klipp.forEach(v => { v.controls = true; });
+
+  // Lyd er av til noen trykker på høyttaleren. Da gjelder valget for alle klippene.
+  let lydPa = false;
+  const lydKnapper = Array.from(document.querySelectorAll('.c-lyd'));
+  function settLyd(pa) {
+    lydPa = pa;
+    klipp.forEach(v => { v.muted = !pa; });
+    lydKnapper.forEach(k => {
+      k.setAttribute('aria-pressed', pa ? 'true' : 'false');
+      k.setAttribute('aria-label', pa ? 'Slå av lyd' : 'Slå på lyd');
+    });
+  }
+  lydKnapper.forEach(k => {
+    if (roligBevegelse) { k.hidden = true; return; }
+    k.addEventListener('click', () => {
+      const v = k.parentElement.querySelector('.c-video');
+      settLyd(!lydPa);
+      if (lydPa && v) {
+        v.currentTime = 0;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+      const data = { side, konsept: k.closest('.c-panel').id.replace('panel-', ''), lyd: lydPa ? 'på' : 'av' };
+      try { window.va && window.va('event', { name: 'konsept_lyd', data }); } catch (e) {}
+      try { window.posthog && window.posthog.capture && window.posthog.capture('konsept_lyd', data); } catch (e) {}
+    });
+  });
   const konseptDel = document.getElementById('konsepter');
   if ('IntersectionObserver' in window && konseptDel) {
     new IntersectionObserver(e => { konseptSynlig = e[0].isIntersecting; spillKlipp(false); }, { threshold: 0.2 }).observe(konseptDel);
