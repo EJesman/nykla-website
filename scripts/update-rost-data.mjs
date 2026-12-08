@@ -7,7 +7,10 @@ const API_KEY = process.env.YOUTUBE_API_KEY;
 const CHANNEL_ID = 'UCqXBQZy_jJ-o8-xTaYiB12g';
 const UPLOADS_PLAYLIST_ID = 'UU' + CHANNEL_ID.slice(2);
 const VIDEO_REFRESH_HOURS = 23;
-const MAX_VIDEOS_FETCH = 20;
+// Kanalen legger ut mange Shorts mellom hver lange video, så vi blar bakover
+// i opplastingene til vi har nok lange videoer (50 per side, maks 4 sider).
+const PAGE_SIZE = 50;
+const MAX_PAGES = 4;
 const MAX_VIDEOS_DISPLAY = 3;
 const MIN_VIDEO_DURATION_SECONDS = 180; // Filter ut YouTube Shorts (≤ 3 min)
 
@@ -46,47 +49,54 @@ function parseISO8601Duration(iso) {
 }
 
 async function fetchVideos() {
-  const playlistUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${UPLOADS_PLAYLIST_ID}&maxResults=${MAX_VIDEOS_FETCH}&key=${API_KEY}`;
-  const r = await fetch(playlistUrl);
-  if (!r.ok) throw new Error(`Playlist fetch failed: ${r.status} ${await r.text()}`);
-  const d = await r.json();
-  const items = d.items || [];
-  if (items.length === 0) return [];
+  const longVideos = [];
+  let pageToken = '';
 
-  const ids = items.map((it) => it.snippet.resourceId.videoId).join(',');
-  const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${API_KEY}`;
-  const dr = await fetch(detailsUrl);
-  if (!dr.ok) throw new Error(`Video details fetch failed: ${dr.status} ${await dr.text()}`);
-  const dd = await dr.json();
-  const durationMap = {};
-  for (const v of dd.items || []) {
-    durationMap[v.id] = parseISO8601Duration(v.contentDetails.duration);
+  for (let page = 0; page < MAX_PAGES && longVideos.length < MAX_VIDEOS_DISPLAY; page++) {
+    const playlistUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${UPLOADS_PLAYLIST_ID}&maxResults=${PAGE_SIZE}&key=${API_KEY}${pageToken ? `&pageToken=${pageToken}` : ''}`;
+    const r = await fetch(playlistUrl);
+    if (!r.ok) throw new Error(`Playlist fetch failed: ${r.status} ${await r.text()}`);
+    const d = await r.json();
+    const items = d.items || [];
+    if (items.length === 0) break;
+
+    const ids = items.map((it) => it.snippet.resourceId.videoId).join(',');
+    const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${API_KEY}`;
+    const dr = await fetch(detailsUrl);
+    if (!dr.ok) throw new Error(`Video details fetch failed: ${dr.status} ${await dr.text()}`);
+    const dd = await dr.json();
+    const durationMap = {};
+    for (const v of dd.items || []) {
+      durationMap[v.id] = parseISO8601Duration(v.contentDetails.duration);
+    }
+
+    for (const it of items) {
+      const id = it.snippet.resourceId.videoId;
+      if ((durationMap[id] || 0) >= MIN_VIDEO_DURATION_SECONDS) {
+        longVideos.push({ it, durationSeconds: durationMap[id] });
+      }
+    }
+
+    if (!d.nextPageToken) break;
+    pageToken = d.nextPageToken;
   }
 
-  return items
-    .filter(
-      (it) =>
-        (durationMap[it.snippet.resourceId.videoId] || 0) >=
-        MIN_VIDEO_DURATION_SECONDS
-    )
-    .slice(0, MAX_VIDEOS_DISPLAY)
-    .map((it) => {
-      const sn = it.snippet;
-      const id = sn.resourceId.videoId;
-      return {
-        videoId: id,
-        title: sn.title,
-        publishedAt: sn.publishedAt,
-        durationSeconds: durationMap[id] || 0,
-        thumbnail:
-          sn.thumbnails?.maxres?.url ||
-          sn.thumbnails?.standard?.url ||
-          sn.thumbnails?.high?.url ||
-          sn.thumbnails?.medium?.url ||
-          sn.thumbnails?.default?.url ||
-          '',
-      };
-    });
+  return longVideos.slice(0, MAX_VIDEOS_DISPLAY).map(({ it, durationSeconds }) => {
+    const sn = it.snippet;
+    return {
+      videoId: sn.resourceId.videoId,
+      title: sn.title,
+      publishedAt: sn.publishedAt,
+      durationSeconds,
+      thumbnail:
+        sn.thumbnails?.maxres?.url ||
+        sn.thumbnails?.standard?.url ||
+        sn.thumbnails?.high?.url ||
+        sn.thumbnails?.medium?.url ||
+        sn.thumbnails?.default?.url ||
+        '',
+    };
+  });
 }
 
 async function main() {
@@ -104,7 +114,9 @@ async function main() {
     : Infinity;
   const missingDuration = videos?.some((v) => v.durationSeconds === undefined);
 
-  if (!videos || videos.length === 0 || ageHours >= VIDEO_REFRESH_HOURS || missingDuration) {
+  // Hent på nytt også når lista er kortere enn den skal være, så en retting
+  // slår inn med en gang i stedet for etter neste døgnoppdatering.
+  if (!videos || videos.length < MAX_VIDEOS_DISPLAY || ageHours >= VIDEO_REFRESH_HOURS || missingDuration) {
     videos = await fetchVideos();
     videosUpdatedAt = now.toISOString();
   }
