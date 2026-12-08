@@ -1,7 +1,7 @@
 {
   "stats": {
     "subscribers": 15400,
-    "views": 1190573
+    "views": 1210842
   },
   "videos": [
     {
@@ -19,23 +19,23 @@
       "thumbnail": "https://i.ytimg.com/vi/83KmMwTbbzQ/maxresdefault.jpg"
     }
   ],
-  "stats_updated_at": "2026-12-07T04:28:44.027Z",
-  "videos_updated_at": "2026-12-06T23:26:41.604Z",
+  "stats_updated_at": "2026-12-08T05:02:53.511Z",
+  "videos_updated_at": "2026-12-08T05:02:53.511Z",
   "external_stats": {
     "instagram": {
-      "views": 618879,
+      "views": 619415,
       "posts": 134,
       "source": "Meta API",
-      "updated_at": "2026-12-07T14:27:01.659Z"
+      "updated_at": "2026-12-08T03:41:12.530Z"
     },
     "facebook": {
-      "views": 936178,
+      "views": 939963,
       "posts": 167,
       "source": "Meta API",
-      "updated_at": "2026-12-07T14:27:01.659Z"
+      "updated_at": "2026-12-08T03:41:12.530Z"
     },
-    "total_views": 6960086,
-    "updated_at": "2026-12-07T14:27:01.659Z",
+    "total_views": 6964407,
+    "updated_at": "2026-12-08T03:41:12.530Z",
     "tiktok": {
       "views": 5405029,
       "posts": 165,
