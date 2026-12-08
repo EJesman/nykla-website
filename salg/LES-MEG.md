@@ -15,7 +15,7 @@ Du trenger ikke lage noe. Skriv bare firmanavnet etter skråstreken:
 - Alt etter `/samarbeid/` viser den samme siden, og navnet logges.
 - Store bokstaver, æøå og mellomrom går fint. Siden gjør det om til små bokstaver med
   bindestrek: `NHO Byggenæringen` logges som `nho-byggenaeringen`, `Godt Brød` som `godt-brod`.
-- I e-postutkastet er lenketeksten `nykla.no/samarbeid →`, og adressen bak er lenken over.
+- I e-posten skjules lenken i teksten, for eksempel «Her kan dere se **noen av seriene vi har laget**, og hvordan vi jobber.», der de uthevede ordene lenker til adressen over.
 - Ikke klikk på mottakerens lenke selv, da teller besøket. Bruk nykla.no/samarbeid.
 
 **Valgfritt:** registrer selskapsnavnet i tabellen `salgsside_lenker` i Supabase-prosjektet
