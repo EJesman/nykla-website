@@ -144,6 +144,9 @@ img{max-width:100%;display:block}
 .c-bilder img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#151515}
 .c-mosaikk{grid-template-columns:repeat(4,1fr);gap:0.55rem}
 .c-mosaikk img{border-radius:3px}
+.c-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#151515}
+.c-eks{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.c-eks .c-mosaikk{grid-template-columns:repeat(3,1fr);gap:0.45rem;align-content:space-between}
 .c-bildetekst{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,242,237,0.55)}
 .c-tittel{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:0.95;letter-spacing:0.01em}
 .c-kunde{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin:1.1rem 0 2rem}
@@ -374,7 +377,7 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-alt-du-lurer-pa" aria-labelledby="fane-alt-du-lurer-pa">
       <div class="c-bilder">
-        <img src="/konsepter/adlp-pensjonist.webp" alt="Alt du lurer på: pensjonist med RØST-kort, «Jeg har aldri vært full»" width="720" height="1280" loading="lazy" decoding="async">
+        <video class="c-video" src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Alt du lurer på: «Når var dere sist fulle?», pensjonister svarer"></video>
         <img src="/konsepter/adlp-tegner.webp" alt="Alt du lurer på: politisk tegner som ser rett i kamera" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
@@ -390,7 +393,7 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-hull-i-kompetansen" aria-labelledby="fane-hull-i-kompetansen" hidden>
       <div class="c-bilder">
-        <img src="/konsepter/hull-i-kompetansen-1.webp" alt="Hull i kompetansen: deltaker ved den grønne NKI-pulten" width="720" height="1280" loading="lazy" decoding="async">
+        <video class="c-video" src="/konsepter/hull-klipp.mp4" poster="/konsepter/hull-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Hull i kompetansen: tre spørsmål ved den grønne NKI-pulten"></video>
         <img src="/konsepter/hull-i-kompetansen-2.webp" alt="Hull i kompetansen: programleder og deltaker på gata, «Hvilket år falt Berlinmuren?»" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
@@ -406,7 +409,7 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-gjett-lonna" aria-labelledby="fane-gjett-lonna" hidden>
       <div class="c-bilder">
-        <img src="/konsepter/gjett-lonna-rulletrapp.webp" alt="Gjett lønna: bankansatt med stoppeklokke i rulletrappen, «Gjetter jobb og lønn»" width="720" height="1280" loading="lazy" decoding="async">
+        <video class="c-video" src="/konsepter/gjett-klipp.mp4" poster="/konsepter/gjett-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Gjett lønna: bankansatt med stoppeklokke i rulletrappen"></video>
         <img src="/konsepter/gjett-lonna-klokke.webp" alt="Gjett lønna: bankansatt holder stoppeklokken mens tiden teller ned" width="720" height="1280" loading="lazy" decoding="async">
       </div>
       <div>
@@ -422,15 +425,19 @@ img{max-width:100%;display:block}
     </div>
     <div class="c-panel" role="tabpanel" id="panel-eksperimenter" aria-labelledby="fane-eksperimenter" hidden>
       <div class="c-bildekol">
-        <div class="c-bilder c-mosaikk">
-          <img src="/konsepter/eks-regnbue.webp" alt="Eksperiment: Hvordan lage en regnbue" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-popkorn.webp" alt="Eksperiment: Popkorn som eksploderer" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-slim.webp" alt="Eksperiment: Hjemmelaget slim" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-rosiner.webp" alt="Eksperiment: Dansende rosiner" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-sommerfugl.webp" alt="Eksperiment: Flyvende sommerfugl" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-skittles.webp" alt="Eksperiment: Maleri med Skittles" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-lok.webp" alt="Eksperiment: Hvorfor vi griner av løk" width="360" height="640" loading="lazy" decoding="async">
-          <img src="/konsepter/eks-fargerik.webp" alt="Eksperiment: Fargerike eksperimenter" width="360" height="640" loading="lazy" decoding="async">
+        <div class="c-eks">
+          <video class="c-video" src="/konsepter/eks-regnbue-klipp.mp4" poster="/konsepter/eks-regnbue-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra Eksperimenter: slik blåser du en bobleregnbue"></video>
+          <div class="c-bilder c-mosaikk">
+            <img src="/konsepter/eks-popkorn.webp" alt="Eksperiment: Popkorn som eksploderer" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-slim.webp" alt="Eksperiment: Hjemmelaget slim" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-rosiner.webp" alt="Eksperiment: Dansende rosiner" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-skittles.webp" alt="Eksperiment: Maleri med Skittles" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-sitron.webp" alt="Eksperiment: Sitron som sprekker ballongen" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-fargerik.webp" alt="Eksperiment: Fargerike eksperimenter" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-pepper.webp" alt="Eksperiment: Pepper som flykter fra såpe" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-lok.webp" alt="Eksperiment: Hvorfor vi griner av løk" width="360" height="640" loading="lazy" decoding="async">
+            <img src="/konsepter/eks-sommerfugl.webp" alt="Eksperiment: Flyvende sommerfugl" width="360" height="640" loading="lazy" decoding="async">
+          </div>
         </div>
         <p class="c-bildetekst">Et lite utvalg av over 30 eksperimenter så langt</p>
       </div>
@@ -561,6 +568,32 @@ img{max-width:100%;display:block}
 
   // Faner for konseptene
   const faner = Array.from(document.querySelectorAll('.c-tab'));
+  // Klippene spiller uten lyd i fanen som er åpen, og bare når konseptdelen er på skjermen.
+  // Filene lastes først når et klipp skal spille.
+  const klipp = Array.from(document.querySelectorAll('.c-video'));
+  const roligBevegelse = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let konseptSynlig = false;
+  function spillKlipp(nyFane) {
+    klipp.forEach(v => {
+      const aktiv = !v.closest('.c-panel').hidden;
+      if (aktiv && nyFane && v.readyState > 0) v.currentTime = 0;
+      if (aktiv && konseptSynlig && !roligBevegelse) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }
+  if (roligBevegelse) klipp.forEach(v => { v.controls = true; });
+  const konseptDel = document.getElementById('konsepter');
+  if ('IntersectionObserver' in window && konseptDel) {
+    new IntersectionObserver(e => { konseptSynlig = e[0].isIntersecting; spillKlipp(false); }, { threshold: 0.2 }).observe(konseptDel);
+  } else {
+    konseptSynlig = true;
+    spillKlipp(false);
+  }
+
   function velg(fane, fokus) {
     faner.forEach(f => {
       const valgt = f === fane;
@@ -569,6 +602,7 @@ img{max-width:100%;display:block}
       document.getElementById(f.getAttribute('aria-controls')).hidden = !valgt;
     });
     if (fokus) fane.focus();
+    spillKlipp(true);
     const data = { side, konsept: fane.dataset.konsept };
     try { window.va && window.va('event', { name: 'konsept_fane', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('konsept_fane', data); } catch (e) {}
