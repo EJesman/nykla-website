@@ -56,7 +56,7 @@ img,video{max-width:100%;display:block}
 .label::before{content:'';width:22px;height:2px;background:var(--blue)}
 .h2{
   font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,5.4vw,4.6rem);
-  line-height:0.96;letter-spacing:0.01em;max-width:18ch;
+  line-height:0.96;letter-spacing:0.01em;
 }
 .lead{font-size:1.15rem;line-height:1.6;color:#3a3d4a;max-width:58ch;margin-top:1.2rem}
 .note{font-family:'Space Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;color:var(--gray);margin-top:1.6rem;line-height:1.7}
@@ -125,12 +125,10 @@ img,video{max-width:100%;display:block}
 .stat.big{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stat.big .stat-plat{color:rgba(255,255,255,0.8)}
 .stat.big .stat-txt{color:rgba(255,255,255,0.8)}
-.live{display:inline-flex;align-items:center;gap:0.5rem}
-.live::before{content:'';width:7px;height:7px;border-radius:50%;background:#19c26b;box-shadow:0 0 0 4px rgba(25,194,107,0.18)}
 
 /* ─── PUBLIKUM ─── */
 .aud{background:var(--soft);padding:5.5rem 0}
-.aud-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:center}
+.aud-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:start}
 .bars{display:flex;flex-direction:column;gap:1.6rem}
 .bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem}
 .bar-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,6vw,4.8rem);letter-spacing:0.01em;line-height:0.95;color:var(--blue)}
@@ -163,7 +161,6 @@ img,video{max-width:100%;display:block}
 .shorts{background:var(--ink);color:#fff;padding:5.5rem 0 6rem}
 .shorts .label{color:rgba(255,255,255,0.6)}
 .shorts .lead{color:rgba(255,255,255,0.75)}
-.shorts .h2{max-width:22ch}
 .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
 .reel{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#15161c}
 .reel img,.reel video{width:100%;height:100%;object-fit:cover}
@@ -337,7 +334,7 @@ img,video{max-width:100%;display:block}
 
 <section class="stats" id="tall">
   <div class="wrap">
-    <div class="label reveal"><span class="live">Tallene, hentet automatisk</span></div>
+    <div class="label reveal">Tallene, hentet automatisk</div>
     <h2 class="h2 reveal">Ti måneder<span class="b">.</span> Fire plattformer<span class="b">.</span></h2>
     <div class="stat-grid">
       <div class="stat big reveal">
@@ -470,7 +467,7 @@ img,video{max-width:100%;display:block}
         <div class="card-nr">01</div>
         <h3>En video med dere</h3>
         <ul class="opts">
-          <li>Et tema vi finner sammen, der dere kan noe som seerne lurer på</li>
+          <li>Et tema vi finner sammen, der dere kan noe seerne lurer på</li>
           <li>Laget i RØST&#8209;stil, der RØST bestemmer gjester og vinkling</li>
           <li>Publisert på RØST på YouTube</li>
           <li>Merket tydelig som reklame</li>
