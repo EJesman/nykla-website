@@ -3,11 +3,11 @@
 //   node scripts/lag-rost-sider.mjs
 //
 // Resultat:
-//   rost/salg.html          -> nykla.no/røst/salg (generell side)
-//   rost/salg/<slug>.html   -> nykla.no/røst/salg/<slug> (samme side, egen adresse per mottaker)
+//   rost/samarbeid.html          -> nykla.no/røst/samarbeid (generell side)
+//   rost/samarbeid/<slug>.html   -> nykla.no/røst/samarbeid/<slug> (samme side, egen adresse per mottaker)
 //
-// nykla.no/røst/salg viser rost/salg.html via en rewrite i vercel.json, så adressen med ø blir stående.
-// nykla.no/rost/salg virker også.
+// nykla.no/røst/samarbeid viser rost/samarbeid.html via en rewrite i vercel.json, så adressen med ø blir stående.
+// nykla.no/rost/samarbeid virker også.
 //
 // Hver mottaker får sin egen adresse, så besøkene kan telles per mottaker
 // i Vercel Web Analytics (uten cookies) og i PostHog (når besøkende har godtatt).
@@ -32,19 +32,19 @@ function lag({ slug, navn }) {
   return mal
     .replaceAll('{{TITTEL}}', esc('Samarbeid med RØST | YouTube-kanalen fra Nykla'))
     .replaceAll('{{EYEBROW}}', esc('For merkevarer og annonsører'))
-    .replaceAll('{{STI}}', 'r%C3%B8st/salg')
+    .replaceAll('{{STI}}', 'r%C3%B8st/samarbeid')
     .replaceAll('{{SLUG}}', esc(slug))
     .replaceAll('{{MAILTO}}', esc(mailto(navn)));
 }
 
 mkdirSync(join(rot, 'rost'), { recursive: true });
-writeFileSync(join(rot, 'rost', 'salg.html'), lag({ slug: 'rost-salg', navn: '' }));
-console.log('rost/salg.html');
+writeFileSync(join(rot, 'rost', 'samarbeid.html'), lag({ slug: 'rost-samarbeid', navn: '' }));
+console.log('rost/samarbeid.html');
 
-rmSync(join(rot, 'rost', 'salg'), { recursive: true, force: true });
-mkdirSync(join(rot, 'rost', 'salg'), { recursive: true });
+rmSync(join(rot, 'rost', 'samarbeid'), { recursive: true, force: true });
+mkdirSync(join(rot, 'rost', 'samarbeid'), { recursive: true });
 for (const side of sider) {
   if (!/^[a-z0-9-]+$/.test(side.slug)) throw new Error(`Ugyldig slug: ${side.slug}`);
-  writeFileSync(join(rot, 'rost', 'salg', `${side.slug}.html`), lag({ slug: `rost-${side.slug}`, navn: side.navn }));
-  console.log(`rost/salg/${side.slug}.html`);
+  writeFileSync(join(rot, 'rost', 'samarbeid', `${side.slug}.html`), lag({ slug: `rost-${side.slug}`, navn: side.navn }));
+  console.log(`rost/samarbeid/${side.slug}.html`);
 }

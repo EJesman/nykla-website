@@ -1,5 +1,5 @@
 {
-  "_info": "Sponsorsiden for RØST. Kjør: node scripts/lag-rost-sider.mjs. Hver mottaker får lenken nykla.no/røst/salg/<slug>, med samme innhold som nykla.no/røst/salg. Mappen salg/ lastes ikke opp til nettsiden (se .vercelignore).",
+  "_info": "Sponsorsiden for RØST. Kjør: node scripts/lag-rost-sider.mjs. Hver mottaker får lenken nykla.no/røst/samarbeid/<slug>, med samme innhold som nykla.no/røst/samarbeid. Mappen salg/ lastes ikke opp til nettsiden (se .vercelignore).",
   "sider": [
     { "slug": "nextory", "navn": "Nextory" },
     { "slug": "kahoot", "navn": "Kahoot!" },

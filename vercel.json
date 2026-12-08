@@ -9,10 +9,14 @@
     { "source": "/tiktok", "destination": "/?utm_source=tiktok&utm_medium=bio", "permanent": false },
     { "source": "/linkedin", "destination": "/?utm_source=linkedin&utm_medium=social", "permanent": false },
     { "source": "/kontakt", "destination": "/#kontaktskjema", "permanent": false },
-    { "source": "/youtube", "destination": "/rost?utm_source=youtube&utm_medium=video", "permanent": false }
+    { "source": "/youtube", "destination": "/rost?utm_source=youtube&utm_medium=video", "permanent": false },
+    { "source": "/r%C3%B8st/salg", "destination": "/r%C3%B8st/samarbeid", "permanent": false },
+    { "source": "/r%C3%B8st/salg/:slug", "destination": "/r%C3%B8st/samarbeid/:slug", "permanent": false },
+    { "source": "/rost/salg", "destination": "/r%C3%B8st/samarbeid", "permanent": false },
+    { "source": "/rost/salg/:slug", "destination": "/r%C3%B8st/samarbeid/:slug", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/r%C3%B8st/salg", "destination": "/rost/salg" },
-    { "source": "/r%C3%B8st/salg/:slug", "destination": "/rost/salg/:slug" }
+    { "source": "/r%C3%B8st/samarbeid", "destination": "/rost/samarbeid" },
+    { "source": "/r%C3%B8st/samarbeid/:slug", "destination": "/rost/samarbeid/:slug" }
   ]
 }
