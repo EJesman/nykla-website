@@ -609,7 +609,22 @@ img{max-width:100%;display:block}
 
   // Teller klikk på knappene, per side
   const side = document.body.dataset.side;
+
+  // Egen besøkslogg (uten cookies): hvem som åpner lenken sin, og hva de gjør på siden.
+  function logg(hendelse, detalj) {
+    try {
+      const data = JSON.stringify({ side, hendelse, detalj: detalj || null });
+      const blob = new Blob([data], { type: 'text/plain' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/salgsbesok', blob))) {
+        fetch('/api/salgsbesok', { method: 'POST', body: data, keepalive: true }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  logg('åpnet');
+
   document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
+    if (el.hasAttribute('data-booking')) logg('snakk_med_emil', el.dataset.cta);
+    else if (el.dataset.cta === 'epost' || el.dataset.cta === 'telefon') logg('kontakt', el.dataset.cta);
     const data = { side, knapp: el.dataset.cta };
     try { window.va && window.va('event', { name: 'salg_klikk', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('salg_klikk', data); } catch (e) {}
@@ -672,6 +687,7 @@ img{max-width:100%;display:block}
         if (p && p.catch) p.catch(() => {});
       }
       const data = { side, konsept: k.closest('.c-panel').id.replace('panel-', ''), lyd: lydPa ? 'på' : 'av' };
+      if (lydPa) logg('lyd', data.konsept);
       try { window.va && window.va('event', { name: 'konsept_lyd', data }); } catch (e) {}
       try { window.posthog && window.posthog.capture && window.posthog.capture('konsept_lyd', data); } catch (e) {}
     });
@@ -694,6 +710,7 @@ img{max-width:100%;display:block}
     if (fokus) fane.focus();
     spillKlipp(true);
     const data = { side, konsept: fane.dataset.konsept };
+    logg('fane', data.konsept);
     try { window.va && window.va('event', { name: 'konsept_fane', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('konsept_fane', data); } catch (e) {}
   }
