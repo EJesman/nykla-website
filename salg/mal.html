@@ -94,10 +94,11 @@ img{max-width:100%;display:block}
 .hero::before{
   content:'';position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(90deg,rgba(8,8,8,0.93) 0%,rgba(8,8,8,0.84) 42%,rgba(8,8,8,0.62) 100%),
-    linear-gradient(0deg,rgba(8,8,8,0.75) 0%,rgba(8,8,8,0) 35%);
+    linear-gradient(90deg,rgba(8,8,8,0.82) 0%,rgba(8,8,8,0.64) 45%,rgba(8,8,8,0.34) 100%),
+    linear-gradient(0deg,rgba(8,8,8,0.55) 0%,rgba(8,8,8,0) 30%);
 }
-.hero .label{color:rgba(245,242,237,0.7)}
+.hero .label{color:rgba(245,242,237,0.8)}
+.hero-h,.hero-sub,.hero .label{text-shadow:0 2px 18px rgba(0,0,0,0.55)}
 .hero .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--black)}
 .hero .btn-ghost{border-color:rgba(245,242,237,0.85);color:var(--white)}
 .hero .btn-ghost:hover{background:var(--white);border-color:var(--white);color:var(--black)}
@@ -285,7 +286,7 @@ img{max-width:100%;display:block}
   .wrap{padding:0 1.25rem}
   .topbar{padding:1rem 1.25rem}
   .hero{padding:3.8rem 0 3.6rem}
-  .hero::before{background:linear-gradient(180deg,rgba(8,8,8,0.78) 0%,rgba(8,8,8,0.86) 100%)}
+  .hero::before{background:linear-gradient(180deg,rgba(8,8,8,0.6) 0%,rgba(8,8,8,0.74) 100%)}
   /* På mobil to rader med filmvegg over hverandre, så det blir flere og mindre filmer */
   .hero-bg{display:grid;grid-template-rows:1fr 1fr}
   .hero-bg img{min-height:0;object-position:72% center}
@@ -345,7 +346,7 @@ img{max-width:100%;display:block}
 <main>
 
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/hero-filmer.webp" alt="" width="3800" height="1108" fetchpriority="high" decoding="async"><img class="hero-bg-2" src="/hero-filmer.webp" alt="" width="3800" height="1108" decoding="async"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/hero-filmer2.webp" alt="" width="3800" height="1108" fetchpriority="high" decoding="async"><img class="hero-bg-2" src="/hero-filmer2.webp" alt="" width="3800" height="1108" decoding="async"></div>
   <div class="wrap">
     <div class="label reveal">{{EYEBROW}}</div>
     <h1 class="hero-h reveal">Innhold folk stopper på<span class="o">.</span><br>Uten å kjøpe visninger<span class="o">.</span></h1>
