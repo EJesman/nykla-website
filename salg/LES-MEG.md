@@ -18,13 +18,13 @@ Du trenger ikke lage noe. Skriv bare firmanavnet etter skråstreken:
 - I e-postutkastet er lenketeksten `nykla.no/samarbeid →`, og adressen bak er lenken over.
 - Ikke klikk på mottakerens lenke selv, da teller besøket. Bruk nykla.no/samarbeid.
 
-**Valgfritt:** registrer lenken i tabellen `salgsside_lenker` i Supabase-prosjektet
-`crxamcmtquclkdtubtwx` (portalen). Da står fullt navn og kontaktperson i morgenvarselet,
-i stedet for bare navnet fra adressen:
+**Valgfritt:** registrer selskapsnavnet i tabellen `salgsside_lenker` i Supabase-prosjektet
+`crxamcmtquclkdtubtwx` (portalen). Da står fullt selskapsnavn i morgenvarselet, i stedet for
+navnet fra adressen. Bare selskapet, aldri hvem lenken er sendt til:
 
 ```sql
-insert into public.salgsside_lenker (side, mottaker, kontakt, epost, sendt)
-values ('revisorforeningen', 'Den norske Revisorforening', 'Stephen Bråthen, kommunikasjonssjef', 'post@revisorforeningen.no', null);
+insert into public.salgsside_lenker (side, selskap, sendt)
+values ('revisorforeningen', 'Den norske Revisorforening', null);
 ```
 
 ## Slik spores det
@@ -40,7 +40,7 @@ values ('revisorforeningen', 'Den norske Revisorforening', 'Stephen Bråthen, ko
 Se hvem som har åpnet:
 
 ```sql
-select b.tid at time zone 'Europe/Oslo' as tid, b.side, l.mottaker, b.hendelse, b.detalj, b.enhet
+select b.tid at time zone 'Europe/Oslo' as tid, b.side, l.selskap, b.hendelse, b.detalj, b.enhet
 from public.salgsside_besok b left join public.salgsside_lenker l using (side)
 where b.miljo = 'production'
 order by b.tid desc limit 50;
