@@ -134,19 +134,36 @@ img{max-width:100%;display:block}
 .proof-sub .stat-num{font-size:clamp(2.4rem,4vw,3.4rem);color:var(--black)}
 .proof-sub-label{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:1.6rem}
 
-/* ─── KONSEPTER ─── */
-.concepts{padding:6rem 0 3rem}
-.concepts .lead{margin-top:1.2rem}
-.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.2rem}
-.concept{
-  background:var(--card);border:1px solid var(--line-light);border-radius:14px;
-  padding:1.8rem 1.7rem 1.9rem;display:flex;flex-direction:column;
+/* ─── KONSEPTER (faner, svart) ─── */
+.concepts{background:var(--black);color:var(--white);padding:6rem 0 6.5rem}
+.concepts .label{color:rgba(255,255,255,0.55)}
+.c-tabs{display:flex;gap:0.6rem;margin-top:2.6rem;border-bottom:1px solid var(--line-dark);overflow-x:auto;scrollbar-width:none}
+.c-tabs::-webkit-scrollbar{display:none}
+.c-tab{
+  flex:0 0 auto;display:flex;flex-direction:column;gap:0.35rem;text-align:left;
+  font:inherit;color:rgba(245,242,237,0.5);background:none;border:none;cursor:pointer;
+  padding:1rem 1.4rem 1.1rem 0;margin-right:1.2rem;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .25s,border-color .25s;
 }
-.concept-kunde{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);margin-bottom:1rem}
-.concept-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;letter-spacing:0.02em;margin-bottom:0.7rem}
-.concept-txt{font-size:0.98rem;line-height:1.55;opacity:0.78;margin-bottom:1.6rem}
-.concept-stat{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:0.9;color:var(--orange);margin-top:auto}
-.concept-meta{font-size:0.9rem;line-height:1.45;opacity:0.7;margin-top:0.5rem}
+.c-tab:hover{color:rgba(245,242,237,0.85)}
+.c-tab[aria-selected="true"]{color:var(--white);border-bottom-color:var(--orange)}
+.c-tab-num{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;color:var(--orange)}
+.c-tab-navn{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;line-height:1;letter-spacing:0.02em}
+.c-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:4.5rem;align-items:center;margin-top:3.4rem}
+.c-panel[hidden]{display:none}
+.c-bilder{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.c-bilder img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#151515}
+.c-tittel{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:0.95;letter-spacing:0.01em}
+.c-kunde{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin:1.1rem 0 2rem}
+.c-liste{list-style:none}
+.c-liste li{display:grid;grid-template-columns:4.2rem 1fr;gap:0.4rem;padding:1.35rem 0;border-top:1px solid var(--line-dark)}
+.c-liste li:last-child{border-bottom:1px solid var(--line-dark)}
+.c-nr{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:0.9;color:var(--orange)}
+.c-punkt{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;line-height:1;letter-spacing:0.02em;margin-bottom:0.35rem}
+.c-tekst{font-size:1rem;line-height:1.5;color:rgba(245,242,237,0.72)}
+.c-stat{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.c-stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:0.9;color:var(--orange)}
+.c-stat-txt{font-size:0.95rem;color:rgba(245,242,237,0.65)}
 
 /* ─── FILMSTRIPE (samme som på forsiden) ─── */
 .frames-strip{
@@ -241,9 +258,13 @@ img{max-width:100%;display:block}
   .hero{padding:3.2rem 0 3rem}
   .hero-sub{font-size:1.08rem}
   .proof{padding:3.2rem 0 2.5rem}
-  .proof-grid,.why-grid,.portal-grid,.concept-grid{grid-template-columns:1fr;gap:2rem}
-  .concept-grid{gap:0.9rem}
-  .concepts{padding:4rem 0 1rem}
+  .proof-grid,.why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
+  .concepts{padding:4rem 0 4.5rem}
+  .c-panel{grid-template-columns:1fr;gap:2.2rem;margin-top:2.2rem}
+  .c-tab{padding-right:0.6rem;margin-right:0.8rem}
+  .c-tab-navn{font-size:1.35rem}
+  .c-liste li{grid-template-columns:3.2rem 1fr;padding:1.1rem 0}
+  .c-nr{font-size:2rem}
   .step-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
   .why,.steps,.contact{padding:4rem 0}
   .portal{padding:0 0 4rem}
@@ -347,84 +368,92 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<div class="frames-strip" aria-label="Noe av det vi har laget">
-  <div class="frames-strip-label">Noe av det vi har laget</div>
-  <div class="frames-row">
-    <div class="frame-item"><img src="/frames/01.jpg" alt="VG X-film: «Har du prøvd VG X enda?»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/02.jpg" alt="Gateintervju: «Er det omsorg»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/03.jpg" alt="Forskerfabrikken: «Hvordan lage en regnbue»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/04.jpg" alt="RØST: «Kan AI gjøre jobben din?»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/05.jpg" alt="Gateformat med grønn pult: «Vi er tilbake med Hull i kompetansen»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/06.jpg" alt="Gateformat: Molde vs Kristiansund" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/07.jpg" alt="RØST: «Fantes det dinosaurer i Norge?»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/08.jpg" alt="Gatefilm i Ålesund: «Jeg er i Ålesund i 15 minutter, hva må jeg gjøre?»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/09.jpg" alt="Gateformat med grønn pult: «Hvilket år falt Berlinmuren?»" loading="lazy"></div>
-    <div class="frame-item"><img src="/frames/10.jpg" alt="Gatefilm: «En av Europas mest ettersøkte personer»" loading="lazy"></div>
-  </div>
-</div>
 
-<section class="why">
-  <div class="wrap why-grid">
-    <div class="reveal">
-      <div class="label">Hvorfor organisk</div>
-      <h2 class="h2">Ikke kampanjer<span class="o">.</span> Tilstedeværelse over tid<span class="o">.</span></h2>
-    </div>
-    <ul class="why-list reveal">
-      <li><span class="ix">01</span><span>En kampanje er synlig i noen uker, og så er den borte. <strong>Vi bygger et system</strong> som gjør at dere er til stede med godt innhold, uke etter uke.</span></li>
-      <li><span class="ix">02</span><span>Innholdet når frem fordi folk faktisk vil se det, <strong>ikke fordi hver visning er kjøpt</strong>.</span></li>
-      <li><span class="ix">03</span><span>Vi måler hver eneste film, og <strong>neste måned bygger på det som fungerte</strong>.</span></li>
-    </ul>
-  </div>
-</section>
 
-<section class="concepts">
+<section class="concepts" id="konsepter">
   <div class="wrap">
-    <div class="label reveal">Konsepter</div>
-    <h2 class="h2 reveal">Konsepter vi har laget<span class="o">.</span></h2>
-    <p class="lead reveal">Noen av seriene vi har utviklet og produsert. Tallene er visninger på tvers av plattformene.</p>
-    <div class="concept-grid">
-      <article class="concept reveal">
-        <div class="concept-kunde">Forskerfabrikken</div>
-        <h3 class="concept-title">Eksperiment</h3>
-        <p class="concept-txt">Enkle eksperimenter som får både barn og voksne til å stoppe opp.</p>
-        <div class="concept-stat">3,2 mill.</div>
-        <div class="concept-meta">visninger på 38 filmer&nbsp;· median 26&nbsp;300 per film</div>
-      </article>
-      <article class="concept reveal">
-        <div class="concept-kunde">Grue Sparebank</div>
-        <h3 class="concept-title">Karrierestigen</h3>
-        <p class="concept-txt">Seerne gjetter hva personen jobber med, før svaret kommer.</p>
-        <div class="concept-stat">970&nbsp;000</div>
-        <div class="concept-meta">visninger på 34 filmer&nbsp;· median 13&nbsp;300 per film</div>
-      </article>
-      <article class="concept reveal">
-        <div class="concept-kunde">Grue Sparebank</div>
-        <h3 class="concept-title">Gjett lønna</h3>
-        <p class="concept-txt">Folk gjetter hva et yrke tjener, før vi avslører svaret.</p>
-        <div class="concept-stat">350&nbsp;000</div>
-        <div class="concept-meta">visninger på 4 filmer&nbsp;· median 95&nbsp;000 per film</div>
-      </article>
-      <article class="concept reveal">
-        <div class="concept-kunde">RØST, vår egen kanal</div>
-        <h3 class="concept-title">Alt du lurer på</h3>
-        <p class="concept-txt">En ekspert svarer på alt folk lurer på om ett tema.</p>
-        <div class="concept-stat">830&nbsp;000</div>
-        <div class="concept-meta">visninger på 28 filmer&nbsp;· median 17&nbsp;800 per film</div>
-      </article>
-      <article class="concept reveal">
-        <div class="concept-kunde">Nordisk Film</div>
-        <h3 class="concept-title">Premiere-reaksjoner</h3>
-        <p class="concept-txt">Vi fanger publikums reaksjoner rett etter kinopremieren.</p>
-        <div class="concept-stat">300&nbsp;000</div>
-        <div class="concept-meta">visninger på 6 filmer&nbsp;· median 19&nbsp;200 per film</div>
-      </article>
-      <article class="concept reveal">
-        <div class="concept-kunde">NKI Nettstudier</div>
-        <h3 class="concept-title">Hull i kompetansen</h3>
-        <p class="concept-txt">Gatequiz ved NKI-pulten, med tre spørsmål som blir vanskeligere for hvert svar.</p>
-        <div class="concept-stat">Ny serie</div>
-        <div class="concept-meta">Startet i november 2026</div>
-      </article>
+    <div class="label reveal">Konsepter vi har laget</div>
+    <h2 class="h2 reveal">Fire serier vi har bygget<span class="o">.</span></h2>
+    <div class="c-tabs" role="tablist" aria-label="Konsepter">
+      <button class="c-tab" role="tab" id="fane-karrierestigen" aria-controls="panel-karrierestigen" aria-selected="true" tabindex="0" data-konsept="karrierestigen">
+        <span class="c-tab-num">01</span><span class="c-tab-navn">Karrierestigen</span>
+      </button>
+      <button class="c-tab" role="tab" id="fane-eksperiment" aria-controls="panel-eksperiment" aria-selected="false" tabindex="-1" data-konsept="eksperiment">
+        <span class="c-tab-num">02</span><span class="c-tab-navn">Eksperiment</span>
+      </button>
+      <button class="c-tab" role="tab" id="fane-alt-du-lurer-pa" aria-controls="panel-alt-du-lurer-pa" aria-selected="false" tabindex="-1" data-konsept="alt-du-lurer-pa">
+        <span class="c-tab-num">03</span><span class="c-tab-navn">Alt du lurer på</span>
+      </button>
+      <button class="c-tab" role="tab" id="fane-hull-i-kompetansen" aria-controls="panel-hull-i-kompetansen" aria-selected="false" tabindex="-1" data-konsept="hull-i-kompetansen">
+        <span class="c-tab-num">04</span><span class="c-tab-navn">Hull i kompetansen</span>
+      </button>
+    </div>
+    <div class="c-panel" role="tabpanel" id="panel-karrierestigen" aria-labelledby="fane-karrierestigen">
+      <div class="c-bilder">
+        <img src="/konsepter/karrierestigen-1.webp" alt="Karrierestigen: bankansatt med stoppeklokke i rulletrappen, «Gjetter jobb og lønn»" width="720" height="1280" loading="lazy" decoding="async">
+        <img src="/konsepter/karrierestigen-2.webp" alt="Karrierestigen: bankansatt og deltaker på gata, med gjetning på lønn" width="720" height="1280" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h3 class="c-tittel">Karrierestigen</h3>
+        <div class="c-kunde">Konsept&nbsp;· Grue Sparebank</div>
+        <ul class="c-liste">
+          <li><span class="c-nr">01</span><div><div class="c-punkt">Formatet</div><div class="c-tekst">En bankansatt får ett minutt på å gjette jobben og lønnen til en tilfeldig person.</div></div></li>
+          <li><span class="c-nr">02</span><div><div class="c-punkt">Rekvisitten</div><div class="c-tekst">En stor digital stoppeklokke, som går igjen i hver film.</div></div></li>
+          <li><span class="c-nr">03</span><div><div class="c-punkt">Play-along</div><div class="c-tekst">Seerne gjetter med, og får svaret på slutten.</div></div></li>
+          <li><span class="c-nr">04</span><div><div class="c-punkt">Budskapet</div><div class="c-tekst">Grue blir banken som snakker åpent om lønn og penger.</div></div></li>
+        </ul>
+        <div class="c-stat"><span class="c-stat-num">650&nbsp;000</span><span class="c-stat-txt">visninger på 17 filmer siden oktober&nbsp;· median 24&nbsp;700 per film</span></div>
+      </div>
+    </div>
+    <div class="c-panel" role="tabpanel" id="panel-eksperiment" aria-labelledby="fane-eksperiment" hidden>
+      <div class="c-bilder">
+        <img src="/konsepter/eksperiment-1.webp" alt="Eksperiment: formidler i labfrakk med et popkorn" width="720" height="1280" loading="lazy" decoding="async">
+        <img src="/konsepter/eksperiment-2.webp" alt="Eksperiment: farget skumeksplosjon" width="720" height="1280" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h3 class="c-tittel">Eksperiment</h3>
+        <div class="c-kunde">Konsept&nbsp;· Forskerfabrikken</div>
+        <ul class="c-liste">
+          <li><span class="c-nr">01</span><div><div class="c-punkt">Formatet</div><div class="c-tekst">Ett eksperiment per film, vist steg for steg.</div></div></li>
+          <li><span class="c-nr">02</span><div><div class="c-punkt">Formidleren</div><div class="c-tekst">En fast programleder i labfrakk.</div></div></li>
+          <li><span class="c-nr">03</span><div><div class="c-punkt">Play-along</div><div class="c-tekst">Alt kan gjøres hjemme, med ting man har på kjøkkenet.</div></div></li>
+          <li><span class="c-nr">04</span><div><div class="c-punkt">Budskapet</div><div class="c-tekst">Forskerfabrikken gjør naturfag til noe barn vil prøve selv.</div></div></li>
+        </ul>
+        <div class="c-stat"><span class="c-stat-num">3,2 mill.</span><span class="c-stat-txt">visninger på 38 filmer&nbsp;· median 26&nbsp;300 per film</span></div>
+      </div>
+    </div>
+    <div class="c-panel" role="tabpanel" id="panel-alt-du-lurer-pa" aria-labelledby="fane-alt-du-lurer-pa" hidden>
+      <div class="c-bilder">
+        <img src="/konsepter/alt-du-lurer-pa-1.webp" alt="Alt du lurer på: pensjonist med spørsmålskort, «Når var dere sist fulle?»" width="720" height="1280" loading="lazy" decoding="async">
+        <img src="/konsepter/alt-du-lurer-pa-2.webp" alt="Alt du lurer på: gisselforhandler, «Bestiller pizza til gisseltaker»" width="720" height="1280" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h3 class="c-tittel">Alt du lurer på</h3>
+        <div class="c-kunde">Konsept&nbsp;· RØST, vår egen kanal</div>
+        <ul class="c-liste">
+          <li><span class="c-nr">01</span><div><div class="c-punkt">Formatet</div><div class="c-tekst">Gjestene svarer på alt folk lurer på om ett tema.</div></div></li>
+          <li><span class="c-nr">02</span><div><div class="c-punkt">Spørsmålet</div><div class="c-tekst">Hver film åpner med ett spørsmål på skjermen, ofte fra seerne.</div></div></li>
+          <li><span class="c-nr">03</span><div><div class="c-punkt">Bredden</div><div class="c-tekst">Fra pensjonister om sist de var fulle, til en gisselforhandler om pizza.</div></div></li>
+          <li><span class="c-nr">04</span><div><div class="c-punkt">Kanalen</div><div class="c-tekst">Hele episoden ligger på RØST på YouTube, og klippene sender seerne dit.</div></div></li>
+        </ul>
+        <div class="c-stat"><span class="c-stat-num">830&nbsp;000</span><span class="c-stat-txt">visninger på 28 filmer&nbsp;· median 17&nbsp;800 per film</span></div>
+      </div>
+    </div>
+    <div class="c-panel" role="tabpanel" id="panel-hull-i-kompetansen" aria-labelledby="fane-hull-i-kompetansen" hidden>
+      <div class="c-bilder">
+        <img src="/konsepter/hull-i-kompetansen-1.webp" alt="Hull i kompetansen: deltaker ved den grønne NKI-pulten" width="720" height="1280" loading="lazy" decoding="async">
+        <img src="/konsepter/hull-i-kompetansen-2.webp" alt="Hull i kompetansen: programleder og deltaker på gata, «Hvilket år falt Berlinmuren?»" width="720" height="1280" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h3 class="c-tittel">Hull i kompetansen</h3>
+        <div class="c-kunde">Konsept&nbsp;· NKI Nettstudier</div>
+        <ul class="c-liste">
+          <li><span class="c-nr">01</span><div><div class="c-punkt">Rekvisitten</div><div class="c-tekst">En grønn skolepult på gata, som går igjen i hver film.</div></div></li>
+          <li><span class="c-nr">02</span><div><div class="c-punkt">Konseptet</div><div class="c-tekst">Spørsmål som avdekker hull i kompetansen.</div></div></li>
+          <li><span class="c-nr">03</span><div><div class="c-punkt">Budskapet</div><div class="c-tekst">NKI dekker hullene dine.</div></div></li>
+          <li><span class="c-nr">04</span><div><div class="c-punkt">Play-along</div><div class="c-tekst">Seerne svarer sammen med dem på gata.</div></div></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -455,6 +484,36 @@ img{max-width:100%;display:block}
         <p class="step-txt">Vi publiserer og måler 58 parametere per film, og bruker tallene til neste måned.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="frames-strip" aria-label="Noe av det vi har laget">
+  <div class="frames-strip-label">Noe av det vi har laget</div>
+  <div class="frames-row">
+    <div class="frame-item"><img src="/frames/01.jpg" alt="VG X-film: «Har du prøvd VG X enda?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/02.jpg" alt="Gateintervju: «Er det omsorg»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/03.jpg" alt="Forskerfabrikken: «Hvordan lage en regnbue»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/04.jpg" alt="RØST: «Kan AI gjøre jobben din?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/05.jpg" alt="Gateformat med grønn pult: «Vi er tilbake med Hull i kompetansen»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/06.jpg" alt="Gateformat: Molde vs Kristiansund" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/07.jpg" alt="RØST: «Fantes det dinosaurer i Norge?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/08.jpg" alt="Gatefilm i Ålesund: «Jeg er i Ålesund i 15 minutter, hva må jeg gjøre?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/09.jpg" alt="Gateformat med grønn pult: «Hvilket år falt Berlinmuren?»" loading="lazy"></div>
+    <div class="frame-item"><img src="/frames/10.jpg" alt="Gatefilm: «En av Europas mest ettersøkte personer»" loading="lazy"></div>
+  </div>
+</div>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="label">Hvorfor organisk</div>
+      <h2 class="h2">Ikke kampanjer<span class="o">.</span> Tilstedeværelse over tid<span class="o">.</span></h2>
+    </div>
+    <ul class="why-list reveal">
+      <li><span class="ix">01</span><span>En kampanje er synlig i noen uker, og så er den borte. <strong>Vi bygger et system</strong> som gjør at dere er til stede med godt innhold, uke etter uke.</span></li>
+      <li><span class="ix">02</span><span>Innholdet når frem fordi folk faktisk vil se det, <strong>ikke fordi hver visning er kjøpt</strong>.</span></li>
+      <li><span class="ix">03</span><span>Vi måler hver eneste film, og <strong>neste måned bygger på det som fungerte</strong>.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -516,6 +575,28 @@ img{max-width:100%;display:block}
     try { window.va && window.va('event', { name: 'salg_klikk', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('salg_klikk', data); } catch (e) {}
   }));
+
+  // Faner for konseptene
+  const faner = Array.from(document.querySelectorAll('.c-tab'));
+  function velg(fane, fokus) {
+    faner.forEach(f => {
+      const valgt = f === fane;
+      f.setAttribute('aria-selected', valgt ? 'true' : 'false');
+      f.tabIndex = valgt ? 0 : -1;
+      document.getElementById(f.getAttribute('aria-controls')).hidden = !valgt;
+    });
+    if (fokus) fane.focus();
+    const data = { side, konsept: fane.dataset.konsept };
+    try { window.va && window.va('event', { name: 'konsept_fane', data }); } catch (e) {}
+    try { window.posthog && window.posthog.capture && window.posthog.capture('konsept_fane', data); } catch (e) {}
+  }
+  faner.forEach((f, i) => {
+    f.addEventListener('click', () => velg(f));
+    f.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') velg(faner[(i + 1) % faner.length], true);
+      if (e.key === 'ArrowLeft') velg(faner[(i - 1 + faner.length) % faner.length], true);
+    });
+  });
 </script>
 <script src="/consent.js" defer></script>
 </body>
