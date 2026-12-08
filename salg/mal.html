@@ -86,7 +86,21 @@ img{max-width:100%;display:block}
 .lead{font-size:1.1rem;line-height:1.65;opacity:0.8;max-width:58ch}
 
 /* ─── HERO ─── */
-.hero{padding:5.5rem 0 4.5rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--black);color:var(--white);padding:6.5rem 0 5.5rem}
+/* Vegg av filmer fra alle kundene, mørklagt bak teksten */
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-bg .hero-bg-2{display:none}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(8,8,8,0.93) 0%,rgba(8,8,8,0.84) 42%,rgba(8,8,8,0.62) 100%),
+    linear-gradient(0deg,rgba(8,8,8,0.75) 0%,rgba(8,8,8,0) 35%);
+}
+.hero .label{color:rgba(245,242,237,0.7)}
+.hero .btn-primary:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+.hero .btn-ghost{border-color:rgba(245,242,237,0.85);color:var(--white)}
+.hero .btn-ghost:hover{background:var(--white);border-color:var(--white);color:var(--black)}
 .hero-h{
   font-family:'Bebas Neue',sans-serif;
   font-size:clamp(3.2rem,8.5vw,7.4rem);
@@ -270,7 +284,12 @@ img{max-width:100%;display:block}
 @media(max-width:900px){
   .wrap{padding:0 1.25rem}
   .topbar{padding:1rem 1.25rem}
-  .hero{padding:3.2rem 0 3rem}
+  .hero{padding:3.8rem 0 3.6rem}
+  .hero::before{background:linear-gradient(180deg,rgba(8,8,8,0.78) 0%,rgba(8,8,8,0.86) 100%)}
+  /* På mobil to rader med filmvegg over hverandre, så det blir flere og mindre filmer */
+  .hero-bg{display:grid;grid-template-rows:1fr 1fr}
+  .hero-bg img{min-height:0;object-position:72% center}
+  .hero-bg .hero-bg-2{display:block;object-position:18% center}
   .hero-sub{font-size:1.08rem}
   .proof{padding:3.2rem 0 2.5rem}
   .why-grid,.portal-grid{grid-template-columns:1fr;gap:2rem}
@@ -326,6 +345,7 @@ img{max-width:100%;display:block}
 <main>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="/hero-filmer.webp" alt="" width="3800" height="1108" fetchpriority="high" decoding="async"><img class="hero-bg-2" src="/hero-filmer.webp" alt="" width="3800" height="1108" decoding="async"></div>
   <div class="wrap">
     <div class="label reveal">{{EYEBROW}}</div>
     <h1 class="hero-h reveal">Innhold folk stopper på<span class="o">.</span><br>Uten å kjøpe visninger<span class="o">.</span></h1>
