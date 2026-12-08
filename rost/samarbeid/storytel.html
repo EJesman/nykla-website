@@ -436,7 +436,7 @@ img,video{max-width:100%;display:block}
     <p class="lead reveal">Klippene publiseres på TikTok, Instagram, YouTube Shorts og Facebook, og sender seerne videre til hele episoden.</p>
     <div class="reels">
       <div class="reel reveal" data-yt="DNgX5PtCTrY">
-        <video class="reel-video" src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra «Eldre svarer om dating, døden og anger»: «Når var dere sist fulle?»"></video>
+        <img src="/konsepter/adlp-klipp.webp" alt="Klipp fra «Eldre svarer om dating, døden og anger»: «Når var dere sist fulle?»" width="720" height="1280" loading="lazy" decoding="async">
         <button class="reel-play" type="button" aria-label="Spill av klippet «Drakk rom og cola i 1960» med lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
         <div class="reel-cap"><div class="reel-num">180&nbsp;000</div><div class="reel-txt">visninger på ett klipp fra «Eldre svarer om dating, døden og anger»</div></div>
       </div>
@@ -576,15 +576,6 @@ img,video{max-width:100%;display:block}
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-  // Klippet i shorts-delen spiller uten lyd, og bare når det er på skjermen
-  const roligBevegelse = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.reel-video').forEach(v => {
-    if (roligBevegelse) { v.controls = true; return; }
-    new IntersectionObserver(e => {
-      if (e[0].isIntersecting && !v.closest('.spiller')) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
-    }, { threshold: 0.3 }).observe(v);
-  });
-
   // Teller klikk på knappene, per side
   const side = document.body.dataset.side;
   document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
@@ -605,8 +596,6 @@ img,video{max-width:100%;display:block}
         const f = r.querySelector('iframe');
         if (f) f.remove();
       });
-      const v = reel.querySelector('video');
-      if (v) v.pause();
       const ramme = document.createElement('iframe');
       ramme.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
       ramme.title = knapp.getAttribute('aria-label').replace('Spill av klippet ', '').replace(' med lyd', '');
