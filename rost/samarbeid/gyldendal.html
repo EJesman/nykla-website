@@ -99,19 +99,21 @@ img,video{max-width:100%;display:block}
   border-radius:50%;pointer-events:none;
   background:repeating-radial-gradient(circle,transparent 0 46px,rgba(255,255,255,0.07) 46px 48px);
 }
-.hero-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
 .hero .label{color:rgba(255,255,255,0.75)}
 .hero .label::before{background:#fff}
-.hero-h{font-weight:700;font-size:clamp(3rem,7.4vw,6.4rem);line-height:0.98;letter-spacing:-0.045em;margin-bottom:1.8rem}
+.hero-h{font-weight:700;font-size:clamp(3rem,6.2vw,5.4rem);line-height:0.98;letter-spacing:-0.045em;margin-bottom:1.8rem}
 .hero-sub{font-size:1.22rem;line-height:1.6;max-width:50ch;color:rgba(255,255,255,0.88);margin-bottom:2.4rem}
 .hero-sub strong{color:#fff;font-weight:700}
 .ctas{display:flex;flex-wrap:wrap;gap:0.9rem}
-.phone{
-  justify-self:center;width:min(100%,300px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
-  border:6px solid rgba(255,255,255,0.95);background:#0b1a9e;
+.hero-film{margin:0}
+.yt-embed{
+  aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  border:5px solid rgba(255,255,255,0.95);background:#0b1a9e;
   box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
 }
-.phone video,.phone img{width:100%;height:100%;object-fit:cover}
+.yt-embed iframe{display:block;width:100%;height:100%;border:0}
+.hero-film figcaption{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;line-height:1.6;color:rgba(255,255,255,0.75)}
 
 /* ─── TALL ─── */
 .stats{padding:5.5rem 0 4.5rem}
@@ -255,7 +257,6 @@ img,video{max-width:100%;display:block}
   .hero-grid{grid-template-columns:1fr;gap:2.6rem}
   .hero::after{width:150vw;height:150vw;right:-80vw}
   .hero-sub{font-size:1.08rem}
-  .phone{width:min(70%,260px)}
   .stats,.aud,.yt,.shorts,.collab,.rules,.who,.contact{padding:3.8rem 0}
   .stat-grid{grid-template-columns:1fr 1fr;gap:0.7rem}
   .stat{min-height:150px;padding:1.2rem 1.1rem}
@@ -310,9 +311,12 @@ img,video{max-width:100%;display:block}
         <a class="btn btn-line" href="#tall" data-cta="se-tall">Se tallene</a>
       </div>
     </div>
-    <div class="phone reveal">
-      <video src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline autoplay preload="metadata" width="720" height="1280" aria-label="Klipp fra RØST: «Når var dere sist fulle?», eldre svarer"></video>
-    </div>
+    <figure class="hero-film reveal">
+      <div class="yt-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/7L2vbgTJPmo?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="RØST: Eldre svarer om dating, døden og anger" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <figcaption>Nyeste episode: «Eldre svarer om dating, døden og anger». Skru på lyden i videoen.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -418,7 +422,7 @@ img,video{max-width:100%;display:block}
     <p class="lead reveal">Klippene publiseres på TikTok, Instagram, YouTube Shorts og Facebook, og sender seerne videre til hele episoden.</p>
     <div class="reels">
       <div class="reel reveal">
-        <img src="/konsepter/adlp-pensjonist.webp" alt="Klipp fra Eldre svarer om dating, døden og anger" width="720" height="1280" loading="lazy" decoding="async">
+        <video class="reel-video" src="/konsepter/adlp-klipp.mp4" poster="/konsepter/adlp-klipp.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Klipp fra «Eldre svarer om dating, døden og anger»: «Når var dere sist fulle?»"></video>
         <div class="reel-cap"><div class="reel-num">180&nbsp;000</div><div class="reel-txt">visninger på ett klipp fra «Eldre svarer om dating, døden og anger»</div></div>
       </div>
       <div class="reel reveal">
@@ -555,10 +559,10 @@ img,video{max-width:100%;display:block}
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-  // Klippet øverst spiller bare når det er på skjermen
+  // Klippet i shorts-delen spiller uten lyd, og bare når det er på skjermen
   const roligBevegelse = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.hero video').forEach(v => {
-    if (roligBevegelse) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+  document.querySelectorAll('.reel-video').forEach(v => {
+    if (roligBevegelse) { v.controls = true; return; }
     new IntersectionObserver(e => {
       if (e[0].isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
     }, { threshold: 0.3 }).observe(v);
