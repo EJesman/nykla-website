@@ -10,5 +10,9 @@
     { "source": "/linkedin", "destination": "/?utm_source=linkedin&utm_medium=social", "permanent": false },
     { "source": "/kontakt", "destination": "/#kontaktskjema", "permanent": false },
     { "source": "/youtube", "destination": "/rost?utm_source=youtube&utm_medium=video", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/r%C3%B8st/salg", "destination": "/rost/salg" },
+    { "source": "/r%C3%B8st/salg/:slug", "destination": "/rost/salg/:slug" }
   ]
 }

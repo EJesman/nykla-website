@@ -3,8 +3,11 @@
 //   node scripts/lag-rost-sider.mjs
 //
 // Resultat:
-//   rost/samarbeid.html          -> nykla.no/rost/samarbeid (generell side)
-//   rost/samarbeid/<slug>.html   -> nykla.no/rost/samarbeid/<slug> (samme side, egen adresse per mottaker)
+//   rost/salg.html          -> nykla.no/røst/salg (generell side)
+//   rost/salg/<slug>.html   -> nykla.no/røst/salg/<slug> (samme side, egen adresse per mottaker)
+//
+// nykla.no/røst/salg viser rost/salg.html via en rewrite i vercel.json, så adressen med ø blir stående.
+// nykla.no/rost/salg virker også.
 //
 // Hver mottaker får sin egen adresse, så besøkene kan telles per mottaker
 // i Vercel Web Analytics (uten cookies) og i PostHog (når besøkende har godtatt).
@@ -29,19 +32,19 @@ function lag({ slug, navn }) {
   return mal
     .replaceAll('{{TITTEL}}', esc('Samarbeid med RØST | YouTube-kanalen fra Nykla'))
     .replaceAll('{{EYEBROW}}', esc('For merkevarer og annonsører'))
-    .replaceAll('{{STI}}', 'rost/samarbeid')
+    .replaceAll('{{STI}}', 'r%C3%B8st/salg')
     .replaceAll('{{SLUG}}', esc(slug))
     .replaceAll('{{MAILTO}}', esc(mailto(navn)));
 }
 
 mkdirSync(join(rot, 'rost'), { recursive: true });
-writeFileSync(join(rot, 'rost', 'samarbeid.html'), lag({ slug: 'rost-samarbeid', navn: '' }));
-console.log('rost/samarbeid.html');
+writeFileSync(join(rot, 'rost', 'salg.html'), lag({ slug: 'rost-salg', navn: '' }));
+console.log('rost/salg.html');
 
-rmSync(join(rot, 'rost', 'samarbeid'), { recursive: true, force: true });
-mkdirSync(join(rot, 'rost', 'samarbeid'), { recursive: true });
+rmSync(join(rot, 'rost', 'salg'), { recursive: true, force: true });
+mkdirSync(join(rot, 'rost', 'salg'), { recursive: true });
 for (const side of sider) {
   if (!/^[a-z0-9-]+$/.test(side.slug)) throw new Error(`Ugyldig slug: ${side.slug}`);
-  writeFileSync(join(rot, 'rost', 'samarbeid', `${side.slug}.html`), lag({ slug: `rost-${side.slug}`, navn: side.navn }));
-  console.log(`rost/samarbeid/${side.slug}.html`);
+  writeFileSync(join(rot, 'rost', 'salg', `${side.slug}.html`), lag({ slug: `rost-${side.slug}`, navn: side.navn }));
+  console.log(`rost/salg/${side.slug}.html`);
 }
