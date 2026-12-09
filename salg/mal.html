@@ -222,6 +222,13 @@ img{max-width:100%;display:block}
 .why-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--orange);padding-top:0.3rem}
 .why-list strong{font-weight:500;color:var(--white)}
 
+/* ─── HVA SOM SKILLER OSS ─── */
+.skiller{padding:6rem 0;border-top:1px solid var(--line-light)}
+.skiller .why-list li{border-top-color:var(--line-light);color:rgba(8,8,8,0.72)}
+.skiller .why-list li:last-child{border-bottom-color:var(--line-light)}
+.skiller .why-list strong{color:var(--black)}
+.skiller-sub{margin-top:1.4rem;font-size:1.05rem;line-height:1.55;opacity:0.72;max-width:30rem}
+
 /* ─── STEPS ─── */
 .steps{padding:6rem 0}
 .step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.2rem}
@@ -301,7 +308,7 @@ img{max-width:100%;display:block}
   .c-liste li{grid-template-columns:3.2rem 1fr;padding:1.1rem 0}
   .c-nr{font-size:2rem}
   .step-grid{grid-template-columns:1fr 1fr;gap:0.9rem}
-  .why,.steps,.contact{padding:4rem 0}
+  .why,.steps,.contact,.skiller{padding:4rem 0}
   .portal{padding:4rem 0}
   .logos{gap:1.6rem 2.2rem;margin-top:2.6rem}
   .logos img{height:20px}
@@ -393,6 +400,22 @@ img{max-width:100%;display:block}
     <div class="frame-item"><img src="/frames/10.jpg" alt="Gatefilm: «En av Europas mest ettersøkte personer»" loading="lazy"></div>
   </div>
 </div>
+
+<section class="skiller" id="hva-som-skiller-oss">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="label">Hva som skiller oss</div>
+      <h2 class="h2">Vi har gjort det selv<span class="o">.</span> Og vi tar hele jobben<span class="o">.</span></h2>
+      <p class="skiller-sub">De fleste produksjonsselskaper leverer en film og går videre. Vi bygger publikum, både for oss selv og for dere.</p>
+    </div>
+    <ul class="why-list reveal">
+      <li><span class="ix">01</span><span><strong>Vi har bevist det på egne kanaler.</strong> Vår egen kanal RØST har passert <span data-rost-visninger>8 millioner</span> visninger siden starten i februar, helt uten annonser. Før det bygget vi GUTTA fra 0 til 100 000 abonnenter.</span></li>
+      <li><span class="ix">02</span><span><strong>Vi tar hele jobben.</strong> Konsept, innspilling, publisering, moderering av kommentarfeltet og måling. Alt er med i den faste månedsprisen.</span></li>
+      <li><span class="ix">03</span><span><strong>Vår egen plattform.</strong> Dere godkjenner alt i Nyklaportalen, og ser tallene fra TikTok, Instagram, Facebook og YouTube samlet ett sted.</span></li>
+      <li><span class="ix">04</span><span><strong>Lite tid fra dere.</strong> Hele måneden spilles inn på én til to dager. Resten tar vi.</span></li>
+    </ul>
+  </div>
+</section>
 
 <section class="concepts" id="konsepter">
   <div class="wrap">
@@ -527,7 +550,7 @@ img{max-width:100%;display:block}
       <div class="step reveal">
         <div class="step-num">04</div>
         <div class="step-title">Publisering og måling</div>
-        <p class="step-txt">Vi publiserer og måler 58 parametere per film, og bruker tallene til neste måned.</p>
+        <p class="step-txt">Vi publiserer, modererer kommentarfeltet og måler 58 parametere per film. Tallene bruker vi til neste måned.</p>
       </div>
     </div>
   </div>
@@ -630,6 +653,14 @@ img{max-width:100%;display:block}
     } catch (e) {}
   }
   logg('åpnet');
+
+  // Ferske RØST-tall: YouTube pluss TikTok, Instagram og Facebook, rundet ned til hele millioner
+  fetch('/rost-data.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const sum = ((d.stats && d.stats.views) || 0) + ((d.external_stats && d.external_stats.total_views) || 0);
+    const mill = Math.floor(sum / 1e6);
+    if (mill >= 2) document.querySelectorAll('[data-rost-visninger]').forEach(el => { el.textContent = mill + ' millioner'; });
+  }).catch(() => {});
 
   document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
     if (el.hasAttribute('data-booking')) logg('snakk_med_emil', el.dataset.cta);
