@@ -88,6 +88,18 @@
     {
       "slug": "komplett",
       "navn": "Komplett"
+    },
+    {
+      "slug": "dentsu",
+      "navn": "dentsu"
+    },
+    {
+      "slug": "publicis",
+      "navn": "Publicis"
+    },
+    {
+      "slug": "wpp-media",
+      "navn": "WPP Media"
     }
   ]
 }
