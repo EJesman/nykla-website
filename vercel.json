@@ -18,6 +18,8 @@
   "rewrites": [
     { "source": "/samarbeid/:mottaker", "destination": "/samarbeid" },
     { "source": "/r%C3%B8st/samarbeid", "destination": "/rost/samarbeid" },
-    { "source": "/r%C3%B8st/samarbeid/:slug", "destination": "/rost/samarbeid/:slug" }
+    { "source": "/r%C3%B8st/samarbeid/:slug", "destination": "/rost/samarbeid/:slug" },
+    { "source": "/r%C3%B8st/collaborate", "destination": "/rost/collaborate" },
+    { "source": "/r%C3%B8st/collaborate/:slug", "destination": "/rost/collaborate/:slug" }
   ]
 }

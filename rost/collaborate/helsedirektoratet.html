@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Work with RØST | The YouTube channel from Nykla</title>
+<meta name="description" content="RØST is the YouTube channel from Nykla, built on curiosity. Numbers, audience and how we can work together.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001ADF">
+<link rel="canonical" href="https://www.nykla.no/r%C3%B8st/collaborate">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RØST">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Work with RØST | The YouTube channel from Nykla">
+<meta property="og:description" content="The YouTube channel built on curiosity. Numbers, audience and partnerships.">
+<meta property="og:url" content="https://www.nykla.no/r%C3%B8st/collaborate">
+<meta property="og:image" content="https://www.nykla.no/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#001ADF;
+  --blue-deep:#0013a8;
+  --ink:#0a0a0c;
+  --paper:#ffffff;
+  --soft:#f2f3f8;
+  --gray:#6b6f80;
+  --line:#e3e5ee;
+  --line-dark:rgba(255,255,255,0.16);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'DM Sans',sans-serif;font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 2.5rem;width:100%}
+.b{color:var(--blue)}
+
+/* ─── TYPE ─── */
+.label{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:1.1rem;
+}
+.label::before{content:'';width:22px;height:2px;background:var(--blue)}
+.h2{
+  font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,5.4vw,4.6rem);
+  line-height:0.96;letter-spacing:0.01em;
+}
+.lead{font-size:1.15rem;line-height:1.6;color:#3a3d4a;max-width:58ch;margin-top:1.2rem}
+.note{font-family:'Space Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;color:var(--gray);margin-top:1.6rem;line-height:1.7}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  padding:1.05rem 1.8rem;border-radius:999px;border:2px solid transparent;
+  transition:background .25s,color .25s,gap .25s,border-color .25s;
+}
+.btn:hover{gap:0.9rem}
+.btn-white{background:#fff;color:var(--blue);border-color:#fff}
+.btn-white:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:var(--ink);border-color:var(--ink)}
+.btn-line{border-color:rgba(255,255,255,0.7);color:#fff}
+.btn-line:hover{background:#fff;color:var(--blue)}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 2.5rem;background:var(--blue);color:#fff;
+}
+.brand{display:flex;align-items:center;gap:1.1rem}
+.brand img{height:30px;width:auto}
+.brand span{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.75;padding-left:1.1rem;border-left:1px solid rgba(255,255,255,0.45);line-height:1.8}
+.topbar-cta{
+  font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,0.75);border-radius:999px;padding:0.6rem 1.1rem;
+  transition:background .25s,color .25s;
+}
+.topbar-cta:hover{background:#fff;color:var(--blue)}
+
+/* ─── HERO ─── */
+.hero{background:var(--blue);color:#fff;padding:4.5rem 0 5.5rem;position:relative;overflow:hidden}
+.hero::after{
+  /* ringene fra ø-en i logoen */
+  content:'';position:absolute;right:-18vw;top:50%;width:70vw;height:70vw;transform:translateY(-50%);
+  border-radius:50%;pointer-events:none;
+  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(255,255,255,0.07) 46px 48px);
+}
+.hero-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+.hero .label{color:rgba(255,255,255,0.75)}
+.hero .label::before{background:#fff}
+.hero-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.8rem,8vw,7.2rem);line-height:0.94;letter-spacing:0.005em;margin-bottom:1.6rem}
+.hero-sub{font-size:1.22rem;line-height:1.6;max-width:50ch;color:rgba(255,255,255,0.88);margin-bottom:2.4rem}
+.hero-sub strong{color:#fff;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:0.9rem}
+.hero-film{margin:0}
+.yt-embed{
+  /* Rammen tegnes utenpå med skygge, så selve videoen er nøyaktig 16:9 og fyller hele rammen */
+  aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 5px rgba(255,255,255,0.95),0 40px 80px -30px rgba(0,0,0,0.55);
+}
+.yt-embed iframe{display:block;width:100%;height:100%;border:0}
+.hero-film figcaption{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;line-height:1.6;color:rgba(255,255,255,0.75)}
+
+/* ─── TALL ─── */
+.stats{padding:5.5rem 0 4.5rem}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.8rem}
+.stat{border:1.5px solid var(--line);border-radius:18px;padding:1.6rem 1.5rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
+.stat-plat{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3rem,5vw,4.4rem);letter-spacing:0.01em;line-height:0.95;margin-top:1.6rem;white-space:nowrap}
+.stat-txt{font-size:0.98rem;color:var(--gray);margin-top:0.5rem}
+.stat.big{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stat.big .stat-plat{color:rgba(255,255,255,0.8)}
+.stat.big .stat-txt{color:rgba(255,255,255,0.8)}
+
+/* ─── PUBLIKUM ─── */
+.aud{background:var(--soft);padding:5.5rem 0}
+.aud-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:4rem;align-items:start}
+.bars{display:flex;flex-direction:column;gap:1.6rem}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem}
+.bar-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,6vw,4.8rem);letter-spacing:0.01em;line-height:0.95;color:var(--blue)}
+.bar-lbl{font-size:1.05rem;color:#3a3d4a;text-align:right}
+.bar{height:12px;background:#dfe2ee;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1)}
+.visible .bar i{width:var(--w)}
+
+/* ─── YOUTUBE ─── */
+.yt{padding:5.5rem 0}
+.yt-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.6rem}
+.chip{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:0.5rem 0.9rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.mini div{border-top:2px solid var(--ink);padding-top:0.9rem}
+.mini b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.3rem);letter-spacing:0.01em;line-height:0.95}
+.mini span{display:block;font-size:0.92rem;color:var(--gray);margin-top:0.4rem;line-height:1.4}
+.toplist{list-style:none;margin-top:3rem;border-top:1.5px solid var(--ink)}
+.toplist li{border-bottom:1px solid var(--line)}
+.toplist a{display:grid;grid-template-columns:3rem 1fr auto 1.6rem;gap:1rem;align-items:center;padding:1.15rem 0.2rem;transition:background .2s,padding .2s}
+.toplist a:hover{background:var(--soft);padding-left:0.8rem;padding-right:0.8rem}
+.tl-nr{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--gray)}
+.tl-tittel{font-weight:400;font-size:1.15rem}
+.tl-format{display:block;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-top:0.25rem}
+.tl-vis{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.75rem;letter-spacing:0.02em;line-height:1;white-space:nowrap}
+.tl-vis small{font-family:'DM Sans',sans-serif;font-weight:300;font-size:0.8rem;color:var(--gray);letter-spacing:0;margin-left:0.3rem}
+.tl-pil{color:var(--blue);font-weight:700}
+
+/* ─── SHORTS ─── */
+.shorts{background:var(--ink);color:#fff;padding:5.5rem 0 6rem}
+.shorts .label{color:rgba(255,255,255,0.6)}
+.shorts .lead{color:rgba(255,255,255,0.75)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.reel{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#15161c}
+.reel img,.reel video{width:100%;height:100%;object-fit:cover}
+.reel-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:3.5rem 1.2rem 1.2rem;
+  background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0));
+}
+.reel-play{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;
+  width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,0.95);color:var(--blue);
+  display:grid;place-items:center;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,0.6);
+  transition:transform .25s,background .25s,color .25s;
+}
+.reel-play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
+.reel-play:hover,.reel-play:focus-visible{transform:translate(-50%,-50%) scale(1.08);background:var(--blue);color:#fff}
+.reel-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.reel.spiller .reel-play,.reel.spiller .reel-cap{display:none}
+.reel-cap{pointer-events:none}
+.reel-num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.7rem;letter-spacing:0.02em;line-height:0.95}
+.reel-txt{font-size:0.9rem;color:rgba(255,255,255,0.8);margin-top:0.35rem;line-height:1.4}
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.plat{border-top:2px solid var(--blue);padding-top:1rem}
+.plat b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,4.2vw,3.6rem);letter-spacing:0.01em;line-height:0.95}
+.plat span{display:block;font-size:0.95rem;color:rgba(255,255,255,0.7);margin-top:0.45rem;line-height:1.45}
+.shorts .note{color:rgba(255,255,255,0.5)}
+
+/* ─── SAMARBEID ─── */
+.collab{padding:5.5rem 0}
+.collab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.8rem}
+.card{border:1.5px solid var(--line);border-radius:22px;padding:2.2rem 2rem 2.2rem}
+.card.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card-nr{font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.18em;color:var(--blue);font-weight:700}
+.card.blue .card-nr{color:rgba(255,255,255,0.8)}
+.card h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.3rem,3.6vw,3rem);letter-spacing:0.01em;line-height:0.95;margin:1rem 0 0.9rem}
+.card p{font-size:1.05rem;line-height:1.6;color:#3a3d4a}
+.card.blue p{color:rgba(255,255,255,0.88)}
+.opts{list-style:none;margin-top:1.4rem}
+.opts li{display:flex;gap:0.8rem;padding:0.85rem 0;border-top:1px solid var(--line-dark);font-size:1.02rem;line-height:1.45}
+.opts li::before{content:'';flex:0 0 8px;height:8px;margin-top:0.5rem;border-radius:50%;background:var(--blue)}
+.card:not(.blue) .opts li{border-top-color:var(--line)}
+.card.blue .opts li::before{background:#fff}
+.addon{
+  margin-top:1.2rem;border:1.5px dashed #b9bfdc;border-radius:22px;padding:1.4rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.addon b{font-weight:500;font-size:1.15rem}
+.addon span{color:var(--gray);font-size:1rem}
+
+/* ─── REGLER ─── */
+.rules{background:var(--soft);padding:5.5rem 0}
+.rules-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:4rem;align-items:start}
+.rule-list{list-style:none}
+.rule-list li{display:grid;grid-template-columns:2.6rem 1fr;gap:0.6rem;padding:1.25rem 0;border-top:1px solid #d9dcea;font-size:1.08rem;line-height:1.55;color:#3a3d4a}
+.rule-list li:last-child{border-bottom:1px solid #d9dcea}
+.rule-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--blue);font-weight:700;padding-top:0.35rem}
+.rule-list strong{color:var(--ink);font-weight:500}
+
+/* ─── HVEM ─── */
+.who{padding:5.5rem 0}
+.statement{font-weight:300;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.25;letter-spacing:-0.01em;max-width:30ch}
+.statement strong{font-weight:500}
+.statement .muted{color:#9a9eb0}
+.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:var(--blue)}
+
+/* ─── KONTAKT ─── */
+.contact{background:var(--blue);color:#fff;padding:5.5rem 0}
+.contact-grid{display:grid;grid-template-columns:auto 1fr;gap:3.2rem;align-items:center}
+.contact-photo{width:190px;height:236px;border-radius:18px;overflow:hidden;background:#0b1a9e}
+.contact-photo img{width:100%;height:100%;object-fit:cover}
+.contact-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,7vw,5.6rem);line-height:0.92;letter-spacing:0.005em;margin-bottom:1rem}
+.contact-txt{font-size:1.18rem;line-height:1.6;max-width:44ch;margin-bottom:2rem;color:rgba(255,255,255,0.9)}
+.contact-meta{margin-top:1.6rem;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;display:flex;flex-wrap:wrap;gap:0.4rem 1.6rem}
+.contact-meta a{border-bottom:1px solid rgba(255,255,255,0.5)}
+.booking{margin-top:3rem;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,0.45)}
+.booking iframe{display:block;width:100%;height:720px;border:0}
+.booking-link{display:block;padding:1rem 1.4rem;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border-top:1px solid var(--line);color:var(--ink)}
+
+/* ─── FOOTER ─── */
+.footer{
+  display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
+  padding:1.6rem 2.5rem;border-top:1px solid var(--line);
+  font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);
+}
+.footer a{color:var(--ink)}
+.footer-mid{justify-self:center}
+.footer-end{justify-self:end}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(0.16,1,0.3,1),transform .9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .bar i{transition:none}
+}
+
+/* ─── MOBIL ─── */
+@media(max-width:960px){
+  .wrap{padding:0 1.25rem}
+  .topbar{padding:0.9rem 1.25rem}
+  .brand img{height:24px}
+  .brand span{display:none}
+  .hero{padding:3rem 0 3.8rem}
+  .hero-grid{grid-template-columns:1fr;gap:2.6rem}
+  .hero::after{width:150vw;height:150vw;right:-80vw}
+  .hero-sub{font-size:1.08rem}
+  .stats,.aud,.yt,.shorts,.collab,.rules,.who,.contact{padding:3.8rem 0}
+  .stat-grid{grid-template-columns:1fr 1fr;gap:0.7rem}
+  .stat{min-height:150px;padding:1.2rem 1.1rem}
+  .stat-num{margin-top:1.1rem}
+  .aud-grid,.yt-head,.rules-grid,.collab-grid{grid-template-columns:1fr;gap:2.2rem}
+  .mini{grid-template-columns:1fr 1fr 1fr;gap:0.7rem}
+  .toplist a{grid-template-columns:2rem 1fr auto;gap:0.7rem}
+  .tl-pil{display:none}
+  .tl-tittel{font-size:1.02rem}
+  .tl-vis small{display:none}
+  .reels{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;gap:0.7rem;margin-right:-1.25rem;padding-right:1.25rem;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{scroll-snap-align:start}
+  .plats{grid-template-columns:1fr;gap:1.2rem}
+  .card{padding:1.8rem 1.4rem}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .contact-photo{width:140px;height:174px}
+  .booking iframe{height:760px}
+  .footer{grid-template-columns:1fr;text-align:center;gap:0.6rem;padding:1.4rem 1.25rem}
+  .footer-mid,.footer-end{justify-self:center}
+}
+@media(max-width:520px){
+  .btn{width:100%;justify-content:center}
+  .mini b{font-size:2.1rem}
+  .mini span{font-size:0.82rem}
+}
+</style>
+<!-- Vercel Web Analytics (uten cookies, teller besøk per side) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-side="rost-en-helsedirektoratet">
+
+<header class="topbar">
+  <a href="https://www.youtube.com/@rostnorge" class="brand" target="_blank" rel="noopener" data-cta="logo">
+    <img src="/rost/logo-hvit.png" alt="RØST" width="640" height="339">
+    <span>The YouTube channel from Nykla</span>
+  </a>
+  <a class="topbar-cta" href="#kontakt" data-cta="topbar">Get in touch</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="label reveal">For brands and advertisers</div>
+      <h1 class="hero-h reveal">Built on curiosity.</h1>
+      <p class="hero-sub reveal">RØST explains how things work, and how they get solved. Since launching in February, our films have passed <strong data-tall="totalt">8.1 million</strong> views on YouTube, TikTok, Instagram and Facebook.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-white" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener" data-booking data-cta="hero">Talk to Emil <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#tall" data-cta="se-tall">See the numbers</a>
+      </div>
+    </div>
+    <figure class="hero-film reveal">
+      <div class="yt-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/7L2vbgTJPmo?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="RØST: Elderly people answer questions about dating, death and regret" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <figcaption>A warm episode: “Elderly people answer questions about dating, death and regret” (in Norwegian). Turn on the sound in the video.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" id="tall">
+  <div class="wrap">
+    <div class="label reveal">The numbers, fetched automatically</div>
+    <h2 class="h2 reveal">Ten months<span class="b">.</span> Four platforms<span class="b">.</span></h2>
+    <div class="stat-grid">
+      <div class="stat big reveal">
+        <div class="stat-plat">YouTube</div>
+        <div>
+          <div class="stat-num" data-tall="abonnenter">15,400</div>
+          <div class="stat-txt">subscribers</div>
+        </div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-plat">YouTube</div>
+        <div>
+          <div class="stat-num" data-tall="youtube">1.2</div>
+          <div class="stat-txt">million views</div>
+        </div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-plat">TikTok</div>
+        <div>
+          <div class="stat-num" data-tall="tiktok">5.4</div>
+          <div class="stat-txt">million views</div>
+        </div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-plat">Instagram and Facebook</div>
+        <div>
+          <div class="stat-num" data-tall="meta">1.5</div>
+          <div class="stat-txt">million views</div>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal">Fetched automatically from the platforms. Last updated <span data-tall="dato">8 December 2026</span>.</p>
+  </div>
+</section>
+
+<section class="aud">
+  <div class="wrap aud-grid">
+    <div class="reveal">
+      <div class="label">Who watches</div>
+      <h2 class="h2">Young men in Norway<span class="b">.</span></h2>
+      <p class="lead">Most of the people watching RØST are men aged 18 to 34, and almost all of them watch from Norway.</p>
+    </div>
+    <div class="bars reveal">
+      <div>
+        <div class="bar-top"><span class="bar-num">87%</span><span class="bar-lbl">are men</span></div>
+        <div class="bar"><i style="--w:87%"></i></div>
+      </div>
+      <div>
+        <div class="bar-top"><span class="bar-num">66%</span><span class="bar-lbl">are 18 to 34</span></div>
+        <div class="bar"><i style="--w:66%"></i></div>
+      </div>
+      <div>
+        <div class="bar-top"><span class="bar-num">94%</span><span class="bar-lbl">watch from Norway</span></div>
+        <div class="bar"><i style="--w:94%"></i></div>
+      </div>
+      <p class="note">YouTube, 8 November to 7 December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="yt">
+  <div class="wrap">
+    <div class="yt-head">
+      <div class="reveal">
+        <div class="label">YouTube</div>
+        <h2 class="h2">The long videos<span class="b">.</span></h2>
+        <p class="lead">The guests answer what people wonder about. From Norway's first astronaut and a former hostage negotiator to pensioners talking about dating and death.</p>
+        <div class="chips">
+          <span class="chip">Ask me anything</span>
+          <span class="chip">Explained</span>
+          <span class="chip">Two sides</span>
+          <span class="chip">Perspective</span>
+        </div>
+      </div>
+      <div class="mini reveal">
+        <div><b>38,900</b><span>average views per long video</span></div>
+        <div><b>76,000</b><span>in seven days for the episode with the elderly</span></div>
+        <div><b>227,000</b><span>on the most watched</span></div>
+      </div>
+    </div>
+    <ol class="toplist reveal">
+      <li><a href="https://www.youtube.com/watch?v=atr_OskU_Mc" target="_blank" rel="noopener" data-cta="video-rode-kors"><span class="tl-nr">01</span><span class="tl-tittel">The billions you thought went to the Red Cross</span><span class="tl-vis">227,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=1dPCVdnRv8k" target="_blank" rel="noopener" data-cta="video-lotto"><span class="tl-nr">02</span><span class="tl-tittel">A lottery millionaire on winning the lottery<span class="tl-format">Ask me anything</span></span><span class="tl-vis">102,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=9WkO43y4v-s" target="_blank" rel="noopener" data-cta="video-vm"><span class="tl-nr">03</span><span class="tl-tittel">What happens if Norway wins the World Cup?</span><span class="tl-vis">94,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=7L2vbgTJPmo" target="_blank" rel="noopener" data-cta="video-eldre"><span class="tl-nr">04</span><span class="tl-tittel">Elderly people on dating, death and regret<span class="tl-format">Published 1 December</span></span><span class="tl-vis">76,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=Mx8OwTyb0tM" target="_blank" rel="noopener" data-cta="video-astronaut"><span class="tl-nr">05</span><span class="tl-tittel">Norway's first astronaut in space<span class="tl-format">Ask me anything</span></span><span class="tl-vis">55,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=iESeqeGLIyI" target="_blank" rel="noopener" data-cta="video-sykepleier"><span class="tl-nr">06</span><span class="tl-tittel">An emergency nurse on saving lives<span class="tl-format">Ask me anything</span></span><span class="tl-vis">49,000<small>views</small></span><span class="tl-pil" aria-hidden="true">↗</span></a></li>
+    </ol>
+    <p class="note reveal">YouTube views as of 8 December 2026. The average covers every long video since February. All videos are in Norwegian.</p>
+  </div>
+</section>
+
+<section class="shorts">
+  <div class="wrap">
+    <div class="label reveal">Shorts</div>
+    <h2 class="h2 reveal">Every episode becomes short clips<span class="b">.</span></h2>
+    <p class="lead reveal">The clips go out on TikTok, Instagram, YouTube Shorts and Facebook, and send viewers on to the full episode.</p>
+    <div class="reels">
+      <div class="reel reveal" data-yt="DNgX5PtCTrY">
+        <img src="/konsepter/adlp-klipp.webp" alt="Clip from “Elderly people on dating, death and regret”: “When were you last drunk?”" width="720" height="1280" loading="lazy" decoding="async">
+        <button class="reel-play" type="button" aria-label="Play the clip “Drank rum and coke in 1960” with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="reel-cap"><div class="reel-num">180,000</div><div class="reel-txt">views on one clip from “Elderly people on dating, death and regret”</div></div>
+      </div>
+      <div class="reel reveal" data-yt="bZYGc9Wgg-k">
+        <img src="/konsepter/adlp-tegner.webp" alt="Clip from Ask me anything with a political cartoonist" width="720" height="1280" loading="lazy" decoding="async">
+        <button class="reel-play" type="button" aria-label="Play the clip “How to draw Haaland in under a minute” with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="reel-cap"><div class="reel-num">122,000</div><div class="reel-txt">views on one clip from “Ask me anything” with a political cartoonist</div></div>
+      </div>
+      <div class="reel reveal" data-yt="Xnx7tubAnc8">
+        <img src="/frames/07.jpg" alt="Clip from Ask me anything about dinosaurs" width="360" height="640" loading="lazy" decoding="async">
+        <button class="reel-play" type="button" aria-label="Play the clip “Looking for oil in the North Sea. Drilled straight through a dinosaur.” with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="reel-cap"><div class="reel-num">43,000</div><div class="reel-txt">views on one clip from “Dinosaur myths”</div></div>
+      </div>
+    </div>
+    <div class="plats reveal">
+      <div class="plat"><b>19,500</b><span>average views per clip on TikTok</span></div>
+      <div class="plat"><b>5,000</b><span>average views per clip on Instagram</span></div>
+      <div class="plat"><b>159,000</b><span>views on the clips from a typical episode, TikTok and Instagram combined</span></div>
+    </div>
+    <p class="note reveal">TikTok and Instagram, 8 September to 7 December 2026. The clip numbers are TikTok and Instagram combined.</p>
+  </div>
+</section>
+
+<section class="collab" id="samarbeid">
+  <div class="wrap">
+    <div class="label reveal">Working together</div>
+    <h2 class="h2 reveal">How we can work together<span class="b">.</span></h2>
+    <div class="collab-grid">
+      <div class="card reveal">
+        <div class="card-nr">01</div>
+        <h3>A video with you</h3>
+        <ul class="opts">
+          <li>A topic we find together, where you know something viewers wonder about</li>
+          <li>Made in the RØST style, with RØST deciding guests and angle</li>
+          <li>Published on RØST on YouTube</li>
+          <li>Clearly labelled as advertising</li>
+        </ul>
+      </div>
+      <div class="card blue reveal">
+        <div class="card-nr">02</div>
+        <h3>Sponsor our films</h3>
+        <ul class="opts">
+          <li>A sponsor bumper at the start and end of a video</li>
+          <li>An integration in the video, read by us</li>
+          <li>Your own animated sponsor segment in the RØST style</li>
+          <li>A fixed partner across several videos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="addon reveal">
+      <div><b>Short clips on TikTok and Instagram</b><br><span>Can be added to both.</span></div>
+      <a class="btn btn-blue" href="#kontakt" data-cta="priser">Get the prices <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="wrap rules-grid">
+    <div class="reveal">
+      <div class="label">Our rules</div>
+      <h2 class="h2">Partners we can stand behind<span class="b">.</span></h2>
+    </div>
+    <ul class="rule-list reveal">
+      <li><span class="ix">01</span><span><strong>We only take on partners we can genuinely stand behind.</strong> No gambling, crypto, consumer loans, alcohol or dietary supplements.</span></li>
+      <li><span class="ix">02</span><span><strong>The partner buys space, not opinions.</strong> RØST decides guests and angle.</span></li>
+      <li><span class="ix">03</span><span><strong>You see and approve your own segment</strong> before the video is published.</span></li>
+      <li><span class="ix">04</span><span><strong>All advertising is clearly labelled,</strong> in the video and with the platforms' own labels.</span></li>
+      <li><span class="ix">05</span><span><strong>We don't boost content with paid ads.</strong></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap">
+    <div class="label reveal">Behind RØST</div>
+    <p class="statement reveal"><strong>We are the three producers behind RØST</strong><span class="b">.</span> <span class="muted">We worked full time with Oskar Westerlin and GUTTA for 3 years, and this past year we've gone out on our own with Nykla.</span></p>
+    <a class="who-link reveal" href="/en" data-cta="nykla">More about Nykla →</a>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="contact-photo reveal"><img src="/team-emil-poster.webp" alt="Emil Jesman Sunde, producer at RØST" loading="lazy"></div>
+    <div class="reveal">
+      <h2 class="contact-h">Got 30 minutes?</h2>
+      <p class="contact-txt">We'll walk you through the options and prices, and find what suits you.</p>
+      <a class="btn btn-white" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener" data-booking data-cta="kontakt">Talk to Emil <span aria-hidden="true">→</span></a>
+      <div class="contact-meta">
+        <span>Emil Jesman Sunde</span>
+        <a href="mailto:emil@nykla.no?subject=R%C3%98ST%20x%20Helsedirektoratet" data-cta="epost">emil@nykla.no</a>
+        <a href="tel:+4792504238" data-cta="telefon">+47 925 04 238</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="booking" id="booking" hidden>
+      <iframe data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ34DwuGwIQ7kPkr3VIBBPAeYCtPWKozfWlCk0TSwSmuI_WjXBodyyCly7WTD7R2GzpMZr4LV-EQ?gv=true" title="Pick a time to talk with Emil" loading="lazy"></iframe>
+      <a class="booking-link" href="https://calendar.app.google/h4KJpFKSCmq7mRpD9" target="_blank" rel="noopener">Open the calendar in a new tab <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div><a href="https://www.youtube.com/@rostnorge" target="_blank" rel="noopener">youtube.com/@rostnorge</a></div>
+  <div class="footer-mid">Oslo</div>
+  <div class="footer-end">RØST by Nykla AS</div>
+</footer>
+
+<script>
+  // Tallene hentes fra samme datafil som nykla.no/rost, som oppdateres automatisk fra plattformene.
+  // Tallene som står i HTML-en over vises hvis hentingen feiler.
+  const DATA_URL = 'https://raw.githubusercontent.com/EJesman/nykla-website/main/rost-data.json';
+  const kort = (n) => (Math.floor(n / 1e5) / 10).toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const sett = (navn, tekst) => document.querySelectorAll(`[data-tall="${navn}"]`).forEach(el => { el.textContent = tekst; });
+  fetch(DATA_URL, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(d => {
+      const yt = d.stats || {};
+      const ext = d.external_stats || {};
+      const tiktok = (ext.tiktok && ext.tiktok.views) || 0;
+      const meta = ((ext.instagram && ext.instagram.views) || 0) + ((ext.facebook && ext.facebook.views) || 0);
+      if (yt.subscribers) sett('abonnenter', Number(yt.subscribers).toLocaleString('en-GB'));
+      if (yt.views) sett('youtube', kort(yt.views));
+      if (tiktok) sett('tiktok', kort(tiktok));
+      if (meta) sett('meta', kort(meta));
+      if (yt.views && tiktok && meta) sett('totalt', kort(yt.views + tiktok + meta) + ' million');
+      const nyest = [d.stats_updated_at, ext.updated_at].filter(Boolean).sort().pop();
+      if (nyest) sett('dato', new Date(nyest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    })
+    .catch(() => {});
+
+  // Innholdet glir inn når det kommer på skjermen
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Teller klikk på knappene, per side
+  const side = document.body.dataset.side;
+  document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
+    const data = { side, knapp: el.dataset.cta };
+    try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
+    try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
+  }));
+
+  // Play-knappen på et klipp bytter ut bildet med selve klippet fra YouTube, med lyd
+  document.querySelectorAll('.reel[data-yt]').forEach(reel => {
+    const knapp = reel.querySelector('.reel-play');
+    if (!knapp) return;
+    knapp.addEventListener('click', () => {
+      const id = reel.dataset.yt;
+      // Stopp de andre klippene som spiller
+      document.querySelectorAll('.reel.spiller').forEach(r => {
+        r.classList.remove('spiller');
+        const f = r.querySelector('iframe');
+        if (f) f.remove();
+      });
+      const ramme = document.createElement('iframe');
+      ramme.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+      ramme.title = knapp.getAttribute('aria-label').replace('Play the clip ', '').replace(' with sound', '');
+      ramme.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      ramme.allowFullscreen = true;
+      ramme.referrerPolicy = 'strict-origin-when-cross-origin';
+      reel.appendChild(ramme);
+      reel.classList.add('spiller');
+      const data = { side, knapp: 'short-' + id };
+      try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
+      try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
+    });
+  });
+
+  // «Snakk med Emil» åpner kalenderen nederst på siden
+  document.querySelectorAll('[data-booking]').forEach(el => el.addEventListener('click', e => {
+    const boks = document.getElementById('booking');
+    const ramme = boks && boks.querySelector('iframe');
+    if (!ramme) return;
+    e.preventDefault();
+    if (!ramme.src) ramme.src = ramme.dataset.src;
+    boks.hidden = false;
+    boks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+</script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

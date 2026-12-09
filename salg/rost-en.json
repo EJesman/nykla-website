@@ -1,0 +1,480 @@
+{
+  "_info": "Engelsk versjon av sponsorsiden for RØST (nykla.no/røst/collaborate). Hver norsk tekst må finnes i salg/rost-mal.html akkurat så mange ganger som oppgitt (etter at linjene over er byttet). Endres en norsk tekst, stopper scripts/lag-rost-sider.mjs og sier hvilken, så den engelske siden aldri blir liggende igjen med gammel eller norsk tekst.",
+  "oversettelser": [
+    [
+      "<html lang=\"nb-NO\">",
+      "<html lang=\"en\">",
+      1
+    ],
+    [
+      "RØST er YouTube-kanalen fra Nykla, bygget på nysgjerrighet. Tall, publikum og hvordan vi kan jobbe sammen.",
+      "RØST is the YouTube channel from Nykla, built on curiosity. Numbers, audience and how we can work together.",
+      1
+    ],
+    [
+      "<meta property=\"og:locale\" content=\"nb_NO\">",
+      "<meta property=\"og:locale\" content=\"en_GB\">",
+      1
+    ],
+    [
+      "YouTube-kanalen bygget på nysgjerrighet. Tall, publikum og samarbeid.",
+      "The YouTube channel built on curiosity. Numbers, audience and partnerships.",
+      1
+    ],
+    [
+      "<span>YouTube-kanalen fra Nykla</span>",
+      "<span>The YouTube channel from Nykla</span>",
+      1
+    ],
+    [
+      ">Ta kontakt</a>",
+      ">Get in touch</a>",
+      1
+    ],
+    [
+      "Bygget på nysgjerrighet.",
+      "Built on curiosity.",
+      1
+    ],
+    [
+      "RØST forklarer hvordan ting fungerer, og hvordan de blir løst. Siden starten i februar har filmene våre fått over <strong data-tall=\"totalt\">8,1 millioner</strong> visninger på YouTube, TikTok, Instagram og Facebook.",
+      "RØST explains how things work, and how they get solved. Since launching in February, our films have passed <strong data-tall=\"totalt\">8.1 million</strong> views on YouTube, TikTok, Instagram and Facebook.",
+      1
+    ],
+    [
+      "Snakk med Emil <span",
+      "Talk to Emil <span",
+      2
+    ],
+    [
+      ">Se tallene</a>",
+      ">See the numbers</a>",
+      1
+    ],
+    [
+      "title=\"RØST: Eldre svarer om dating, døden og anger\"",
+      "title=\"RØST: Elderly people answer questions about dating, death and regret\"",
+      1
+    ],
+    [
+      "<figcaption>En varm episode: «Eldre svarer om dating, døden og anger». Skru på lyden i videoen.</figcaption>",
+      "<figcaption>A warm episode: “Elderly people answer questions about dating, death and regret” (in Norwegian). Turn on the sound in the video.</figcaption>",
+      1
+    ],
+    [
+      "Tallene, hentet automatisk",
+      "The numbers, fetched automatically",
+      1
+    ],
+    [
+      "Ti måneder<span class=\"b\">.</span> Fire plattformer<span class=\"b\">.</span>",
+      "Ten months<span class=\"b\">.</span> Four platforms<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "<div class=\"stat-txt\">abonnenter</div>",
+      "<div class=\"stat-txt\">subscribers</div>",
+      1
+    ],
+    [
+      "data-tall=\"youtube\">1,2</div>",
+      "data-tall=\"youtube\">1.2</div>",
+      1
+    ],
+    [
+      "data-tall=\"tiktok\">5,4</div>",
+      "data-tall=\"tiktok\">5.4</div>",
+      1
+    ],
+    [
+      "data-tall=\"meta\">1,5</div>",
+      "data-tall=\"meta\">1.5</div>",
+      1
+    ],
+    [
+      "<div class=\"stat-txt\">millioner visninger</div>",
+      "<div class=\"stat-txt\">million views</div>",
+      3
+    ],
+    [
+      "<div class=\"stat-plat\">Instagram og Facebook</div>",
+      "<div class=\"stat-plat\">Instagram and Facebook</div>",
+      1
+    ],
+    [
+      "Hentes automatisk fra plattformene. Sist oppdatert <span data-tall=\"dato\">8. desember 2026</span>.",
+      "Fetched automatically from the platforms. Last updated <span data-tall=\"dato\">8 December 2026</span>.",
+      1
+    ],
+    [
+      "<div class=\"label\">Hvem som ser</div>",
+      "<div class=\"label\">Who watches</div>",
+      1
+    ],
+    [
+      "Unge menn i Norge<span class=\"b\">.</span>",
+      "Young men in Norway<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "De fleste som ser RØST er menn mellom 18 og 34 år, og nesten alle ser fra Norge.",
+      "Most of the people watching RØST are men aged 18 to 34, and almost all of them watch from Norway.",
+      1
+    ],
+    [
+      "<span class=\"bar-num\">87 %</span><span class=\"bar-lbl\">er menn</span>",
+      "<span class=\"bar-num\">87%</span><span class=\"bar-lbl\">are men</span>",
+      1
+    ],
+    [
+      "<span class=\"bar-num\">66 %</span><span class=\"bar-lbl\">er mellom 18 og 34 år</span>",
+      "<span class=\"bar-num\">66%</span><span class=\"bar-lbl\">are 18 to 34</span>",
+      1
+    ],
+    [
+      "<span class=\"bar-num\">94 %</span><span class=\"bar-lbl\">ser fra Norge</span>",
+      "<span class=\"bar-num\">94%</span><span class=\"bar-lbl\">watch from Norway</span>",
+      1
+    ],
+    [
+      "YouTube, 8. november til 7. desember 2026.",
+      "YouTube, 8 November to 7 December 2026.",
+      1
+    ],
+    [
+      "Langvideoene<span class=\"b\">.</span>",
+      "The long videos<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "Gjestene svarer på det folk lurer på. Fra Norges første astronaut og en tidligere gisselforhandler til pensjonister som snakker om dating og døden.",
+      "The guests answer what people wonder about. From Norway's first astronaut and a former hostage negotiator to pensioners talking about dating and death.",
+      1
+    ],
+    [
+      "<span class=\"chip\">Alt du lurer på</span>",
+      "<span class=\"chip\">Ask me anything</span>",
+      1
+    ],
+    [
+      "<span class=\"chip\">Forklart</span>",
+      "<span class=\"chip\">Explained</span>",
+      1
+    ],
+    [
+      "<span class=\"chip\">To sider</span>",
+      "<span class=\"chip\">Two sides</span>",
+      1
+    ],
+    [
+      "<span class=\"chip\">Perspektiv</span>",
+      "<span class=\"chip\">Perspective</span>",
+      1
+    ],
+    [
+      "<span class=\"tl-format\">Alt du lurer på</span>",
+      "<span class=\"tl-format\">Ask me anything</span>",
+      3
+    ],
+    [
+      "<span>visninger i snitt per langvideo</span>",
+      "<span>average views per long video</span>",
+      1
+    ],
+    [
+      "<span>på sju dager for episoden med de eldre</span>",
+      "<span>in seven days for the episode with the elderly</span>",
+      1
+    ],
+    [
+      "<span>på den mest sette</span>",
+      "<span>on the most watched</span>",
+      1
+    ],
+    [
+      "<small>visninger</small>",
+      "<small>views</small>",
+      6
+    ],
+    [
+      ">Milliardene du trodde gikk til Røde Kors<",
+      ">The billions you thought went to the Red Cross<",
+      1
+    ],
+    [
+      ">Lottomillionær svarer om å vinne i lotto<",
+      ">A lottery millionaire on winning the lottery<",
+      1
+    ],
+    [
+      ">Hva skjer om Norge vinner VM?<",
+      ">What happens if Norway wins the World Cup?<",
+      1
+    ],
+    [
+      ">Eldre svarer om dating, døden og anger<span class=\"tl-format\">Publisert 1. desember</span>",
+      ">Elderly people on dating, death and regret<span class=\"tl-format\">Published 1 December</span>",
+      1
+    ],
+    [
+      ">Norges første astronaut i verdensrommet<",
+      ">Norway's first astronaut in space<",
+      1
+    ],
+    [
+      ">Akuttsykepleier om å redde liv<",
+      ">An emergency nurse on saving lives<",
+      1
+    ],
+    [
+      "Visninger på YouTube per 8. desember 2026. Snittet gjelder alle langvideoene siden februar.",
+      "YouTube views as of 8 December 2026. The average covers every long video since February. All videos are in Norwegian.",
+      1
+    ],
+    [
+      "Hver episode blir til korte klipp<span class=\"b\">.</span>",
+      "Every episode becomes short clips<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "Klippene publiseres på TikTok, Instagram, YouTube Shorts og Facebook, og sender seerne videre til hele episoden.",
+      "The clips go out on TikTok, Instagram, YouTube Shorts and Facebook, and send viewers on to the full episode.",
+      1
+    ],
+    [
+      "alt=\"Klipp fra «Eldre svarer om dating, døden og anger»: «Når var dere sist fulle?»\"",
+      "alt=\"Clip from “Elderly people on dating, death and regret”: “When were you last drunk?”\"",
+      1
+    ],
+    [
+      "aria-label=\"Spill av klippet «Drakk rom og cola i 1960» med lyd\"",
+      "aria-label=\"Play the clip “Drank rum and coke in 1960” with sound\"",
+      1
+    ],
+    [
+      "visninger på ett klipp fra «Eldre svarer om dating, døden og anger»",
+      "views on one clip from “Elderly people on dating, death and regret”",
+      1
+    ],
+    [
+      "alt=\"Klipp fra Alt du lurer på med en politisk tegner\"",
+      "alt=\"Clip from Ask me anything with a political cartoonist\"",
+      1
+    ],
+    [
+      "aria-label=\"Spill av klippet «Slik tegner du Haaland på under ett minutt» med lyd\"",
+      "aria-label=\"Play the clip “How to draw Haaland in under a minute” with sound\"",
+      1
+    ],
+    [
+      "visninger på ett klipp fra «Alt du lurer på» med en politisk tegner",
+      "views on one clip from “Ask me anything” with a political cartoonist",
+      1
+    ],
+    [
+      "alt=\"Klipp fra Alt du lurer på om dinosaurer\"",
+      "alt=\"Clip from Ask me anything about dinosaurs\"",
+      1
+    ],
+    [
+      "aria-label=\"Spill av klippet «Lette etter olje i Nordsjøen. Boret rett gjennom en dinosaur.» med lyd\"",
+      "aria-label=\"Play the clip “Looking for oil in the North Sea. Drilled straight through a dinosaur.” with sound\"",
+      1
+    ],
+    [
+      "visninger på ett klipp fra «Myter om dinosaurer»",
+      "views on one clip from “Dinosaur myths”",
+      1
+    ],
+    [
+      "<span>visninger i snitt per klipp på TikTok</span>",
+      "<span>average views per clip on TikTok</span>",
+      1
+    ],
+    [
+      "<span>visninger i snitt per klipp på Instagram</span>",
+      "<span>average views per clip on Instagram</span>",
+      1
+    ],
+    [
+      "<span>visninger på klippene fra en typisk episode, TikTok og Instagram samlet</span>",
+      "<span>views on the clips from a typical episode, TikTok and Instagram combined</span>",
+      1
+    ],
+    [
+      "TikTok og Instagram, 8. september til 7. desember 2026. Tallene på klippene er TikTok og Instagram samlet.",
+      "TikTok and Instagram, 8 September to 7 December 2026. The clip numbers are TikTok and Instagram combined.",
+      1
+    ],
+    [
+      "<div class=\"label reveal\">Samarbeid</div>",
+      "<div class=\"label reveal\">Working together</div>",
+      1
+    ],
+    [
+      "Slik kan vi jobbe sammen<span class=\"b\">.</span>",
+      "How we can work together<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "<h3>En video med dere</h3>",
+      "<h3>A video with you</h3>",
+      1
+    ],
+    [
+      "<li>Et tema vi finner sammen, der dere kan noe seerne lurer på</li>",
+      "<li>A topic we find together, where you know something viewers wonder about</li>",
+      1
+    ],
+    [
+      "<li>Laget i RØST&#8209;stil, der RØST bestemmer gjester og vinkling</li>",
+      "<li>Made in the RØST style, with RØST deciding guests and angle</li>",
+      1
+    ],
+    [
+      "<li>Publisert på RØST på YouTube</li>",
+      "<li>Published on RØST on YouTube</li>",
+      1
+    ],
+    [
+      "<li>Merket tydelig som reklame</li>",
+      "<li>Clearly labelled as advertising</li>",
+      1
+    ],
+    [
+      "<h3>Sponsor i filmene våre</h3>",
+      "<h3>Sponsor our films</h3>",
+      1
+    ],
+    [
+      "<li>Sponsorvignett i starten og slutten av en video</li>",
+      "<li>A sponsor bumper at the start and end of a video</li>",
+      1
+    ],
+    [
+      "<li>Integrasjon i videoen, lest av oss</li>",
+      "<li>An integration in the video, read by us</li>",
+      1
+    ],
+    [
+      "<li>Eget animert sponsorinnslag i RØST&#8209;stil</li>",
+      "<li>Your own animated sponsor segment in the RØST style</li>",
+      1
+    ],
+    [
+      "<li>Fast partner over flere videoer</li>",
+      "<li>A fixed partner across several videos</li>",
+      1
+    ],
+    [
+      "<b>Korte klipp på TikTok og Instagram</b><br><span>Kan legges til begge.</span>",
+      "<b>Short clips on TikTok and Instagram</b><br><span>Can be added to both.</span>",
+      1
+    ],
+    [
+      ">Få prisene <span",
+      ">Get the prices <span",
+      1
+    ],
+    [
+      "<div class=\"label\">Våre regler</div>",
+      "<div class=\"label\">Our rules</div>",
+      1
+    ],
+    [
+      "Partnere vi kan stå inne for<span class=\"b\">.</span>",
+      "Partners we can stand behind<span class=\"b\">.</span>",
+      1
+    ],
+    [
+      "<strong>Vi tar bare inn partnere vi selv kan stå inne for.</strong> Ingen pengespill, krypto, forbrukslån, alkohol eller kosttilskudd.",
+      "<strong>We only take on partners we can genuinely stand behind.</strong> No gambling, crypto, consumer loans, alcohol or dietary supplements.",
+      1
+    ],
+    [
+      "<strong>Partneren kjøper plass, ikke mening.</strong> RØST bestemmer gjester og vinkling.",
+      "<strong>The partner buys space, not opinions.</strong> RØST decides guests and angle.",
+      1
+    ],
+    [
+      "<strong>Dere ser og godkjenner deres eget innslag</strong> før videoen publiseres.",
+      "<strong>You see and approve your own segment</strong> before the video is published.",
+      1
+    ],
+    [
+      "<strong>All reklame merkes tydelig,</strong> i videoen og med plattformenes egen merking.",
+      "<strong>All advertising is clearly labelled,</strong> in the video and with the platforms' own labels.",
+      1
+    ],
+    [
+      "<strong>Vi booster ikke innhold med betalte annonser.</strong>",
+      "<strong>We don't boost content with paid ads.</strong>",
+      1
+    ],
+    [
+      "<div class=\"label reveal\">Bak RØST</div>",
+      "<div class=\"label reveal\">Behind RØST</div>",
+      1
+    ],
+    [
+      "<strong>Vi er tre produsenter som står bak RØST</strong><span class=\"b\">.</span> <span class=\"muted\">Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har det siste året satset selv med Nykla.</span>",
+      "<strong>We are the three producers behind RØST</strong><span class=\"b\">.</span> <span class=\"muted\">We worked full time with Oskar Westerlin and GUTTA for 3 years, and this past year we've gone out on our own with Nykla.</span>",
+      1
+    ],
+    [
+      "href=\"/\" data-cta=\"nykla\">Mer om Nykla →</a>",
+      "href=\"/en\" data-cta=\"nykla\">More about Nykla →</a>",
+      1
+    ],
+    [
+      "alt=\"Emil Jesman Sunde, produsent i RØST\"",
+      "alt=\"Emil Jesman Sunde, producer at RØST\"",
+      1
+    ],
+    [
+      "Har dere 30 minutter?",
+      "Got 30 minutes?",
+      1
+    ],
+    [
+      "Da går vi gjennom mulighetene og prisene, og finner ut hva som passer for dere.",
+      "We'll walk you through the options and prices, and find what suits you.",
+      1
+    ],
+    [
+      "data-cta=\"telefon\">925 04&nbsp;238</a>",
+      "data-cta=\"telefon\">+47 925 04 238</a>",
+      1
+    ],
+    [
+      "title=\"Velg tid for en prat med Emil\"",
+      "title=\"Pick a time to talk with Emil\"",
+      1
+    ],
+    [
+      "Åpne kalenderen i ny fane <span",
+      "Open the calendar in a new tab <span",
+      1
+    ],
+    [
+      "<div class=\"footer-end\">RØST av Nykla AS</div>",
+      "<div class=\"footer-end\">RØST by Nykla AS</div>",
+      1
+    ],
+    [
+      "'nb-NO'",
+      "'en-GB'",
+      3
+    ],
+    [
+      "+ ' millioner'",
+      "+ ' million'",
+      1
+    ],
+    [
+      ".replace('Spill av klippet ', '').replace(' med lyd', '')",
+      ".replace('Play the clip ', '').replace(' with sound', '')",
+      1
+    ]
+  ]
+}
