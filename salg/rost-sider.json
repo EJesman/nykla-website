@@ -104,6 +104,10 @@
     {
       "slug": "forsvaret",
       "navn": "Forsvaret"
+    },
+    {
+      "slug": "saily",
+      "navn": "Saily"
     }
   ]
 }
