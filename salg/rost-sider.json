@@ -68,6 +68,14 @@
     {
       "slug": "helsedirektoratet",
       "navn": "Helsedirektoratet"
+    },
+    {
+      "slug": "vitamin-well",
+      "navn": "Vitamin Well"
+    },
+    {
+      "slug": "nordvpn",
+      "navn": "NordVPN"
     }
   ]
 }
