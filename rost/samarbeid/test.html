@@ -285,8 +285,12 @@ img,video{max-width:100%;display:block}
 /* ─── KONTAKT ─── */
 .contact{background:var(--blue);color:#fff;padding:5.5rem 0}
 .contact-grid{display:grid;grid-template-columns:auto 1fr;gap:3.2rem;align-items:center}
-.contact-photo{width:190px;height:236px;border-radius:18px;overflow:hidden;background:#0b1a9e}
+.contact-team{display:flex;gap:0.8rem}
+.contact-team figure{margin:0;width:150px}
+.contact-photo{width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#0b1a9e;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1)}
 .contact-photo img{width:100%;height:100%;object-fit:cover}
+.contact-team figure:hover .contact-photo{transform:translateY(-6px) rotate(-1.5deg)}
+.contact-team figcaption{margin-top:0.6rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;line-height:1.5;color:rgba(255,255,255,0.85)}
 .contact-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.2rem,7vw,5.6rem);line-height:0.92;letter-spacing:0.005em;margin-bottom:1rem}
 .contact-txt{font-size:1.18rem;line-height:1.6;max-width:44ch;margin-bottom:2rem;color:rgba(255,255,255,0.9)}
 .contact-meta{margin-top:1.6rem;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;display:flex;flex-wrap:wrap;gap:0.4rem 1.6rem}
@@ -348,7 +352,9 @@ img,video{max-width:100%;display:block}
   .plats{grid-template-columns:1fr;gap:1.2rem}
   .card{padding:1.8rem 1.4rem}
   .contact-grid{grid-template-columns:1fr;gap:2rem}
-  .contact-photo{width:140px;height:174px}
+  .contact-team{gap:0.6rem}
+  .contact-team figure{width:auto;flex:1 1 0;max-width:150px}
+  .contact-team figcaption{font-size:0.54rem;letter-spacing:0.08em}
   .booking iframe{height:760px}
   .footer{grid-template-columns:1fr;text-align:center;gap:0.6rem;padding:1.4rem 1.25rem}
   .footer-mid,.footer-end{justify-self:center}
@@ -598,7 +604,11 @@ img,video{max-width:100%;display:block}
 
 <section class="contact" id="kontakt">
   <div class="wrap contact-grid">
-    <div class="contact-photo reveal"><img src="/team-emil-poster.webp" alt="Emil Jesman Sunde, produsent i RØST" loading="lazy"></div>
+    <div class="contact-team reveal">
+      <figure><div class="contact-photo"><img src="/team-emil-poster.webp" alt="Emil Jesman Sunde" width="432" height="540" loading="lazy" decoding="async"></div><figcaption>Emil Jesman Sunde</figcaption></figure>
+      <figure><div class="contact-photo"><img src="/team-stavdal-poster.webp" alt="Mathias Stavdal" width="432" height="540" loading="lazy" decoding="async"></div><figcaption>Mathias Stavdal</figcaption></figure>
+      <figure><div class="contact-photo"><img src="/team-skarbo-poster.webp" alt="Mathias Skarbø" width="432" height="540" loading="lazy" decoding="async"></div><figcaption>Mathias Skarbø</figcaption></figure>
+    </div>
     <div class="reveal">
       <h2 class="contact-h">Har dere 30 minutter?</h2>
       <p class="contact-txt">Da går vi gjennom mulighetene og prisene, og finner ut hva som passer for dere.</p>
