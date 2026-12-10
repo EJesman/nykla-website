@@ -221,34 +221,41 @@ img,video{max-width:100%;display:block}
 .rule-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--blue);font-weight:700;padding-top:0.35rem}
 .rule-list strong{color:var(--ink);font-weight:500}
 
-/* ─── BAK RØST (svart stripe rett under hero) ─── */
-.origin{background:var(--ink);color:#fff;padding:5rem 0;position:relative;overflow:hidden}
-.origin::before{
-  /* de samme ringene som i hero, nå i blått på svart */
-  content:'';position:absolute;left:-22vw;top:50%;width:60vw;height:60vw;transform:translateY(-50%);
-  border-radius:50%;pointer-events:none;
-  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(0,26,223,0.28) 46px 48px);
+/* ─── BAK RØST: sitat over en vegg av alle videoene ─── */
+.origin{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:640px;display:flex;align-items:center;isolation:isolate}
+.wall{position:absolute;inset:-30% -20%;display:flex;flex-direction:column;justify-content:center;gap:14px;transform:rotate(-7deg);z-index:-2}
+.wall-row{display:flex;gap:14px;width:max-content;animation:drift var(--t,90s) linear infinite}
+.wall-row.rev{animation-direction:reverse}
+.wall-row img{width:320px;aspect-ratio:16/9;height:auto;border-radius:10px;object-fit:cover;filter:grayscale(0.4) brightness(0.52) contrast(1.05);transition:filter .6s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.origin-shade{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 68% at 50% 50%,rgba(10,10,12,0.93) 0%,rgba(10,10,12,0.82) 48%,rgba(10,10,12,0.4) 100%),
+    linear-gradient(180deg,rgba(0,26,223,0.35) 0%,rgba(10,10,12,0) 22%,rgba(10,10,12,0) 78%,rgba(10,10,12,0.9) 100%);
 }
-.origin-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:4rem;align-items:center;position:relative;z-index:1}
-.origin .label{color:rgba(255,255,255,0.6)}
-.origin .label::before{background:var(--blue)}
-.origin-txt{font-weight:300;font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.25;letter-spacing:-0.01em;max-width:30ch;color:rgba(255,255,255,0.72)}
-.origin-txt strong{color:#fff;font-weight:500}
-.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:#fff}
-.tl{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.tl-card{position:relative;border:1.5px solid var(--line-dark);border-radius:22px;padding:1.6rem 1.5rem 1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
-.tl-card.now{background:var(--blue);border-color:var(--blue);box-shadow:0 30px 60px -28px rgba(0,26,223,0.9)}
-.tl-card.now::before{
-  content:'→';position:absolute;left:-1.55rem;top:50%;transform:translateY(-50%);
-  width:2.1rem;height:2.1rem;border-radius:50%;background:#fff;color:var(--blue);
-  display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 6px var(--ink);
+.origin-inner{position:relative;max-width:1000px;margin:0 auto;padding:7rem 2.5rem;text-align:center}
+.q-mark{
+  display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(7rem,14vw,11rem);line-height:0.6;height:0.45em;
+  color:var(--blue);text-shadow:0 0 60px rgba(0,26,223,0.8);
+  opacity:0;transform:scale(0.6) rotate(-12deg);transition:opacity .8s,transform 1s cubic-bezier(0.34,1.56,0.64,1);
 }
-.tl-k{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.65);font-weight:700}
-.tl-card.now .tl-k{color:rgba(255,255,255,0.85)}
-.tl-big{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.4rem,6vw,5.2rem);line-height:0.9;letter-spacing:0.01em;margin-top:1.4rem}
-.tl-logo{height:clamp(46px,5.4vw,66px);width:auto;margin-top:1.6rem}
-.tl-txt{font-size:1rem;line-height:1.45;color:rgba(255,255,255,0.75);margin-top:0.9rem}
-.tl-card.now .tl-txt{color:rgba(255,255,255,0.9)}
+.origin.visible .q-mark{opacity:1;transform:none}
+.origin-q{text-shadow:0 2px 24px rgba(0,0,0,0.6);font-weight:300;font-size:clamp(1.75rem,3.6vw,3.1rem);line-height:1.22;letter-spacing:-0.015em;margin:1.4rem auto 0;max-width:24ch}
+.origin-q .w{display:inline-block;opacity:0;transform:translateY(0.5em);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(0.16,1,0.3,1),filter .7s;transition-delay:calc(var(--i) * 55ms + 250ms)}
+.origin.visible .origin-q .w{opacity:1;transform:none;filter:none}
+.origin-q .hl{font-weight:500;background:linear-gradient(var(--blue),var(--blue)) left 92%/0% 0.12em no-repeat;transition:background-size 1s cubic-bezier(0.16,1,0.3,1) 1.6s}
+.origin.visible .origin-q .hl{background-size:100% 0.12em}
+.origin-by{
+  margin-top:2.4rem;font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.65);
+  opacity:0;transition:opacity 1s 2s;
+}
+.origin.visible .origin-by{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .wall-row{animation:none}
+  .q-mark,.origin-q .w,.origin-by{opacity:1;transform:none;filter:none;transition:none}
+  .origin-q .hl{background-size:100% 0.12em;transition:none}
+}
 
 /* ─── KONTAKT ─── */
 .contact{background:var(--blue);color:#fff;padding:5.5rem 0}
@@ -291,10 +298,12 @@ img,video{max-width:100%;display:block}
   .hero-grid{grid-template-columns:1fr;gap:2.6rem}
   .hero::after{width:150vw;height:150vw;right:-80vw}
   .hero-sub{font-size:1.08rem}
-  .stats,.aud,.yt,.shorts,.collab,.rules,.origin,.contact{padding:3.8rem 0}
-  .origin-grid{grid-template-columns:1fr;gap:2.6rem}
-  .origin::before{width:150vw;height:150vw;left:-90vw}
-  .tl-card{min-height:190px;padding:1.3rem 1.1rem}
+  .stats,.aud,.yt,.shorts,.collab,.rules,.contact{padding:3.8rem 0}
+  .origin{min-height:560px}
+  .origin-inner{padding:5rem 1.25rem}
+  .wall{inset:-20% -60%;gap:10px}
+  .wall-row{gap:10px}
+  .wall-row img{width:200px;border-radius:8px}
   .stat-grid{grid-template-columns:1fr 1fr;gap:0.7rem}
   .stat{min-height:150px;padding:1.2rem 1.1rem}
   .stat-num{margin-top:1.1rem}
@@ -357,29 +366,18 @@ img,video{max-width:100%;display:block}
   </div>
 </section>
 
-<section class="origin">
-  <div class="wrap origin-grid">
-    <div>
-      <div class="label reveal">Behind RØST</div>
-      <p class="origin-txt reveal"><strong>We are the three producers behind RØST</strong><span class="b">.</span> We worked full time with Oskar Westerlin and GUTTA for 3 years, and since February we have gone all in on RØST.</p>
-      <a class="who-link reveal" href="/en" data-cta="nykla">More about Nykla →</a>
-    </div>
-    <div class="tl reveal">
-      <div class="tl-card">
-        <span class="tl-k">Before</span>
-        <div>
-          <div class="tl-big">3 years</div>
-          <div class="tl-txt">full time with Oskar Westerlin and GUTTA</div>
-        </div>
-      </div>
-      <div class="tl-card now">
-        <span class="tl-k">From February</span>
-        <div>
-          <img class="tl-logo" src="/rost/logo-hvit.png" alt="RØST" width="640" height="339">
-          <div class="tl-txt">Our own channel</div>
-        </div>
-      </div>
-    </div>
+<section class="origin" id="bak">
+  <div class="wall" aria-hidden="true">
+    <div class="wall-row" style="--t:95s"><img src="/rost/videoer/w29QEJ01gOc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/7L2vbgTJPmo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/83KmMwTbbzQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/Ro9WceVnosQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/hEFDBlHMRqw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/sUBX_DGc3no.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/lBCbNjDxpy4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/gmd0QBpR7L4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/dNctUpjcMVY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/w29QEJ01gOc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/7L2vbgTJPmo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/83KmMwTbbzQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/Ro9WceVnosQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/hEFDBlHMRqw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/sUBX_DGc3no.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/lBCbNjDxpy4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/gmd0QBpR7L4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/dNctUpjcMVY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></div>
+    <div class="wall-row rev" style="--t:120s"><img src="/rost/videoer/gmd0QBpR7L4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/dNctUpjcMVY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/5aEgvNVYcj8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/kuiDLc9HugQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/xOYvuYuxgUg.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/9WkO43y4v-s.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/A789G0iAsE8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/W0zeLRCX-WE.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/PIoNthd-ZRw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/gmd0QBpR7L4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/dNctUpjcMVY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/5aEgvNVYcj8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/kuiDLc9HugQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/xOYvuYuxgUg.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/9WkO43y4v-s.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/A789G0iAsE8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/W0zeLRCX-WE.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/PIoNthd-ZRw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></div>
+    <div class="wall-row" style="--t:105s"><img src="/rost/videoer/W0zeLRCX-WE.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/PIoNthd-ZRw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/hVJ0jF8iFU4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/L6rjhvVbSNY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/atr_OskU_Mc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/NrPTgKWjAG0.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/P4ieZ_AyyC4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/Mx8OwTyb0tM.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/iESeqeGLIyI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/W0zeLRCX-WE.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/PIoNthd-ZRw.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/hVJ0jF8iFU4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/L6rjhvVbSNY.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/atr_OskU_Mc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/NrPTgKWjAG0.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/P4ieZ_AyyC4.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/Mx8OwTyb0tM.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/iESeqeGLIyI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></div>
+    <div class="wall-row rev" style="--t:130s"><img src="/rost/videoer/Mx8OwTyb0tM.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/iESeqeGLIyI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/8bqEClNXbOo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/xA-lXC5KFQI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/UdAL1EZA1SU.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/1dPCVdnRv8k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/w29QEJ01gOc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/7L2vbgTJPmo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/83KmMwTbbzQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/Mx8OwTyb0tM.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/iESeqeGLIyI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/8bqEClNXbOo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/xA-lXC5KFQI.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/UdAL1EZA1SU.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/1dPCVdnRv8k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/w29QEJ01gOc.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/7L2vbgTJPmo.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><img src="/rost/videoer/83KmMwTbbzQ.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="origin-shade"></div>
+  <div class="origin-inner">
+    <span class="q-mark" aria-hidden="true">“</span>
+    <p class="origin-q" data-split>We worked full time with Oskar Westerlin and GUTTA for 3 years, and since February <span class="hl">we have gone all in on RØST.</span></p>
+    <div class="origin-by">The team behind RØST</div>
   </div>
 </section>
 
@@ -610,6 +608,27 @@ img,video{max-width:100%;display:block}
       if (nyest) sett('dato', new Date(nyest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     })
     .catch(() => {});
+
+  // Sitatet under hero: hvert ord får sin egen forsinkelse, og stripen animeres når den kommer på skjermen
+  document.querySelectorAll('[data-split]').forEach(el => {
+    let i = 0;
+    const del = (node) => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t; frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) del(n);
+      });
+    };
+    del(el);
+  });
+  const bak = document.querySelector('.origin');
+  if (bak) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { bak.classList.add('visible'); o.disconnect(); } }, { threshold: 0.35 }).observe(bak);
 
   // Innholdet glir inn når det kommer på skjermen
   const obs = new IntersectionObserver(entries => {
