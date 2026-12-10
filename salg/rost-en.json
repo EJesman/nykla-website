@@ -417,8 +417,33 @@
       1
     ],
     [
-      "<strong>Vi er tre produsenter som står bak RØST</strong><span class=\"b\">.</span> <span class=\"muted\">Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har det siste året satset selv med Nykla.</span>",
-      "<strong>We are the three producers behind RØST</strong><span class=\"b\">.</span> <span class=\"muted\">We worked full time with Oskar Westerlin and GUTTA for 3 years, and this past year we've gone out on our own with Nykla.</span>",
+      "<strong>Vi er tre produsenter som står bak RØST</strong><span class=\"b\">.</span> Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har fra februar satset selv på RØST.",
+      "<strong>We are the three producers behind RØST</strong><span class=\"b\">.</span> We worked full time with Oskar Westerlin and GUTTA for 3 years, and since February we have gone all in on RØST.",
+      1
+    ],
+    [
+      "<span class=\"tl-k\">Før</span>",
+      "<span class=\"tl-k\">Before</span>",
+      1
+    ],
+    [
+      "<div class=\"tl-big\">3 år</div>",
+      "<div class=\"tl-big\">3 years</div>",
+      1
+    ],
+    [
+      "<div class=\"tl-txt\">fast med Oskar Westerlin og GUTTA</div>",
+      "<div class=\"tl-txt\">full time with Oskar Westerlin and GUTTA</div>",
+      1
+    ],
+    [
+      "<span class=\"tl-k\">Fra februar</span>",
+      "<span class=\"tl-k\">From February</span>",
+      1
+    ],
+    [
+      "<div class=\"tl-txt\">Vår egen kanal</div>",
+      "<div class=\"tl-txt\">Our own channel</div>",
       1
     ],
     [

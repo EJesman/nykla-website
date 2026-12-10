@@ -221,12 +221,34 @@ img,video{max-width:100%;display:block}
 .rule-list .ix{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--blue);font-weight:700;padding-top:0.35rem}
 .rule-list strong{color:var(--ink);font-weight:500}
 
-/* ─── HVEM ─── */
-.who{padding:5.5rem 0}
-.statement{font-weight:300;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.25;letter-spacing:-0.01em;max-width:30ch}
-.statement strong{font-weight:500}
-.statement .muted{color:#9a9eb0}
-.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:var(--blue)}
+/* ─── BAK RØST (svart stripe rett under hero) ─── */
+.origin{background:var(--ink);color:#fff;padding:5rem 0;position:relative;overflow:hidden}
+.origin::before{
+  /* de samme ringene som i hero, nå i blått på svart */
+  content:'';position:absolute;left:-22vw;top:50%;width:60vw;height:60vw;transform:translateY(-50%);
+  border-radius:50%;pointer-events:none;
+  background:repeating-radial-gradient(circle,transparent 0 46px,rgba(0,26,223,0.28) 46px 48px);
+}
+.origin-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.origin .label{color:rgba(255,255,255,0.6)}
+.origin .label::before{background:var(--blue)}
+.origin-txt{font-weight:300;font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.25;letter-spacing:-0.01em;max-width:30ch;color:rgba(255,255,255,0.72)}
+.origin-txt strong{color:#fff;font-weight:500}
+.who-link{display:inline-flex;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;border-bottom:2px solid var(--blue);padding-bottom:0.3rem;color:#fff}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tl-card{position:relative;border:1.5px solid var(--line-dark);border-radius:22px;padding:1.6rem 1.5rem 1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.tl-card.now{background:var(--blue);border-color:var(--blue);box-shadow:0 30px 60px -28px rgba(0,26,223,0.9)}
+.tl-card.now::before{
+  content:'→';position:absolute;left:-1.55rem;top:50%;transform:translateY(-50%);
+  width:2.1rem;height:2.1rem;border-radius:50%;background:#fff;color:var(--blue);
+  display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 6px var(--ink);
+}
+.tl-k{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.65);font-weight:700}
+.tl-card.now .tl-k{color:rgba(255,255,255,0.85)}
+.tl-big{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.4rem,6vw,5.2rem);line-height:0.9;letter-spacing:0.01em;margin-top:1.4rem}
+.tl-logo{height:clamp(46px,5.4vw,66px);width:auto;margin-top:1.6rem}
+.tl-txt{font-size:1rem;line-height:1.45;color:rgba(255,255,255,0.75);margin-top:0.9rem}
+.tl-card.now .tl-txt{color:rgba(255,255,255,0.9)}
 
 /* ─── KONTAKT ─── */
 .contact{background:var(--blue);color:#fff;padding:5.5rem 0}
@@ -269,7 +291,10 @@ img,video{max-width:100%;display:block}
   .hero-grid{grid-template-columns:1fr;gap:2.6rem}
   .hero::after{width:150vw;height:150vw;right:-80vw}
   .hero-sub{font-size:1.08rem}
-  .stats,.aud,.yt,.shorts,.collab,.rules,.who,.contact{padding:3.8rem 0}
+  .stats,.aud,.yt,.shorts,.collab,.rules,.origin,.contact{padding:3.8rem 0}
+  .origin-grid{grid-template-columns:1fr;gap:2.6rem}
+  .origin::before{width:150vw;height:150vw;left:-90vw}
+  .tl-card{min-height:190px;padding:1.3rem 1.1rem}
   .stat-grid{grid-template-columns:1fr 1fr;gap:0.7rem}
   .stat{min-height:150px;padding:1.2rem 1.1rem}
   .stat-num{margin-top:1.1rem}
@@ -329,6 +354,32 @@ img,video{max-width:100%;display:block}
       </div>
       <figcaption>En varm episode: «Eldre svarer om dating, døden og anger». Skru på lyden i videoen.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="origin">
+  <div class="wrap origin-grid">
+    <div>
+      <div class="label reveal">Bak RØST</div>
+      <p class="origin-txt reveal"><strong>Vi er tre produsenter som står bak RØST</strong><span class="b">.</span> Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har fra februar satset selv på RØST.</p>
+      <a class="who-link reveal" href="/" data-cta="nykla">Mer om Nykla →</a>
+    </div>
+    <div class="tl reveal">
+      <div class="tl-card">
+        <span class="tl-k">Før</span>
+        <div>
+          <div class="tl-big">3 år</div>
+          <div class="tl-txt">fast med Oskar Westerlin og GUTTA</div>
+        </div>
+      </div>
+      <div class="tl-card now">
+        <span class="tl-k">Fra februar</span>
+        <div>
+          <img class="tl-logo" src="/rost/logo-hvit.png" alt="RØST" width="640" height="339">
+          <div class="tl-txt">Vår egen kanal</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -504,14 +555,6 @@ img,video{max-width:100%;display:block}
       <li><span class="ix">04</span><span><strong>All reklame merkes tydelig,</strong> i videoen og med plattformenes egen merking.</span></li>
       <li><span class="ix">05</span><span><strong>Vi booster ikke innhold med betalte annonser.</strong></span></li>
     </ul>
-  </div>
-</section>
-
-<section class="who">
-  <div class="wrap">
-    <div class="label reveal">Bak RØST</div>
-    <p class="statement reveal"><strong>Vi er tre produsenter som står bak RØST</strong><span class="b">.</span> <span class="muted">Vi har jobbet 3 år fast med Oskar Westerlin og GUTTA, men har det siste året satset selv med Nykla.</span></p>
-    <a class="who-link reveal" href="/" data-cta="nykla">Mer om Nykla →</a>
   </div>
 </section>
 
