@@ -37,8 +37,8 @@
       1
     ],
     [
-      "Etter en video fra RØST skal seerne ha lært noe, eller kjent på en følelse. Lærerike minutter, i stedet for bortkastede.<br>Siden starten i februar har filmene våre fått over <strong data-tall=\"totalt\">8,2 millioner</strong> visninger på YouTube, TikTok, Instagram og Facebook.",
-      "After a RØST video, viewers should have learned something, or felt something. Minutes well spent, instead of wasted.<br>Since launching in February, our films have passed <strong data-tall=\"totalt\">8.2 million</strong> views on YouTube, TikTok, Instagram and Facebook.",
+      "Etter en video fra RØST skal seerne ha lært noe, eller kjent på en følelse. Lærerike minutter, i stedet for bortkastede.<span class=\"gap\"></span>Siden starten i februar har filmene våre fått over <strong data-tall=\"totalt\">8,2 millioner</strong> visninger på YouTube, TikTok, Instagram og Facebook.",
+      "After a RØST video, viewers should have learned something, or felt something. Minutes well spent, instead of wasted.<span class=\"gap\"></span>Since launching in February, our films have passed <strong data-tall=\"totalt\">8.2 million</strong> views on YouTube, TikTok, Instagram and Facebook.",
       1
     ],
     [
@@ -57,8 +57,13 @@
       1
     ],
     [
-      "<figcaption>En varm episode: «Eldre svarer om dating, døden og anger». Skru på lyden i videoen.</figcaption>",
-      "<figcaption>A warm episode: “Elderly people answer questions about dating, death and regret” (in Norwegian). Turn on the sound in the video.</figcaption>",
+      "<span class=\"scribble-txt\">Eldre svarer om dating, døden og anger</span>",
+      "<span class=\"scribble-txt\">Elderly people on dating, death and regret</span>",
+      1
+    ],
+    [
+      "<figcaption>Skru på lyden i videospilleren.</figcaption>",
+      "<figcaption>Turn on the sound in the video player.</figcaption>",
       1
     ],
     [
