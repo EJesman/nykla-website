@@ -9,15 +9,19 @@
 // {
 //   "mva": 0.25,
 //   "mal": {
-//     "navn": "...", "filmer": 15, "prisPerFilm": 0, "grunnpris": 0, "binding": 6,
-//     "innspillingsdager": 2, "inkluderteDager": 2, "prisEkstraDag": 0,
-//     "inkludert": ["punkt", "punkt"]
+//     "filmer": 15, "prisPerFilm": 0, "filmTekst": "redigert for ...",
+//     "inkluderteDager": 1, "bindinger": [6, 12],
+//     "inkludert": ["punkt som alltid er med", "..."]
 //   },
+//   "rabatter": { "12": 0 },            rabatt i prosent per avtalelengde
 //   "tillegg": [
-//     { "id": "...", "navn": "...", "beskrivelse": "...", "pris": 0, "enhet": "mnd", "perDag": false }
-//   ],
-//   "engangs": [ { "navn": "...", "pris": 0, "aktiv": true } ]
+//     { "id": "...", "navn": "...", "beskrivelse": "...", "pris": 0,
+//       "enhet": "mnd" | "dag" | "innspillingsdag",
+//       "ekstraInnspilling": true,      bare for ekstra innspillingsdager
+//       "rabatt": true }                om rabatten for lang avtale gjelder dette tillegget
+//   ]
 // }
+// Rabatten gjelder alltid filmene, og de tilleggene som har "rabatt": true.
 
 const crypto = require('node:crypto');
 
