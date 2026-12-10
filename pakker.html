@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pakke-builder | Nykla</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF6200">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --white:#f5f2ed;
+  --orange:#FF6200;
+  --gray:#8a8580;
+  --line:#1c1c1c;
+  --line-light:#dedad3;
+  --card:#fbf9f6;
+}
+body{
+  background:var(--white);color:var(--black);
+  font-family:'DM Sans',sans-serif;font-weight:300;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+input,select,textarea{font-family:inherit;color:inherit}
+.grid>*,.col,.card,.punkt>*,.t-rad>*{min-width:0}
+.mono{font-family:'Space Mono',monospace}
+
+/* topp */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 2.5rem;border-bottom:1px solid var(--line-light);
+}
+.brand{display:flex;align-items:center;gap:0.9rem}
+.brand svg{height:24px;width:auto;fill:var(--black)}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);display:inline-block;margin-left:-4px}
+.brand .tag{
+  font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gray);border-left:1px solid var(--line-light);padding-left:0.9rem;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  border:1px solid var(--black);border-radius:999px;padding:0.55rem 1rem;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.pill:hover{background:var(--orange);border-color:var(--orange)}
+.pill.ghost{border-color:var(--line-light);color:var(--gray)}
+.pill.ghost:hover{color:var(--black);border-color:var(--orange)}
+
+/* innlogging */
+.login{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem}
+.login-box{width:100%;max-width:420px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:1.2rem;
+}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--orange)}
+.big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,5.5rem);line-height:0.92;margin-bottom:1.2rem}
+.big .o{color:var(--orange)}
+.login p{font-size:1rem;line-height:1.6;opacity:0.75;margin-bottom:2rem}
+.login form{display:flex;gap:0.6rem}
+.login input{
+  flex:1;font-size:1rem;padding:0.9rem 1rem;border:1px solid var(--black);background:transparent;border-radius:0;
+}
+.login input:focus{outline:2px solid var(--orange);outline-offset:-1px}
+.btn{
+  font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;
+  background:var(--black);color:var(--white);padding:0.9rem 1.3rem;transition:background .2s,color .2s;
+}
+.btn:hover{background:var(--orange);color:var(--black)}
+.btn.orange{background:var(--orange);color:var(--black)}
+.btn.orange:hover{background:var(--white)}
+.btn[disabled]{opacity:0.5;cursor:wait}
+.feil{margin-top:1rem;font-size:0.9rem;color:#c43c00;min-height:1.4em}
+
+/* builder */
+.app{display:none;flex:1;width:100%;max-width:1400px;margin:0 auto;padding:2.5rem 2.5rem 5rem}
+.app.vis{display:block}
+.app-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.2rem}
+.app-head h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,6vw,4.4rem);line-height:0.95}
+.app-head h1 .o{color:var(--orange)}
+.kunde{
+  font-size:1.05rem;padding:0.7rem 0;border:none;border-bottom:1px solid var(--black);
+  background:transparent;min-width:260px;
+}
+.kunde:focus{outline:none;border-color:var(--orange)}
+.head-actions{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:2rem;align-items:start}
+.col{display:flex;flex-direction:column;gap:1.2rem}
+
+.card{background:var(--card);border:1px solid var(--line-light);padding:1.6rem 1.6rem 1.4rem}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.2rem}
+.card-h h2{display:flex;align-items:baseline;gap:0.8rem;font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.01em;font-weight:400}
+.card-h h2 .ix{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--orange);letter-spacing:0.1em}
+.sum{font-family:'Space Mono',monospace;font-size:0.8rem;white-space:nowrap}
+.hint{font-size:0.85rem;color:var(--gray);line-height:1.5;margin-top:0.9rem}
+
+.felt-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.felt label,.lbl{
+  display:block;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:0.45rem;
+}
+.num{
+  width:100%;font-size:1rem;padding:0.6rem 0.7rem;border:1px solid var(--line-light);background:#fff;border-radius:0;
+  -moz-appearance:textfield;
+}
+.num::-webkit-outer-spin-button,.num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent}
+.kr-felt{position:relative}
+.kr-felt .num{padding-right:2.4rem}
+.kr-felt::after{content:'kr';position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);font-size:0.8rem;color:var(--gray)}
+
+.stepper{display:flex;align-items:stretch;border:1px solid var(--line-light);background:#fff}
+.stepper button{width:2.6rem;font-size:1.1rem;color:var(--gray);transition:color .15s,background .15s}
+.stepper button:hover{color:var(--black);background:var(--white)}
+.stepper .num{border:none;text-align:center;padding-left:0;padding-right:0}
+
+/* bryter */
+.bryter{position:relative;display:inline-block;width:38px;height:22px;flex:none}
+.bryter input{opacity:0;width:0;height:0;position:absolute}
+.bryter span{position:absolute;inset:0;border-radius:999px;background:var(--line-light);transition:background .2s;cursor:pointer}
+.bryter span::before{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.bryter input:checked+span{background:var(--orange)}
+.bryter input:checked+span::before{transform:translateX(16px)}
+.bryter input:focus-visible+span{outline:2px solid var(--black);outline-offset:2px}
+
+/* lister */
+.liste{display:flex;flex-direction:column}
+.punkt{display:flex;align-items:center;gap:0.7rem;padding:0.45rem 0;border-bottom:1px solid var(--line-light)}
+.punkt:last-child{border-bottom:none}
+.punkt input[type=text],.punkt textarea{flex:1;min-width:0;font-size:0.95rem;line-height:1.45;border:none;background:transparent;padding:0.35rem 0;resize:none;overflow:hidden}
+.punkt input[type=text]:focus,.punkt textarea:focus{outline:none;box-shadow:0 1px 0 var(--orange)}
+.punkt.av input[type=text],.punkt.av textarea{color:var(--gray);text-decoration:line-through}
+.fjern{color:var(--gray);font-size:1.1rem;line-height:1;padding:0.2rem 0.4rem}
+.fjern:hover{color:#c43c00}
+.legg-til{
+  margin-top:0.9rem;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--black);border-bottom:1px solid var(--orange);padding-bottom:2px;
+}
+.legg-til:hover{color:var(--orange)}
+
+.tillegg{display:flex;flex-direction:column;gap:0}
+.t-rad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--line-light)}
+.t-rad:first-child{padding-top:0.2rem}
+.t-rad:last-child{border-bottom:none;padding-bottom:0}
+.t-navn{font-weight:500;font-size:1rem;margin-bottom:0.2rem}
+.t-besk{font-size:0.85rem;color:var(--gray);line-height:1.45}
+.t-felt{display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap}
+.t-felt .felt{width:150px}
+.t-rad.av .t-felt{display:none}
+.t-sum{font-family:'Space Mono',monospace;font-size:0.8rem;white-space:nowrap;padding-top:0.2rem}
+.t-rad.av .t-sum{color:var(--gray)}
+
+.egen{display:grid;grid-template-columns:minmax(0,1fr) 90px 130px 120px auto;gap:0.6rem;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--line-light)}
+.egen input[type=text]{font-size:0.95rem;padding:0.6rem 0.7rem;border:1px solid var(--line-light);background:#fff}
+.egen input[type=text]:focus{outline:2px solid var(--orange);outline-offset:-1px}
+.egen select{font-size:0.85rem;padding:0.6rem 0.4rem;border:1px solid var(--line-light);background:#fff}
+.egen-head{display:grid;grid-template-columns:minmax(0,1fr) 90px 130px 120px 2rem;gap:0.6rem}
+.egen-head span{font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray)}
+
+.avkrysning{display:flex;align-items:center;gap:0.7rem;font-size:0.95rem;margin-top:1.1rem}
+
+/* sammendrag */
+.summary{position:sticky;top:1.5rem;background:var(--black);color:var(--white);padding:2rem 1.8rem 1.8rem}
+.s-lbl{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:#a29d97}
+.s-kunde{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:var(--orange);margin-bottom:1.4rem;min-height:1em;word-break:break-word}
+.s-pris{font-family:'Bebas Neue',sans-serif;font-size:4.6rem;line-height:0.9;margin:0.4rem 0 0.5rem;letter-spacing:0.01em}
+.s-mva{font-size:0.85rem;color:#a29d97;margin-bottom:1.6rem}
+.s-linjer{border-top:1px solid #2a2a2a;padding-top:1rem;display:flex;flex-direction:column;gap:0.55rem}
+.s-linje{display:flex;justify-content:space-between;gap:1rem;font-size:0.88rem}
+.s-linje span:first-child{color:#cfcac3}
+.s-linje span:last-child{font-family:'Space Mono',monospace;font-size:0.78rem;white-space:nowrap}
+.s-linje.rabatt span:last-child{color:var(--orange)}
+.s-blokk{border-top:1px solid #2a2a2a;margin-top:1rem;padding-top:1rem;display:flex;flex-direction:column;gap:0.55rem}
+.s-linje.stor span{color:var(--white)!important}
+.s-linje.stor span:last-child{font-size:0.95rem;color:var(--orange)!important}
+.s-knapper{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.6rem}
+.s-knapper .btn{width:100%;text-align:center}
+.s-knapper .btn.lys{background:transparent;border:1px solid #3a3a3a;color:var(--white)}
+.s-knapper .btn.lys:hover{border-color:var(--orange);background:transparent;color:var(--orange)}
+
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);opacity:0;pointer-events:none;
+  background:var(--orange);color:var(--black);font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.8rem 1.2rem;transition:opacity .25s,transform .25s;z-index:20;
+}
+.toast.vis{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:640px){
+  .topbar{padding:1.1rem 1.2rem}
+  .brand .tag{display:none}
+  .app{padding:1.6rem 1.2rem 4rem}
+  .card{padding:1.2rem}
+  .egen,.egen-head{grid-template-columns:1fr 1fr}
+  .egen-head{display:none}
+  .egen input[type=text]{grid-column:1/-1}
+  .login form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="brand" aria-label="Til forsiden">
+    <svg viewBox="200 300 1560 420" aria-hidden="true">
+      <path d="M222.46,696.7v-380.88h113.18l103.38,341.7h8.71v-341.7h58.22v380.88h-113.18l-103.38-342.25h-8.71v342.25h-58.22Z"/>
+      <path d="M655.57,696.7v-138.21l-132.22-242.68h66.38l91.41,172.49h8.16l91.41-172.49h66.38l-132.22,242.68v138.21h-59.31Z"/>
+      <path d="M864.5,696.7v-380.88h58.76v158.34h8.71l142.01-158.34h76.72l-171.94,187.72,177.93,193.16h-78.9l-145.82-161.6h-8.71v161.6h-58.76Z"/>
+      <path d="M1172.47,696.7v-380.88h58.76v327.56h183.37v53.32h-242.13Z"/>
+      <path d="M1411.88,696.7l108.82-380.88h103.38l108.28,380.88h-60.4l-25.03-89.78h-149.09l-25.03,89.78h-60.94ZM1512.54,552.51h119.71l-55.5-200.23h-8.71l-55.5,200.23Z"/>
+    </svg>
+    <span class="dot"></span>
+    <span class="tag">Pakke-builder · internt</span>
+  </a>
+  <button class="pill ghost" id="loggUt" hidden>Logg ut</button>
+</header>
+
+<!-- innlogging -->
+<main class="login" id="login">
+  <div class="login-box">
+    <div class="eyebrow">Internt verktøy</div>
+    <div class="big">Pakke<span class="o">-</span><br>builder</div>
+    <p>Sett sammen en pakke, juster pris per film og legg til eller fjern det kunden trenger. Prisen regnes ut mens du jobber.</p>
+    <form id="loginSkjema" autocomplete="on">
+      <input type="password" id="passord" name="password" placeholder="Passord" aria-label="Passord" autocomplete="current-password" required>
+      <button class="btn" type="submit" id="loginKnapp">Lås opp</button>
+    </form>
+    <div class="feil" id="loginFeil" role="alert"></div>
+  </div>
+</main>
+
+<!-- builder -->
+<main class="app" id="app">
+  <div class="app-head">
+    <div>
+      <div class="eyebrow">Ny pakke</div>
+      <h1>Sett sammen <span class="o">pakken</span></h1>
+    </div>
+    <div class="head-actions">
+      <input class="kunde" id="kunde" type="text" placeholder="Kunde eller navn på tilbudet" aria-label="Kunde">
+      <button class="pill ghost" id="nullstill" title="Tilbake til utgangspunktet">Tilbakestill</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col" id="bygger"></div>
+    <aside class="summary" id="sammendrag" aria-live="polite"></aside>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const nf = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 });
+  const kr = (n) => nf.format(Math.round(n || 0)) + ' kr';
+  const tall = (v) => { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+  const heltall = (v) => Math.max(0, Math.round(tall(v)));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const NOKKEL = 'nykla-pakker-passord';
+
+  let priser = null;
+  let s = null;
+
+  /* ---------- tilstand ---------- */
+  function fraMal() {
+    const m = priser.mal;
+    return {
+      kunde: '', filmTekst: m.filmTekst || 'redigert for TikTok og Instagram',
+      filmer: m.filmer, prisPerFilm: m.prisPerFilm,
+      grunnAktiv: true, grunnpris: m.grunnpris,
+      inkludert: m.inkludert.map((t) => ({ tekst: t, aktiv: true })),
+      dager: m.innspillingsdager, inklDager: m.inkluderteDager, prisEkstraDag: m.prisEkstraDag,
+      tillegg: priser.tillegg.map((t) => ({ ...t, aktiv: false, antall: t.perDag ? m.innspillingsdager : 1 })),
+      egne: [],
+      engangs: (priser.engangs || []).map((e) => ({ navn: e.navn, pris: e.pris, aktiv: e.aktiv !== false })),
+      binding: m.binding, rabatt: 0, rundAv: false,
+    };
+  }
+
+  function regn() {
+    const filmSum = s.filmer * s.prisPerFilm;
+    const grunn = s.grunnAktiv ? s.grunnpris : 0;
+    const ekstraDager = Math.max(0, s.dager - (s.grunnAktiv ? s.inklDager : 0));
+    const dagSum = ekstraDager * s.prisEkstraDag;
+    const tillegg = s.tillegg.filter((t) => t.aktiv).map((t) => ({ ...t, sum: t.pris * (t.perDag ? t.antall : 1) }));
+    const egneMnd = s.egne.filter((e) => e.type === 'mnd' && (e.navn.trim() !== '' || e.pris > 0));
+    const egneEng = s.egne.filter((e) => e.type === 'engang' && (e.navn.trim() !== '' || e.pris > 0));
+    const sumEgneMnd = egneMnd.reduce((a, e) => a + e.antall * e.pris, 0);
+    const sumTillegg = tillegg.reduce((a, t) => a + t.sum, 0);
+    const brutto = filmSum + grunn + dagSum + sumTillegg + sumEgneMnd;
+    const rabattKr = Math.round(brutto * Math.min(s.rabatt, 100) / 100);
+    let mnd = brutto - rabattKr;
+    if (s.rundAv) mnd = Math.round(mnd / 1000) * 1000;
+    const engangsListe = s.engangs.filter((e) => e.aktiv).concat(egneEng.map((e) => ({ navn: e.navn || 'Engangskostnad', pris: e.antall * e.pris })));
+    const engangsSum = engangsListe.reduce((a, e) => a + e.pris, 0);
+    return {
+      filmSum, grunn, ekstraDager, dagSum, tillegg, egneMnd, egneEng, brutto, rabattKr, mnd,
+      engangsListe, engangsSum,
+      perFilm: s.filmer > 0 ? mnd / s.filmer : 0,
+      avtale: mnd * s.binding + engangsSum,
+      mva: priser.mva ?? 0.25,
+    };
+  }
+
+  /* ---------- lagring i adressen ---------- */
+  function tilHash() {
+    const json = JSON.stringify(s);
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    history.replaceState(null, '', '#p=' + b64);
+  }
+  function fraHash() {
+    const m = location.hash.match(/^#p=([\w-]+)/);
+    if (!m) return null;
+    try {
+      const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      return data && typeof data === 'object' && 'filmer' in data ? rens({ ...fraMal(), ...data }) : null;
+    } catch { return null; }
+  }
+
+  // Lenker kan komme utenfra, så alt fra adressen tvinges til riktig type før det tegnes.
+  function rens(d) {
+    const N = (v) => tall(v), H = (v) => heltall(v), T = (v) => String(v ?? '').slice(0, 300), B = (v) => !!v;
+    const L = (v) => (Array.isArray(v) ? v.slice(0, 50) : []);
+    return {
+      kunde: T(d.kunde), filmTekst: T(d.filmTekst),
+      filmer: H(d.filmer), prisPerFilm: N(d.prisPerFilm),
+      grunnAktiv: B(d.grunnAktiv), grunnpris: N(d.grunnpris),
+      inkludert: L(d.inkludert).map((p) => ({ tekst: T(p.tekst), aktiv: B(p.aktiv) })),
+      dager: H(d.dager), inklDager: H(d.inklDager), prisEkstraDag: N(d.prisEkstraDag),
+      tillegg: L(d.tillegg).map((t) => ({ id: T(t.id), navn: T(t.navn), beskrivelse: T(t.beskrivelse), pris: N(t.pris), enhet: T(t.enhet), perDag: B(t.perDag), aktiv: B(t.aktiv), antall: H(t.antall) })),
+      egne: L(d.egne).map((e) => ({ navn: T(e.navn), antall: H(e.antall), pris: N(e.pris), type: e.type === 'engang' ? 'engang' : 'mnd' })),
+      engangs: L(d.engangs).map((e) => ({ navn: T(e.navn), pris: N(e.pris), aktiv: B(e.aktiv) })),
+      binding: Math.max(1, H(d.binding)), rabatt: Math.min(100, N(d.rabatt)), rundAv: B(d.rundAv),
+    };
+  }
+
+  /* ---------- tegning ---------- */
+  const stepper = (bind, verdi, min = 0) => `
+    <div class="stepper">
+      <button type="button" data-steg="${bind}" data-d="-1" aria-label="Færre">−</button>
+      <input class="num" type="number" inputmode="numeric" min="${min}" data-bind="${bind}" value="${verdi}">
+      <button type="button" data-steg="${bind}" data-d="1" aria-label="Flere">+</button>
+    </div>`;
+  const krFelt = (attrs, verdi) => `<div class="kr-felt"><input class="num" type="number" inputmode="numeric" min="0" step="100" ${attrs} value="${verdi}"></div>`;
+
+  function tegn() {
+    $('#kunde').value = s.kunde;
+    $('#bygger').innerHTML = `
+      <section class="card">
+        <div class="card-h"><h2><span class="ix">01</span>Filmer</h2><span class="sum" data-sum="film"></span></div>
+        <div class="felt-rad">
+          <div class="felt"><label>Antall filmer per måned</label>${stepper('filmer', s.filmer)}</div>
+          <div class="felt"><label>Pris per film</label>${krFelt('data-bind="prisPerFilm"', s.prisPerFilm)}</div>
+        </div>
+        <div class="felt" style="margin-top:1rem"><label>Beskrivelse i tilbudet</label>
+          <input class="num" type="text" data-tekst="filmTekst" value="${esc(s.filmTekst)}" placeholder="redigert for TikTok og Instagram"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <h2><span class="ix">02</span>Grunnpakke</h2>
+          <div style="display:flex;align-items:center;gap:0.9rem"><span class="sum" data-sum="grunn"></span>
+            <label class="bryter" title="Ta med grunnpakken"><input type="checkbox" data-bind="grunnAktiv" ${s.grunnAktiv ? 'checked' : ''}><span></span></label></div>
+        </div>
+        <div class="felt-rad" style="margin-bottom:1.2rem">
+          <div class="felt"><label>Pris per måned</label>${krFelt('data-bind="grunnpris"', s.grunnpris)}</div>
+        </div>
+        <span class="lbl">Dette er med</span>
+        <div class="liste">
+          ${s.inkludert.map((p, i) => `
+            <div class="punkt ${p.aktiv ? '' : 'av'}">
+              <label class="bryter"><input type="checkbox" data-liste="inkludert" data-i="${i}" data-felt="aktiv" ${p.aktiv ? 'checked' : ''}><span></span></label>
+              <textarea rows="1" data-liste="inkludert" data-i="${i}" data-felt="tekst" aria-label="Punkt">${esc(p.tekst)}</textarea>
+              <button type="button" class="fjern" data-fjern="inkludert" data-i="${i}" aria-label="Fjern punkt">×</button>
+            </div>`).join('')}
+        </div>
+        <button type="button" class="legg-til" data-ny="inkludert">+ Legg til punkt</button>
+        <p class="hint">Antall innspillingsdager legges til automatisk i tilbudsteksten.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2><span class="ix">03</span>Innspilling</h2><span class="sum" data-sum="dager"></span></div>
+        <div class="felt-rad">
+          <div class="felt"><label>Innspillingsdager per måned</label>${stepper('dager', s.dager)}</div>
+          <div class="felt"><label>Inkludert i grunnpakken</label>${stepper('inklDager', s.inklDager)}</div>
+          <div class="felt"><label>Pris per ekstra dag</label>${krFelt('data-bind="prisEkstraDag"', s.prisEkstraDag)}</div>
+        </div>
+        <p class="hint" data-sum="dagerHint"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2><span class="ix">04</span>Tillegg</h2><span class="sum" data-sum="tillegg"></span></div>
+        <div class="tillegg">
+          ${s.tillegg.map((t, i) => `
+            <div class="t-rad ${t.aktiv ? '' : 'av'}">
+              <label class="bryter"><input type="checkbox" data-liste="tillegg" data-i="${i}" data-felt="aktiv" ${t.aktiv ? 'checked' : ''}><span></span></label>
+              <div>
+                <div class="t-navn">${esc(t.navn)}</div>
+                <div class="t-besk">${esc(t.beskrivelse || '')}</div>
+                <div class="t-felt">
+                  <div class="felt"><label>${t.perDag ? 'Pris per dag' : 'Pris per måned'}</label>${krFelt(`data-liste="tillegg" data-i="${i}" data-felt="pris"`, t.pris)}</div>
+                  ${t.perDag ? `<div class="felt"><label>Antall dager</label>
+                    <div class="stepper">
+                      <button type="button" data-steg-liste="tillegg" data-i="${i}" data-d="-1" aria-label="Færre">−</button>
+                      <input class="num" type="number" min="0" data-liste="tillegg" data-i="${i}" data-felt="antall" value="${t.antall}">
+                      <button type="button" data-steg-liste="tillegg" data-i="${i}" data-d="1" aria-label="Flere">+</button>
+                    </div></div>` : ''}
+                </div>
+              </div>
+              <span class="t-sum" data-sum="t${i}"></span>
+            </div>`).join('')}
+        </div>
+        ${s.egne.length ? `
+          <div style="margin-top:1.4rem">
+            <span class="lbl">Egne linjer</span>
+            <div class="egen-head"><span>Hva</span><span>Antall</span><span>Pris</span><span>Type</span><span></span></div>
+            ${s.egne.map((e, i) => `
+              <div class="egen">
+                <input type="text" placeholder="F.eks. YouTube-oppstart" data-liste="egne" data-i="${i}" data-felt="navn" value="${esc(e.navn)}" aria-label="Hva">
+                <input class="num" type="number" min="0" data-liste="egne" data-i="${i}" data-felt="antall" value="${e.antall}" aria-label="Antall">
+                ${krFelt(`data-liste="egne" data-i="${i}" data-felt="pris" aria-label="Pris"`, e.pris)}
+                <select data-liste="egne" data-i="${i}" data-felt="type" aria-label="Type">
+                  <option value="mnd" ${e.type === 'mnd' ? 'selected' : ''}>Per måned</option>
+                  <option value="engang" ${e.type === 'engang' ? 'selected' : ''}>Engangs</option>
+                </select>
+                <button type="button" class="fjern" data-fjern="egne" data-i="${i}" aria-label="Fjern linje">×</button>
+              </div>`).join('')}
+          </div>` : ''}
+        <button type="button" class="legg-til" data-ny="egne">+ Legg til egen linje</button>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2><span class="ix">05</span>Engangs</h2><span class="sum" data-sum="engangs"></span></div>
+        <div class="liste">
+          ${s.engangs.map((e, i) => `
+            <div class="punkt ${e.aktiv ? '' : 'av'}">
+              <label class="bryter"><input type="checkbox" data-liste="engangs" data-i="${i}" data-felt="aktiv" ${e.aktiv ? 'checked' : ''}><span></span></label>
+              <input type="text" data-liste="engangs" data-i="${i}" data-felt="navn" value="${esc(e.navn)}" aria-label="Navn">
+              <div style="width:140px">${krFelt(`data-liste="engangs" data-i="${i}" data-felt="pris" aria-label="Pris"`, e.pris)}</div>
+              <button type="button" class="fjern" data-fjern="engangs" data-i="${i}" aria-label="Fjern">×</button>
+            </div>`).join('')}
+        </div>
+        <button type="button" class="legg-til" data-ny="engangs">+ Legg til engangskostnad</button>
+        <p class="hint">Pris 0 vises som inkludert.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2><span class="ix">06</span>Avtale</h2></div>
+        <div class="felt-rad">
+          <div class="felt"><label>Avtaleperiode (måneder)</label>${stepper('binding', s.binding, 1)}</div>
+          <div class="felt"><label>Rabatt i prosent</label><input class="num" type="number" min="0" max="100" step="1" data-bind="rabatt" value="${s.rabatt}"></div>
+        </div>
+        <label class="avkrysning"><span class="bryter"><input type="checkbox" data-bind="rundAv" ${s.rundAv ? 'checked' : ''}><span></span></span>Rund av månedsprisen til nærmeste 1 000 kr</label>
+      </section>
+    `;
+    document.querySelectorAll('.punkt textarea').forEach(tilpassHoyde);
+    oppdater();
+  }
+
+  function tilpassHoyde(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+  window.addEventListener('resize', () => document.querySelectorAll('.punkt textarea').forEach(tilpassHoyde));
+
+  function oppdater() {
+    const r = regn();
+    const sett = (k, v) => { const el = document.querySelector(`[data-sum="${k}"]`); if (el) el.textContent = v; };
+    sett('film', kr(r.filmSum));
+    sett('grunn', s.grunnAktiv ? kr(r.grunn) : 'Ikke med');
+    sett('dager', r.dagSum ? kr(r.dagSum) : 'Inkludert');
+    sett('dagerHint', r.ekstraDager
+      ? `${r.ekstraDager} ekstra ${r.ekstraDager === 1 ? 'dag' : 'dager'} à ${kr(s.prisEkstraDag)} kommer i tillegg.`
+      : 'Alle innspillingsdagene er dekket av grunnpakken.');
+    sett('tillegg', kr(r.tillegg.reduce((a, t) => a + t.sum, 0) + r.egneMnd.reduce((a, e) => a + e.antall * e.pris, 0)));
+    s.tillegg.forEach((t, i) => sett('t' + i, t.aktiv ? kr(t.pris * (t.perDag ? t.antall : 1)) : 'Av'));
+    sett('engangs', kr(r.engangsSum));
+    document.querySelectorAll('.punkt, .t-rad').forEach((el) => {
+      const cb = el.querySelector('input[type=checkbox]');
+      if (cb) el.classList.toggle('av', !cb.checked);
+    });
+
+    const linjer = [];
+    linjer.push([`${s.filmer} filmer à ${kr(s.prisPerFilm)}`, kr(r.filmSum)]);
+    if (s.grunnAktiv) linjer.push(['Grunnpakke', kr(r.grunn)]);
+    if (r.ekstraDager) linjer.push([`${r.ekstraDager} ekstra innspillingsdag${r.ekstraDager === 1 ? '' : 'er'}`, kr(r.dagSum)]);
+    r.tillegg.forEach((t) => linjer.push([t.perDag ? `${t.navn}, ${t.antall} dag${t.antall === 1 ? '' : 'er'}` : t.navn, kr(t.sum)]));
+    r.egneMnd.forEach((e) => linjer.push([`${e.navn || 'Egen linje'}${e.antall !== 1 ? ' × ' + e.antall : ''}`, kr(e.antall * e.pris)]));
+
+    $('#sammendrag').innerHTML = `
+      <div class="s-lbl">Månedspris</div>
+      <div class="s-kunde">${esc(s.kunde)}</div>
+      <div class="s-pris">${kr(r.mnd)}</div>
+      <div class="s-mva">eks. mva · ${kr(r.mnd * (1 + r.mva))} inkl. mva</div>
+      <div class="s-linjer">
+        ${linjer.map(([a, b]) => `<div class="s-linje"><span>${esc(a)}</span><span>${b}</span></div>`).join('')}
+        ${r.rabattKr ? `<div class="s-linje rabatt"><span>Rabatt ${s.rabatt} %</span><span>− ${kr(r.rabattKr)}</span></div>` : ''}
+        ${s.rundAv && r.mnd !== r.brutto - r.rabattKr ? `<div class="s-linje"><span>Avrunding</span><span>${(r.mnd - (r.brutto - r.rabattKr)) > 0 ? '+ ' : '− '}${kr(Math.abs(r.mnd - (r.brutto - r.rabattKr)))}</span></div>` : ''}
+      </div>
+      <div class="s-blokk">
+        <div class="s-linje"><span>Snittpris per film</span><span>${kr(r.perFilm)}</span></div>
+        <div class="s-linje"><span>Avtaleperiode</span><span>${s.binding} mnd</span></div>
+        ${r.engangsListe.map((e) => `<div class="s-linje"><span>${esc(e.navn)}</span><span>${e.pris ? kr(e.pris) : 'Inkludert'}</span></div>`).join('')}
+        <div class="s-linje stor"><span>Samlet avtaleverdi</span><span>${kr(r.avtale)}</span></div>
+      </div>
+      <div class="s-knapper">
+        <button class="btn orange" type="button" id="kopierTekst">Kopier som tekst</button>
+        <button class="btn lys" type="button" id="kopierLenke">Kopier lenke til oppsettet</button>
+      </div>`;
+    tilHash();
+  }
+
+  /* ---------- tekst til tilbud ---------- */
+  function somTekst() {
+    const r = regn();
+    const ut = [];
+    if (s.kunde.trim()) ut.push(s.kunde.trim(), '');
+    ut.push(`${s.filmer} filmer i måneden${s.filmTekst.trim() ? ', ' + s.filmTekst.trim() : ''}`);
+    const inkl = [];
+    if (s.dager) inkl.push(`${s.dager} innspillingsdag${s.dager === 1 ? '' : 'er'} per måned`);
+    if (s.grunnAktiv) s.inkludert.filter((p) => p.aktiv && p.tekst.trim()).forEach((p) => inkl.push(p.tekst.trim()));
+    if (inkl.length) ut.push('', 'Inkludert:', ...inkl.map((t) => '• ' + t));
+    const till = r.tillegg.map((t) => t.perDag
+      ? `• ${t.navn}: ${t.antall} dag${t.antall === 1 ? '' : 'er'} à ${kr(t.pris)}`
+      : `• ${t.navn}: ${kr(t.pris)} per måned`);
+    r.egneMnd.forEach((e) => till.push(`• ${e.navn || 'Egen linje'}: ${e.antall !== 1 ? e.antall + ' à ' : ''}${kr(e.pris)} per måned`));
+    if (till.length) ut.push('', 'Tillegg:', ...till);
+    ut.push('', `Pris: ${kr(r.mnd)} per måned eks. mva`);
+    if (r.rabattKr) ut.push(`Rabatt på ${s.rabatt} % er trukket fra`);
+    ut.push(`Avtaleperiode: ${s.binding} måneder`);
+    if (r.engangsListe.length) ut.push(...r.engangsListe.map((e) => `${e.navn}: ${e.pris ? kr(e.pris) + ' eks. mva' : 'inkludert'}`));
+    ut.push(`Samlet avtaleverdi: ${kr(r.avtale)} eks. mva`);
+    return ut.join('\n');
+  }
+
+  async function kopier(tekst, melding) {
+    try { await navigator.clipboard.writeText(tekst); }
+    catch {
+      const t = document.createElement('textarea'); t.value = tekst; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    const el = $('#toast'); el.textContent = melding; el.classList.add('vis');
+    clearTimeout(kopier.t); kopier.t = setTimeout(() => el.classList.remove('vis'), 1800);
+  }
+
+  /* ---------- hendelser ---------- */
+  function settVerdi(el) {
+    const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.bind) {
+      const k = el.dataset.bind;
+      if (typeof s[k] === 'boolean') s[k] = !!v;
+      else s[k] = ['filmer', 'dager', 'inklDager', 'binding'].includes(k) ? heltall(v) : tall(v);
+      if (k === 'binding' && s.binding < 1) s.binding = 1;
+    } else if (el.dataset.liste) {
+      const rad = s[el.dataset.liste][+el.dataset.i];
+      const f = el.dataset.felt;
+      if (f === 'aktiv') {
+        rad.aktiv = !!v;
+        if (el.dataset.liste === 'tillegg' && rad.aktiv && rad.perDag && !rad.antall) rad.antall = s.dager || 1;
+      } else if (f === 'tekst' || f === 'navn' || f === 'type') rad[f] = v;
+      else rad[f] = f === 'antall' ? heltall(v) : tall(v);
+    }
+  }
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.id === 'kunde') { s.kunde = el.value; oppdater(); return; }
+    if (el.dataset.tekst) { s[el.dataset.tekst] = el.value; oppdater(); return; }
+    if (el.tagName === 'TEXTAREA') tilpassHoyde(el);
+    if (el.dataset.bind || el.dataset.liste) { settVerdi(el); oppdater(); }
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.type === 'checkbox' || el.tagName === 'SELECT') {
+      settVerdi(el);
+      if (el.dataset.liste === 'tillegg' || el.dataset.bind === 'grunnAktiv') tegn(); else oppdater();
+    } else if (el.dataset.bind || el.dataset.liste) {
+      settVerdi(el); el.value = el.dataset.felt === 'tekst' || el.dataset.felt === 'navn' ? el.value : (el.dataset.bind ? s[el.dataset.bind] : s[el.dataset.liste][+el.dataset.i][el.dataset.felt]);
+      oppdater();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.steg) {
+      const k = b.dataset.steg; const min = k === 'binding' ? 1 : 0;
+      s[k] = Math.max(min, (s[k] || 0) + +b.dataset.d);
+      const inp = document.querySelector(`input[data-bind="${k}"]`); if (inp) inp.value = s[k];
+      oppdater();
+    } else if (b.dataset.stegListe) {
+      const rad = s[b.dataset.stegListe][+b.dataset.i];
+      rad.antall = Math.max(0, (rad.antall || 0) + +b.dataset.d);
+      const inp = b.parentElement.querySelector('input'); if (inp) inp.value = rad.antall;
+      oppdater();
+    } else if (b.dataset.fjern) {
+      s[b.dataset.fjern].splice(+b.dataset.i, 1); tegn();
+    } else if (b.dataset.ny) {
+      const l = b.dataset.ny;
+      if (l === 'inkludert') s.inkludert.push({ tekst: '', aktiv: true });
+      if (l === 'egne') s.egne.push({ navn: '', antall: 1, pris: 0, type: 'mnd' });
+      if (l === 'engangs') s.engangs.push({ navn: '', pris: 0, aktiv: true });
+      tegn();
+      const felter = document.querySelectorAll(`input[type=text][data-liste="${l}"], textarea[data-liste="${l}"]`);
+      felter[felter.length - 1]?.focus();
+    } else if (b.id === 'kopierTekst') {
+      kopier(somTekst(), 'Teksten er kopiert');
+    } else if (b.id === 'kopierLenke') {
+      kopier(location.href, 'Lenken er kopiert');
+    } else if (b.id === 'nullstill') {
+      if (confirmNullstill()) { s = fraMal(); tegn(); }
+    } else if (b.id === 'loggUt') {
+      sessionStorage.removeItem(NOKKEL); priser = null; s = null;
+      history.replaceState(null, '', location.pathname);
+      $('#app').classList.remove('vis'); $('#login').style.display = ''; $('#loggUt').hidden = true;
+      $('#passord').value = ''; $('#passord').focus();
+    }
+  });
+
+  // Enkel bekreftelse uten nettleserens dialogboks: første klikk varsler, andre klikk nullstiller.
+  function confirmNullstill() {
+    const b = $('#nullstill');
+    if (b.dataset.klar) { delete b.dataset.klar; b.textContent = 'Tilbakestill'; return true; }
+    b.dataset.klar = '1'; b.textContent = 'Klikk igjen for å tilbakestille';
+    setTimeout(() => { delete b.dataset.klar; b.textContent = 'Tilbakestill'; }, 3000);
+    return false;
+  }
+
+  /* ---------- innlogging ---------- */
+  async function lasOpp(passord, stille) {
+    const knapp = $('#loginKnapp'); const feil = $('#loginFeil');
+    knapp.disabled = true; feil.textContent = '';
+    try {
+      const res = await fetch('/api/pakker', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passord }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        sessionStorage.removeItem(NOKKEL);
+        if (!stille) feil.textContent = data.feil || 'Noe gikk galt. Prøv igjen.';
+        return;
+      }
+      sessionStorage.setItem(NOKKEL, passord);
+      priser = data.priser;
+      s = fraHash() || fraMal();
+      $('#login').style.display = 'none'; $('#app').classList.add('vis'); $('#loggUt').hidden = false;
+      tegn();
+    } catch {
+      if (!stille) feil.textContent = 'Fikk ikke kontakt. Sjekk nettet og prøv igjen.';
+    } finally {
+      knapp.disabled = false;
+    }
+  }
+
+  $('#loginSkjema').addEventListener('submit', (e) => { e.preventDefault(); lasOpp($('#passord').value, false); });
+  const lagret = sessionStorage.getItem(NOKKEL);
+  if (lagret) lasOpp(lagret, true); else $('#passord').focus();
+})();
+</script>
+</body>
+</html>
