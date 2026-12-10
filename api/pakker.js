@@ -13,15 +13,15 @@
 //     "inkluderteDager": 1, "bindinger": [6, 12],
 //     "inkludert": ["punkt som alltid er med", "..."]
 //   },
-//   "rabatter": { "12": 0 },            rabatt i prosent per avtalelengde
 //   "tillegg": [
 //     { "id": "...", "navn": "...", "beskrivelse": "...", "pris": 0,
 //       "enhet": "mnd" | "dag" | "innspillingsdag",
 //       "ekstraInnspilling": true,      bare for ekstra innspillingsdager
-//       "rabatt": true }                om rabatten for lang avtale gjelder dette tillegget
+//       "rabatt": true }                om rabatten i den skjulte rabattboksen gjelder dette tillegget
 //   ]
 // }
-// Rabatten gjelder alltid filmene, og de tilleggene som har "rabatt": true.
+// Det finnes ingen fast rabatt. Rabattboksen på siden vises med tasten R, og rabatten
+// gjelder alltid filmene og de tilleggene som har "rabatt": true.
 
 const crypto = require('node:crypto');
 

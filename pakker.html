@@ -178,6 +178,8 @@ input,select{font-family:inherit;color:inherit}
 .s-linje.oransje span:last-child{color:var(--orange)}
 .s-linje.stor span:first-child{color:var(--white)}
 .s-linje.stor span:last-child{font-size:0.95rem;color:var(--orange)}
+.card.skjult{border:1px dashed var(--orange);background:#fff7f1}
+.card.skjult .card-h h2 .ix{color:var(--orange)}
 .s-spar{margin-top:1.2rem;background:var(--orange);color:var(--black);padding:0.8rem 1rem;font-size:0.9rem;line-height:1.4}
 .s-spar b{font-weight:500}
 .s-knapper{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.6rem}
@@ -271,13 +273,13 @@ input,select{font-family:inherit;color:inherit}
 
   let priser = null;
   let s = null;
+  let visRabatt = false; // skjult rabattboks, vises med tasten R
 
   /* ---------- oppsett fra serveren ---------- */
   const cfg = {
     get mal() { return priser.mal || {}; },
     get inklDager() { return heltall(this.mal.inkluderteDager ?? 1); },
     get bindinger() { return Array.isArray(this.mal.bindinger) && this.mal.bindinger.length ? this.mal.bindinger : [6, 12]; },
-    rabatt(b) { return tall((priser.rabatter || {})[b]); },
   };
 
   function fraMal() {
@@ -291,6 +293,7 @@ input,select{font-family:inherit;color:inherit}
       })),
       egne: [],
       binding: cfg.bindinger[0],
+      rabatt: 0,
     };
   }
 
@@ -314,7 +317,7 @@ input,select{font-family:inherit;color:inherit}
     const egneEng = s.egne.filter((e) => e.type === 'engang' && (e.navn.trim() || e.pris > 0));
     const filmSum = s.filmer * s.prisPerFilm;
     const brutto = filmSum + aktive.reduce((a, t) => a + t.sum, 0) + egneMnd.reduce((a, e) => a + e.antall * e.pris, 0);
-    const pst = cfg.rabatt(s.binding);
+    const pst = Math.min(100, s.rabatt || 0);
     const grunnlag = filmSum + aktive.filter((t) => t.rabatt).reduce((a, t) => a + t.sum, 0);
     const rabattKr = Math.round(grunnlag * pst / 100);
     const mnd = brutto - rabattKr;
@@ -357,6 +360,7 @@ input,select{font-family:inherit;color:inherit}
       tillegg,
       egne: L(d.egne).map((e) => ({ navn: T(e.navn), antall: heltall(e.antall), pris: tall(e.pris), type: e.type === 'engang' ? 'engang' : 'mnd' })),
       binding: cfg.bindinger.includes(+d.binding) ? +d.binding : ny.binding,
+      rabatt: Math.min(100, tall(d.rabatt)),
     };
   }
 
@@ -430,15 +434,26 @@ input,select{font-family:inherit;color:inherit}
       <section class="card">
         <div class="card-h"><h2><span class="ix">04</span>Avtalelengde</h2></div>
         <div class="valg">
-          ${cfg.bindinger.map((b) => {
-            const p = cfg.rabatt(b);
-            return `<button type="button" data-binding="${b}" class="${s.binding === b ? 'valgt' : ''}">
+          ${cfg.bindinger.map((b, i) => `<button type="button" data-binding="${b}" class="${s.binding === b ? 'valgt' : ''}">
               <span class="v1">${b} måneder</span>
-              <span class="v2">${p ? `<b>${nf.format(p)} % rabatt</b> på filmer og månedlige tjenester` : (b === cfg.bindinger[0] ? 'Minimum avtalelengde' : 'Ordinær pris')}</span>
-            </button>`;
-          }).join('')}
+              <span class="v2">${i === 0 ? 'Minimum avtalelengde' : b === 12 ? 'Ett helt år' : `${b} måneder`}</span>
+            </button>`).join('')}
         </div>
       </section>
+
+      ${visRabatt ? `
+      <section class="card skjult" id="rabattBoks">
+        <div class="card-h"><h2><span class="ix">R</span>Rabatt</h2><button type="button" class="fjern" id="skjulRabatt" aria-label="Skjul rabatt">×</button></div>
+        <div class="felt-rad">
+          <div class="felt"><label>Rabatt i prosent</label>
+            <div class="stepper">
+              <button type="button" data-rabatt-steg="-5" aria-label="Mindre rabatt">−</button>
+              <input class="num" type="number" inputmode="numeric" min="0" max="100" data-bind="rabatt" value="${s.rabatt}">
+              <button type="button" data-rabatt-steg="5" aria-label="Mer rabatt">+</button>
+            </div></div>
+        </div>
+        <p class="hint">Gjelder filmer og månedlige tjenester, ikke ekstra innspillingsdager, ambassadør og reise.</p>
+      </section>` : ''}
     `;
     oppdater();
   }
@@ -470,7 +485,7 @@ input,select{font-family:inherit;color:inherit}
       <div class="s-mva">eks. mva · ${kr(r.mnd * (1 + r.mva))} inkl. mva</div>
       <div class="s-linjer">
         ${linjer.map(([a, b]) => `<div class="s-linje"><span>${esc(a)}</span><span>${b}</span></div>`).join('')}
-        ${r.rabattKr ? `<div class="s-linje oransje"><span>Rabatt ${s.binding} måneder (${nf.format(r.pst)} %)</span><span>− ${kr(r.rabattKr)}</span></div>` : ''}
+        ${r.rabattKr ? `<div class="s-linje oransje"><span>Rabatt (${nf.format(r.pst)} %)</span><span>− ${kr(r.rabattKr)}</span></div>` : ''}
       </div>
       <div class="s-blokk">
         <div class="s-linje"><span>Pris per film</span><span>${kr(r.prisPerFilm)}</span></div>
@@ -479,7 +494,7 @@ input,select{font-family:inherit;color:inherit}
         ${r.egneEng.map((e) => `<div class="s-linje"><span>${esc(e.navn || 'Engangskostnad')}</span><span>${kr(e.antall * e.pris)}</span></div>`).join('')}
         <div class="s-linje stor"><span>Samlet for hele perioden</span><span>${kr(r.avtale)}</span></div>
       </div>
-      ${r.spart ? `<div class="s-spar">Med ${s.binding} måneder sparer dere <b>${kr(r.spart)}</b> i avtaleperioden.</div>` : ''}
+      ${r.spart ? `<div class="s-spar">Med rabatten sparer dere <b>${kr(r.spart)}</b> i avtaleperioden.</div>` : ''}
       <div class="s-knapper">
         <button class="btn orange" type="button" id="kopierTekst">Kopier som tekst</button>
         <button class="btn lys" type="button" id="kopierLenke">Kopier lenke til oppsettet</button>
@@ -500,7 +515,7 @@ input,select{font-family:inherit;color:inherit}
     r.egneMnd.forEach((e) => till.push(`• ${e.navn || 'Annet'}: ${e.antall !== 1 ? e.antall + ' à ' : ''}${kr(e.pris)} per måned`));
     if (till.length) ut.push('', 'Lagt til:', ...till);
     ut.push('', `Pris: ${kr(r.mnd)} per måned eks. mva`);
-    if (r.rabattKr) ut.push(`Inkludert ${nf.format(r.pst)} % rabatt for ${s.binding} måneders avtale`);
+    if (r.rabattKr) ut.push(`Inkludert ${nf.format(r.pst)} % rabatt`);
     ut.push(`Avtalelengde: ${s.binding} måneder`);
     r.egneEng.forEach((e) => ut.push(`${e.navn || 'Engangskostnad'}: ${kr(e.antall * e.pris)} eks. mva`));
     ut.push(`Samlet for hele perioden: ${kr(r.avtale)} eks. mva`);
@@ -549,7 +564,11 @@ input,select{font-family:inherit;color:inherit}
   document.addEventListener('input', (e) => {
     const el = e.target;
     if (el.id === 'kunde') { s.kunde = el.value; oppdater(); return; }
-    if (el.dataset.bind) { s[el.dataset.bind] = el.dataset.bind === 'filmer' ? heltall(el.value) : tall(el.value); oppdater(); return; }
+    if (el.dataset.bind) {
+      const k = el.dataset.bind;
+      s[k] = k === 'filmer' ? heltall(el.value) : k === 'rabatt' ? Math.min(100, tall(el.value)) : tall(el.value);
+      oppdater(); return;
+    }
     if (el.dataset.antallFelt) {
       const for_ = regn().dager;
       settAntall(el.dataset.antallFelt, heltall(el.value));
@@ -584,6 +603,12 @@ input,select{font-family:inherit;color:inherit}
       settAntall(b.dataset.antall, t.antall + +b.dataset.d);
       const def = (priser.tillegg || []).find((x) => x.id === b.dataset.antall) || {};
       if (def.ekstraInnspilling) { tilpassDager(for_); tegn(); } else oppdater();
+    } else if (b.dataset.rabattSteg) {
+      s.rabatt = Math.min(100, Math.max(0, (s.rabatt || 0) + +b.dataset.rabattSteg));
+      const inp = document.querySelector('input[data-bind="rabatt"]'); if (inp) inp.value = s.rabatt;
+      oppdater();
+    } else if (b.id === 'skjulRabatt') {
+      visRabatt = false; tegn();
     } else if (b.dataset.binding) {
       s.binding = +b.dataset.binding; tegn();
     } else if (b.dataset.nyEgen !== undefined) {
@@ -596,13 +621,24 @@ input,select{font-family:inherit;color:inherit}
     } else if (b.id === 'kopierLenke') {
       kopier(location.href, 'Lenken er kopiert');
     } else if (b.id === 'nullstill') {
-      if (bekreftNullstill()) { s = fraMal(); tegn(); }
+      if (bekreftNullstill()) { s = fraMal(); visRabatt = false; tegn(); }
     } else if (b.id === 'loggUt') {
-      sessionStorage.removeItem(NOKKEL); priser = null; s = null;
+      sessionStorage.removeItem(NOKKEL); priser = null; s = null; visRabatt = false;
       history.replaceState(null, '', location.pathname);
       $('#app').classList.remove('vis'); $('#login').style.display = ''; $('#loggUt').hidden = true;
       $('#passord').value = ''; $('#passord').focus();
     }
+  });
+
+  // Skjult rabattboks: R viser og skjuler den, Esc skjuler. Virker ikke mens man skriver i et felt.
+  document.addEventListener('keydown', (e) => {
+    if (!s || e.ctrlKey || e.metaKey || e.altKey) return;
+    const skriver = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+    if (e.key === 'Escape' && visRabatt) { visRabatt = false; tegn(); return; }
+    if (skriver || (e.key !== 'r' && e.key !== 'R')) return;
+    e.preventDefault();
+    visRabatt = !visRabatt; tegn();
+    if (visRabatt) { const inp = document.querySelector('#rabattBoks input'); if (inp) { inp.focus(); inp.select(); } }
   });
 
   // Første klikk varsler, andre klikk nullstiller (uten nettleserens dialogboks).
