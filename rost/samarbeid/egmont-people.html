@@ -689,8 +689,25 @@ img,video{max-width:100%;display:block}
 
   // Teller klikk på knappene, per side
   const side = document.body.dataset.side;
+
+  // Egen besøkslogg (uten cookies) til /api/salgsbesok, samme som salgssiden til Nykla
+  function logg(hendelse, detalj) {
+    try {
+      const data = JSON.stringify({ side, hendelse, detalj: detalj || null });
+      const blob = new Blob([data], { type: 'text/plain' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/salgsbesok', blob))) {
+        fetch('/api/salgsbesok', { method: 'POST', body: data, keepalive: true }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  logg('åpnet');
+
   document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
-    const data = { side, knapp: el.dataset.cta };
+    const cta = el.dataset.cta;
+    if (el.hasAttribute('data-booking')) logg('snakk_med_emil', cta);
+    else if (cta === 'epost' || cta === 'telefon') logg('kontakt', cta);
+    else if (cta.indexOf('video-') === 0) logg('fane', cta);
+    const data = { side, knapp: cta };
     try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
     try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
   }));
@@ -715,6 +732,7 @@ img,video{max-width:100%;display:block}
       ramme.referrerPolicy = 'strict-origin-when-cross-origin';
       reel.appendChild(ramme);
       reel.classList.add('spiller');
+      logg('lyd', 'short-' + id);
       const data = { side, knapp: 'short-' + id };
       try { window.va && window.va('event', { name: 'rost_klikk', data }); } catch (e) {}
       try { window.posthog && window.posthog.capture && window.posthog.capture('rost_klikk', data); } catch (e) {}
