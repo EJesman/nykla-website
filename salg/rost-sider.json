@@ -112,6 +112,10 @@
     {
       "slug": "noa-anorak",
       "navn": "NoA Anorak"
+    },
+    {
+      "slug": "test",
+      "navn": "Test"
     }
   ]
 }
