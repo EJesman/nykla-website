@@ -417,8 +417,8 @@
       1
     ],
     [
-      "<div class=\"origin-by\">Teamet bak RØST</div>",
-      "<div class=\"origin-by\">The team behind RØST</div>",
+      "<span class=\"by-txt\">Teamet bak RØST</span>",
+      "<span class=\"by-txt\">The team behind RØST</span>",
       1
     ],
     [

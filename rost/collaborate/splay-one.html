@@ -248,13 +248,24 @@ img,video{max-width:100%;display:block}
 .origin-q .hl{font-weight:500;background:linear-gradient(var(--blue),var(--blue)) left 92%/0% 0.12em no-repeat;transition:background-size 1s cubic-bezier(0.16,1,0.3,1) 1.6s}
 .origin.visible .origin-q .hl{background-size:100% 0.12em}
 .origin-by{
-  margin-top:2.4rem;font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.65);
-  opacity:0;transition:opacity 1s 2s;
+  display:inline-flex;align-items:center;gap:0.95rem;margin-top:2.4rem;
+  font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.7);
 }
-.origin.visible .origin-by{opacity:1}
+.by-txt{opacity:0;transition:opacity 1s 2.2s}
+.origin.visible .by-txt{opacity:1}
+.faces{display:flex}
+.faces img{
+  width:46px;height:46px;border-radius:50%;object-fit:cover;margin-left:-12px;position:relative;
+  border:2px solid var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,0.4);
+  opacity:0;transform:translateY(10px) scale(0.7);
+  transition:opacity .5s calc(1.9s + var(--n) * 130ms),transform .7s cubic-bezier(0.34,1.56,0.64,1) calc(1.9s + var(--n) * 130ms);
+}
+.faces img:first-child{margin-left:0}
+.origin.visible .faces img{opacity:1;transform:none}
+.origin.visible .faces img:hover{transform:translateY(-4px) scale(1.12);z-index:2;transition-delay:0s}
 @media (prefers-reduced-motion:reduce){
   .wall-row{animation:none}
-  .q-mark,.origin-q .w,.origin-by{opacity:1;transform:none;filter:none;transition:none}
+  .q-mark,.origin-q .w,.by-txt,.faces img{opacity:1;transform:none;filter:none;transition:none}
   .origin-q .hl{background-size:100% 0.12em;transition:none}
 }
 
@@ -379,7 +390,14 @@ img,video{max-width:100%;display:block}
   <div class="origin-inner">
     <span class="q-mark" aria-hidden="true">“</span>
     <p class="origin-q" data-split>We worked full time with Oskar Westerlin and GUTTA for 3 years,<br class="br-d"> and since February <span class="hl">we have gone all in on RØST.</span></p>
-    <div class="origin-by">The team behind RØST</div>
+    <div class="origin-by">
+      <span class="faces">
+        <img src="/rost/team/emil.webp" alt="Emil Jesman Sunde" title="Emil Jesman Sunde" width="120" height="120" style="--n:0">
+        <img src="/rost/team/stavdal.webp" alt="Mathias Stavdal" title="Mathias Stavdal" width="120" height="120" style="--n:1">
+        <img src="/rost/team/skarbo.webp" alt="Mathias Skarbø" title="Mathias Skarbø" width="120" height="120" style="--n:2">
+      </span>
+      <span class="by-txt">The team behind RØST</span>
+    </div>
   </div>
 </section>
 
