@@ -234,14 +234,15 @@ img,video{max-width:100%;display:block}
     radial-gradient(ellipse 60% 68% at 50% 50%,rgba(10,10,12,0.93) 0%,rgba(10,10,12,0.82) 48%,rgba(10,10,12,0.4) 100%),
     linear-gradient(180deg,rgba(0,26,223,0.35) 0%,rgba(10,10,12,0) 22%,rgba(10,10,12,0) 78%,rgba(10,10,12,0.9) 100%);
 }
-.origin-inner{position:relative;max-width:1000px;margin:0 auto;padding:7rem 2.5rem;text-align:center}
+.origin-inner{position:relative;max-width:1240px;margin:0 auto;padding:7rem 2.5rem;text-align:center}
 .q-mark{
   display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(7rem,14vw,11rem);line-height:0.6;height:0.45em;
   color:var(--blue);text-shadow:0 0 60px rgba(0,26,223,0.8);
   opacity:0;transform:scale(0.6) rotate(-12deg);transition:opacity .8s,transform 1s cubic-bezier(0.34,1.56,0.64,1);
 }
 .origin.visible .q-mark{opacity:1;transform:none}
-.origin-q{text-shadow:0 2px 24px rgba(0,0,0,0.6);font-weight:300;font-size:clamp(1.75rem,3.6vw,3.1rem);line-height:1.22;letter-spacing:-0.015em;margin:1.4rem auto 0;max-width:24ch}
+.origin-q{text-shadow:0 2px 24px rgba(0,0,0,0.6);font-weight:300;font-size:clamp(1.6rem,2.85vw,2.75rem);line-height:1.25;letter-spacing:-0.015em;margin:1.4rem auto 0}
+:lang(en) .origin-q{font-size:clamp(1.5rem,2.45vw,2.35rem)}
 .origin-q .w{display:inline-block;opacity:0;transform:translateY(0.5em);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(0.16,1,0.3,1),filter .7s;transition-delay:calc(var(--i) * 55ms + 250ms)}
 .origin.visible .origin-q .w{opacity:1;transform:none;filter:none}
 .origin-q .hl{font-weight:500;background:linear-gradient(var(--blue),var(--blue)) left 92%/0% 0.12em no-repeat;transition:background-size 1s cubic-bezier(0.16,1,0.3,1) 1.6s}
@@ -301,6 +302,7 @@ img,video{max-width:100%;display:block}
   .stats,.aud,.yt,.shorts,.collab,.rules,.contact{padding:3.8rem 0}
   .origin{min-height:560px}
   .origin-inner{padding:5rem 1.25rem}
+  .origin-q .br-d{display:none}
   .wall{inset:-20% -60%;gap:10px}
   .wall-row{gap:10px}
   .wall-row img{width:200px;border-radius:8px}
@@ -376,7 +378,7 @@ img,video{max-width:100%;display:block}
   <div class="origin-shade"></div>
   <div class="origin-inner">
     <span class="q-mark" aria-hidden="true">“</span>
-    <p class="origin-q" data-split>We worked full time with Oskar Westerlin and GUTTA for 3 years, and since February <span class="hl">we have gone all in on RØST.</span></p>
+    <p class="origin-q" data-split>We worked full time with Oskar Westerlin and GUTTA for 3 years,<br class="br-d"> and since February <span class="hl">we have gone all in on RØST.</span></p>
     <div class="origin-by">The team behind RØST</div>
   </div>
 </section>
