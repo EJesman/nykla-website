@@ -114,6 +114,50 @@
       "navn": "NoA Anorak"
     },
     {
+      "slug": "power",
+      "navn": "POWER"
+    },
+    {
+      "slug": "chilimobil",
+      "navn": "Chilimobil"
+    },
+    {
+      "slug": "ice",
+      "navn": "ice"
+    },
+    {
+      "slug": "telia",
+      "navn": "Telia"
+    },
+    {
+      "slug": "podimo",
+      "navn": "Podimo"
+    },
+    {
+      "slug": "sats",
+      "navn": "SATS"
+    },
+    {
+      "slug": "antidoping-norge",
+      "navn": "Antidoping Norge"
+    },
+    {
+      "slug": "xxl",
+      "navn": "XXL"
+    },
+    {
+      "slug": "coca-cola",
+      "navn": "Coca-Cola"
+    },
+    {
+      "slug": "pepsi-max",
+      "navn": "Pepsi MAX"
+    },
+    {
+      "slug": "dressmann",
+      "navn": "Dressmann"
+    },
+    {
       "slug": "test",
       "navn": "Test"
     }
