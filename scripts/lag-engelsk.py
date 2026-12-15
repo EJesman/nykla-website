@@ -188,9 +188,7 @@ OVERSETTELSER = [
     ('<div class="member-detail">Ismocca<br>Siggerud</div>', '<div class="member-detail">Iced mocha<br>Siggerud</div>', 1),
     ('<div class="member-detail">Cappuccino på havre<br>Oslo</div>', '<div class="member-detail">Oat cappuccino<br>Oslo</div>', 1),
     ('<div class="member-detail">Hvit Monster<br>Hønefoss</div>', '<div class="member-detail">White Monster<br>Hønefoss</div>', 1),
-    ('<div class="member-detail">Svart kaffe<br>Narvik</div>', '<div class="member-detail">Black coffee<br>Narvik</div>', 1),
-    ('alt="Torjus Vinjevoll, tegnet som strekmann med capsen bak frem"', 'alt="Torjus Vinjevoll, drawn as a stick figure with his cap on backwards"', 1),
-    ('alt="William Jakobsen, tegnet som strekmann med hockeykølle"', 'alt="William Jakobsen, drawn as a stick figure with a hockey stick"', 1),
+    ('<div class="member-detail">Hvit Monster<br>Narvik</div>', '<div class="member-detail">White Monster<br>Narvik</div>', 1),
 
     # ---------- Kontakt ----------
     ('<div class="section-label">06 — Kontakt</div>', '<div class="section-label">06 — Contact</div>', 1),
