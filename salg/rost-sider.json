@@ -158,6 +158,38 @@
       "navn": "Dressmann"
     },
     {
+      "slug": "redningsselskapet",
+      "navn": "Redningsselskapet"
+    },
+    {
+      "slug": "kiwi",
+      "navn": "KIWI"
+    },
+    {
+      "slug": "kjell",
+      "navn": "Kjell & Company"
+    },
+    {
+      "slug": "too-good-to-go",
+      "navn": "Too Good To Go"
+    },
+    {
+      "slug": "sport-outlet",
+      "navn": "Sport Outlet"
+    },
+    {
+      "slug": "sjomatradet",
+      "navn": "Sjømatrådet"
+    },
+    {
+      "slug": "norrona",
+      "navn": "Norrøna"
+    },
+    {
+      "slug": "tine",
+      "navn": "TINE"
+    },
+    {
       "slug": "test",
       "navn": "Test"
     }
