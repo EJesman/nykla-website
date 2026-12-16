@@ -190,6 +190,34 @@
       "navn": "TINE"
     },
     {
+      "slug": "mental-helse-ungdom",
+      "navn": "Mental Helse Ungdom"
+    },
+    {
+      "slug": "bla-kors",
+      "navn": "Blå Kors"
+    },
+    {
+      "slug": "norsk-luftambulanse",
+      "navn": "Norsk Luftambulanse"
+    },
+    {
+      "slug": "dsb",
+      "navn": "DSB"
+    },
+    {
+      "slug": "matvett",
+      "navn": "Matvett"
+    },
+    {
+      "slug": "radet-for-psykisk-helse",
+      "navn": "Rådet for psykisk helse"
+    },
+    {
+      "slug": "forskningsradet",
+      "navn": "Forskningsrådet"
+    },
+    {
       "slug": "test",
       "navn": "Test"
     }
