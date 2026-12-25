@@ -5,6 +5,13 @@
   },
   "videos": [
     {
+      "videoId": "E23FJEqnoFs",
+      "title": "Brannmann svarer på spørsmål fra internett | Alt du lurer på",
+      "publishedAt": "2026-12-25T11:00:33Z",
+      "durationSeconds": 689,
+      "thumbnail": "https://i.ytimg.com/vi/E23FJEqnoFs/maxresdefault.jpg"
+    },
+    {
       "videoId": "2d-DY0j4JmA",
       "title": "Streamer om penger, hets og 72 dager LIVE",
       "publishedAt": "2026-12-20T15:00:24Z",
@@ -17,17 +24,10 @@
       "publishedAt": "2026-12-08T15:00:37Z",
       "durationSeconds": 837,
       "thumbnail": "https://i.ytimg.com/vi/w29QEJ01gOc/maxresdefault.jpg"
-    },
-    {
-      "videoId": "7L2vbgTJPmo",
-      "title": "Eldre svarer om dating, døden og anger",
-      "publishedAt": "2026-12-01T15:00:39Z",
-      "durationSeconds": 906,
-      "thumbnail": "https://i.ytimg.com/vi/7L2vbgTJPmo/maxresdefault.jpg"
     }
   ],
-  "stats_updated_at": "2026-12-25T16:00:11.907Z",
-  "videos_updated_at": "2026-12-24T21:38:54.220Z",
+  "stats_updated_at": "2026-12-25T21:15:35.119Z",
+  "videos_updated_at": "2026-12-25T21:15:35.119Z",
   "external_stats": {
     "instagram": {
       "views": 734926,
