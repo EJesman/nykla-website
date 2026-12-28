@@ -41,13 +41,13 @@
       "source": "Meta API",
       "updated_at": "2026-12-28T10:35:47.156Z"
     },
-    "total_views": 6809456,
-    "updated_at": "2026-12-28T10:35:47.156Z",
+    "total_views": 6807868,
+    "updated_at": "2026-12-28T15:50:25.166Z",
     "tiktok": {
-      "views": 4954753,
+      "views": 4953165,
       "posts": 200,
       "source": "Apify",
-      "updated_at": "2026-12-27T12:49:38.015Z"
+      "updated_at": "2026-12-28T15:50:25.166Z"
     }
   }
 }
